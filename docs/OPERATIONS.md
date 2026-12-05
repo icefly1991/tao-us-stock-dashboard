@@ -1,5 +1,15 @@
 # Operations Guide
 
+## 2026-12-05 / NFR-003：部署回归中的静态价格样例过期修复
+
+用户选择方案一，仅修复测试日期依赖。12/01至12/05共18次连续失败；抽查[12/01首轮](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/46621272492)及[12/05最新轮](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/47546730318)，均为dashboard建议价比较测试期望below、实际equal（乐观 · 已过期），115项浏览器用例通过，数据build/deploy被跳过。样例valued_at固定2026-10-01，执行日进入纽约12/01即超过60天。最后实际发布为[11/27](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/46047840354)，构建数据日20261127；11/28最后绿色run仅prepare成功、其它阶段跳过。
+
+修复将建议价有效展示测试的浏览器时间固定为2026-10-01T16:45:00Z，仅作用于该用例，保留全部原断言。新增两个页面用例使用2026-12-01T04:59:59Z和05:00:00Z，分别是纽约11/30最后一秒（距估值60天）及12/01午夜（61天）；浏览器仍为Asia/Shanghai，验证日期按纽约计算。覆盖有效价格/涨幅/比较色、过期主表三价及价差退出、详情历史价格/中性色/原文来源保留。既有纯函数边界、名单日期和ETF过期用例保留，审查其它测试未发现需用真实日期维持的价格比较断言。
+
+本地过程：首次定向5项断言通过，但仓库webServer在Windows退出等待，手动终止；全套改用.cache/playwright-date-fix.config.ts连接独立Vite 4174，继承原测试、30秒超时、零重试、Asia/Shanghai及桌面Chromium配置，只关闭自动webServer管理并更改本地端口。初版将时钟放在dashboard的beforeEach，全套116通过/2失败（复制提示、K线弹窗）；最终收窄至仅价格比较用例，重新执行完整回归。此临时配置和本机Chrome通道不提交，仓库CI及部署门禁不变。
+
+最终本地验证：183项Python、4项Node、lint及TypeScript/build通过；最终代码完整118项浏览器回归中116通过、2项1920px布局用例因Execution context was destroyed中断，原断言单独复跑2/2通过（5.9秒、正常exit 0）。全部118项已逐项验证，但不声称单次全套无失败；导航中断证据保留于.cache/date-fix-{watchlist,research}-navigation-error.md。临时本地Vite已停止。生产源码、60天规则、金融公式、JSON契约、CSV及所有人工研究日期均无变更；本轮为测试与文档修改，未运行真实Yahoo生成或push部署，不能声称线上恢复。
+
 ## UI-048 / CR-052：52周高低百分比及价格单行（2026-11-08）
 
 **已发布并线上验证**：a0f1fc6 / [Actions42541465983](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/42541465983)的prepare/checks/build/deploy全部成功。云端181 Python、4 Node、109 Chromium及lint/TypeScript/build通过，浏览器正常结束。真实行情350成功/1失败（隐藏池WEAV目标日20261106缺行情、最后20261023），700历史文件/0图表错误，活跃箱体101/0、隐藏233/1；不称全CSV零失败。

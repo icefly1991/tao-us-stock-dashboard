@@ -17,6 +17,32 @@ test('价格有效期60天边界，未知/未来日期不能用抓取日替代',
   expect(priceDateState('2026-02-30', '2026-10-01')).toBe('unknown')
 })
 
+for (const [instant, expired] of [
+  ['2026-12-01T04:59:59Z', false], // New York 11/30: exactly 60 days after 10/01.
+  ['2026-12-01T05:00:00Z', true], // New York 12/01: day 61, despite Shanghai already being 12/01 in both cases.
+] as const) {
+  test(`建议价纽约日期60天边界 ${expired ? '第61天退出比较' : '第60天仍有效'}`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date(instant))
+    await page.goto('#/watchlist')
+    const row = page.locator('[data-code="AAA"]')
+    const optimistic = row.locator('.scenario-prices [data-scenario="optimistic"]')
+    await expect(optimistic).toHaveClass(expired ? /equal/ : /below/)
+    await expect(row.locator('.scenario-prices strong')).toHaveText(expired ? ['—', '—', '—', '$80'] : ['$160', '$90', '$0', '$80'])
+    await expect(optimistic.locator('.scenario-gap')).toHaveText(expired ? '—' : '+60.0%')
+    if (expired) await expect(row.locator('.price-status')).toHaveText('已过期')
+    else await expect(row.locator('.price-status')).toHaveCount(0)
+    await row.getByRole('button', { name: 'AAA 价格研究依据', exact: true }).click()
+    const dialog = page.getByRole('dialog', { name: 'AAA 价格研究', exact: true })
+    if (expired) await dialog.getByText('历史估值 · 不参与现价比较', { exact: true }).click()
+    else await expect(dialog.getByText('历史估值 · 不参与现价比较', { exact: true })).toHaveCount(0)
+    const historical = dialog.locator('.scenario-cards [data-scenario="optimistic"]')
+    await expect(historical.locator('strong')).toHaveText('$160')
+    await expect(historical).toHaveClass(expired ? /equal/ : /below/)
+    await expect(historical.locator('.scenario-gap')).toHaveText(expired ? '—' : '+60.0%')
+    await expect(historical.getByRole('link', { name: '测试原文', exact: true })).toHaveAttribute('href', 'https://www.sec.gov/')
+  })
+}
+
 test('金融股权模型接受独立输入，拒绝夹带企业现金字段', () => {
   const snapshot = valuations()
   const scenario = snapshot.rows.find(row => row.code === 'AAA')!.scenarios!.optimistic as Scenario
@@ -85,6 +111,9 @@ test('五指标两口径排序、缺失和停牌位置', async ({ page }) => {
 })
 
 test('三档建议价独立显示、来源及零值，使用未复权收盘价', async ({ page }) => {
+  // Static price fixtures are dated 2026-10-01; wall-clock aging must not break CI.
+  // Only this current-price comparison test needs a fixed date; timers still run.
+  await page.clock.setFixedTime(new Date('2026-10-01T16:45:00Z'))
   await page.goto('#/watchlist')
   await expect(page.locator('[data-code="AAA"] .scenario-prices [data-scenario="optimistic"]')).toHaveClass(/below/)
   await expect(page.locator('[data-code="AAA"] .scenario-prices')).toContainText('+60.0%')
