@@ -10,6 +10,14 @@
 
 最终本地验证：183项Python、4项Node、lint及TypeScript/build通过；最终代码完整118项浏览器回归中116通过、2项1920px布局用例因Execution context was destroyed中断，原断言单独复跑2/2通过（5.9秒、正常exit 0）。全部118项已逐项验证，但不声称单次全套无失败；导航中断证据保留于.cache/date-fix-{watchlist,research}-navigation-error.md。临时本地Vite已停止。生产源码、60天规则、金融公式、JSON契约、CSV及所有人工研究日期均无变更；本轮为测试与文档修改，未运行真实Yahoo生成或push部署，不能声称线上恢复。
 
+### NFR-003 最终发布验证（2026-12-05）
+
+修复提交6ede6f84e1fea88f28e412c7ef783ed71ffbd9f3已push到main，[Actions 47558340234](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/47558340234)的prepare、checks/regression、build、deploy全部success，覆盖上文“未push部署”的本地阶段状态。云端183项Python、4项Node、lint、TypeScript/build及118项Chromium回归全部一次通过（浏览器2.0分钟、正常结束），部署门禁和零重试策略未改动。
+
+真实Yahoo第一轮生成成功：目标/实际data_date均20261204，350只行情成功、1只失败、0停牌；失败为隐藏池WEAV缺目标日，最后可用20261023，不推断停牌、不删除成员。700份历史文件、0图表错误；活跃箱体101处理/0错误，隐藏池233处理/1错误（WEAV）。不能称全CSV零失败。
+
+线上HTTP200实读核验：update-state.revision精确匹配6ede6f84，dashboard与marker的data_date均20261204，updated_at纽约2026-12-05 14:17（-05:00）。两口径各350行，持仓46及活跃101成员全部有本批行情。7份静态JSON（analyst-targets、financing-review、governance-review、list-review、pool-review、sector-etf-review、valuation-scenarios）与仓库解析后完全一致，名单和研究未续期；JSON契约及生产60天规则不变。本地核验脚本.cache/verify-date-fix-release.py和结果.cache/date-fix-release-verification.json。剩余限制是Yahoo/WEAV上游行情缺失；发布成功不代表未来上游请求永久可用。
+
 ## UI-048 / CR-052：52周高低百分比及价格单行（2026-11-08）
 
 **已发布并线上验证**：a0f1fc6 / [Actions42541465983](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/42541465983)的prepare/checks/build/deploy全部成功。云端181 Python、4 Node、109 Chromium及lint/TypeScript/build通过，浏览器正常结束。真实行情350成功/1失败（隐藏池WEAV目标日20261106缺行情、最后20261023），700历史文件/0图表错误，活跃箱体101/0、隐藏233/1；不称全CSV零失败。
