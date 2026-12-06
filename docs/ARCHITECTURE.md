@@ -1,3 +1,9 @@
+## DATA-041：独立高质量池（CR-055）
+
+CSV可选quality列：空或quality；缺列视为false，不改变原watchlist/tier/pool含义。dashboard collections兼容增加id=quality；两口径行及金融字段不变。共439唯一证券，100只高质量成员复用同批行情。generate_dashboard同批导出quality-boxes.json，沿用schema_version=4、额外collection_id=quality；不改变箱体指标或过滤。所有箱体导出兼容增加collection_id，旧页继续兼容原v4。
+
+public/data/quality-review.json是静态名单研究元数据，独立于行情生成和其他名单复核文件。构建/开发启动运行scripts/copy_quality_report.mjs，将docs/reviews对应HTML和JSON复制到忽略版本控制的public/reports；线上通过BASE_URL访问，小标题链接新窗口。历史报告不是第二份线上成员映射。未请求自动换股或外部提醒。
+
 # Architecture
 
 ## DATA-039 / CR-051：52周边界价格

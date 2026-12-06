@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { dashboard, seed } from './fixtures'
 
-for (const route of ['watchlist', 'research', 'research/A', 'research/B', 'research/C']) {
+for (const route of ['watchlist', 'research', 'research/A', 'research/B', 'research/C', 'quality']) {
   test(`${route} since 11/5 两口径、排序、缺值、导航及全视图布局`, async ({ page }) => {
     await seed(page)
     const data = dashboard()

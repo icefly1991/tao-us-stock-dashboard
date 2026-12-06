@@ -14,6 +14,7 @@ import { CopyStockButton, StockCopyProvider } from './StockCopy'
 import { StockHistoryCode, StockHistoryProvider } from './StockHistoryPreview'
 import BoxScreener from './BoxScreener'
 import ListReviewNotice from './ListReviewNotice'
+import QualityListInfo from './QualityListInfo'
 import RsiCell from './RsiCell'
 import { FundamentalBadge, FundamentalPhrases, PoolFilter } from './PoolReview'
 import { usePoolReview, matchesPoolReview } from './poolReviewData'
@@ -54,6 +55,7 @@ const getCollectionFromHash = () => {
   const path = window.location.hash.replace(/^#/, '')
   if (path === '/boxes') return 'boxes'
   if (path === '/pool') return 'pool'
+  if (path === '/quality' || path === '/quality-boxes') return path.slice(1)
   if (path === '/pool-boxes') return 'pool-boxes'
   if (path === '/research') return 'research'
   const tier = path.match(/^\/research\/([ABC])$/)?.[1]
@@ -118,6 +120,7 @@ function App() {
   </div>
   const [error, setError] = useState(false)
   const [collectionId, setCollectionId] = useState(getCollectionFromHash)
+  const qualityPage = collectionId === 'quality'
   const poolPage = collectionId === 'pool'
   const pausedPool = !SHOW_HIGH_RISK_POOL && (poolPage || collectionId === 'pool-boxes')
   const poolReview = usePoolReview(poolPage && !pausedPool)
@@ -153,7 +156,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title = `${collectionId === 'pool-boxes' ? '高风险公司箱体研究' : poolPage ? '高风险公司股票池' : collectionId === 'boxes' ? '箱体观察' : researchPage ? '活跃股观察列表' : '持仓股'} · Tao 美股趋势看板`
+    document.title = `${collectionId === 'quality-boxes' ? '高质量股箱体观察' : collectionId === 'quality' ? '高质量股观察列表' : collectionId === 'pool-boxes' ? '高风险公司箱体研究' : poolPage ? '高风险公司股票池' : collectionId === 'boxes' ? '箱体观察' : researchPage ? '活跃股观察列表' : '持仓股'} · Tao 美股趋势看板`
   }, [researchPage, collectionId, poolPage])
 
   useEffect(() => {
@@ -174,15 +177,23 @@ function App() {
   const rawRows = useMemo(() => new Map(data?.adjustments.raw.rows.map(row => [row.code, row])), [data])
   const valuationRows = useMemo(() => new Map(valuations.data?.rows.map(row => [row.code, row])), [valuations.data])
   const collection = useMemo(() => data?.collections?.find((item) => item.id === collectionId), [data, collectionId])
+  const dataErrors = qualityPage ? data?.errors?.filter(item => item.code === '*' || collection?.codes.includes(item.code)) : data?.errors
+  const valuationCoverage = useMemo(() => {
+    if (!valuations.data || !qualityPage || !collection) return valuations.data?.coverage
+    const members = valuations.data.rows.filter(row => collection.codes.includes(row.code) && rawRows.get(row.code)?.symbol === row.symbol)
+    const available = members.filter(row => row.status === 'available').length
+    const notApplicable = members.filter(row => row.status === 'not_applicable').length
+    return { available, pending: collection.codes.length - available - notApplicable, not_applicable: notApplicable }
+  }, [valuations.data, qualityPage, collection, rawRows])
   const financingCounts = useMemo(() => {
     if (!financing.data || !collection) return undefined
-    const reviewed = financing.data.rows.filter(row => collection.codes.includes(row.code))
+    const reviewed = financing.data.rows.filter(row => collection.codes.includes(row.code) && (!qualityPage || rawRows.get(row.code)?.symbol === row.symbol))
     return {
       complete: reviewed.filter(row => row.completeness === 'complete').length,
       partial: reviewed.filter(row => row.completeness === 'partial').length,
-      pending: reviewed.filter(row => row.completeness === 'unreviewed').length,
+      pending: reviewed.filter(row => row.completeness === 'unreviewed').length + (qualityPage ? collection.codes.filter(code => !reviewed.some(row => row.code === code)).length : 0),
     }
-  }, [financing.data, collection])
+  }, [financing.data, collection, qualityPage, rawRows])
   const summary = collection?.summaries[adjustment] ?? current?.summary
   const suspended = data?.suspended?.filter((item) => (!collection || collection.codes.includes(item.code)) && matchesGovernance(governance.data?.rows.find(row => row.code === item.code), riskFilter) && matchesFinancing(financingFor(item.code, item.symbol), 'stock', financingFilter)) ?? []
   const missingCodes = collection?.codes.filter((code) => !current?.rows.some((row) => row.code === code) && !data?.suspended?.some((item) => item.code === code)) ?? []
@@ -208,6 +219,7 @@ function App() {
         : ['distance_ma250_pct', 'ytd_return_pct']
 
   if (pausedPool) return <StateView text="高风险研究暂时隐藏，名单及历史资料已保留。" />
+  if (collectionId === 'quality-boxes') return <BoxScreener key="quality-boxes" quality financing={financing} />
   if (collectionId === 'boxes') return <BoxScreener financing={financing} />
   if (collectionId === 'pool-boxes') return <BoxScreener key="pool-boxes" pool financing={financing} />
   if (error || (data && !current)) return <StateView text="行情暂不可用，请刷新重试。" error />
@@ -223,16 +235,17 @@ function App() {
           <div className="absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_top,rgba(191,219,254,0.32),transparent_72%)]" />
           <div className="absolute right-[-5rem] top-[-5rem] h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95),rgba(255,255,255,0))]" />
           <div className="relative flex flex-col gap-5">
-            <PageNavigation page={poolPage ? 'pool' : researchPage ? 'research' : 'watchlist'} />
+            <PageNavigation page={qualityPage ? 'quality' : poolPage ? 'pool' : researchPage ? 'research' : 'watchlist'} />
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
-                <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{poolPage ? '高风险公司股票池' : researchPage ? '活跃股观察列表' : '持仓股'}</h1>
+                <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{qualityPage ? '高质量股观察列表' : poolPage ? '高风险公司股票池' : researchPage ? '活跃股观察列表' : '持仓股'}</h1>
+                {qualityPage && <QualityListInfo />}
                 <p className="mt-2 text-xs text-slate-500">{poolPage ? '经营困境与潜在反转跟踪 · yfinance 日线' : 'yfinance 日线 · 仅供研究'}</p>
               </div>
               <DataFreshness updatedAt={data.updated_at} dataDate={data.data_date} />
             </div>
 
-            {researchPage && !poolPage && <ListReviewNotice />}
+            {researchPage && !poolPage && !qualityPage && <ListReviewNotice />}
 
             <div className="rounded-[1.6rem] border border-slate-200/80 bg-white/70 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
               <div className="grid grid-cols-2 gap-1">
@@ -269,9 +282,9 @@ function App() {
               暂无可用行情：{missingCodes.join('、')}。列表总数包含这些标的，涨跌统计仅含可用行情。
             </div>
           )}
-          {data.errors?.length ? <p className="mb-4 text-sm text-amber-800">本次有 {data.errors.length} 条数据提示；可用标的继续展示。</p> : null}
+          {dataErrors?.length ? <p className="mb-4 text-sm text-amber-800">本次有 {dataErrors.length} 条数据提示；可用标的继续展示。</p> : null}
           <GovernanceFilter value={riskFilter} onChange={setRiskFilter} date={governance.data?.reviewed_at} error={governance.error} />
-          {researchPage && !poolPage && data.collections && (
+          {researchPage && !poolPage && !qualityPage && data.collections && (
             <nav aria-label="活跃股观察列表分档" className="mb-4 flex flex-wrap gap-2">
               {data.collections.filter((item) => ['research', 'A', 'B', 'C'].includes(item.id)).map((item) => (
                 <a key={item.id} href={item.id === 'research' ? '#/research' : `#/research/${item.id}`}
@@ -287,10 +300,10 @@ function App() {
             <p>点击代码复制；悬停代码或点图标看 K 线，点 RSI 看走势。窄屏按字段分组展示，无需左右滑动。</p>
             <p>业务下方仅显示发行商官方持仓中已核实含有该股的行业/主题ETF；点击代码查看官方来源，日期为持仓截至日。持仓会变化，超过30天提示待复核；未找到证据不推定归属，也不以宽基ETF替代。</p>
             <p>点击表头可切换升降序，窄屏使用排序选项；缺失与停牌始终置后。本月涨跌以上月最后一个交易日收盘价为基准；52周内进度是价格在52周高低区间的位置。</p>
-            <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/LIST_REVIEW.md" target="_blank" rel="noreferrer">选股标准</a>
+            {!qualityPage && <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/LIST_REVIEW.md" target="_blank" rel="noreferrer">选股标准</a>}
             <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/METRIC_DEFINITIONS.md" target="_blank" rel="noreferrer">指标定义</a>
           </details>
-          <details className="page-help mb-2"><summary>价格研究 · 情景 {valuations.data ? `已建模 ${valuations.data.coverage.available}/${valuations.data.coverage.available + valuations.data.coverage.pending} · 待估值 ${valuations.data.coverage.pending} · 跳过 ${valuations.data.coverage.not_applicable}` : valuations.error ? '资料读取失败' : '读取中'}</summary><p>乐观／保守／极端保守是按估值日信息折现到今天的情景价值。比较使用未复权收盘价；压力情景可能为零，不是保证底价。</p><p>待估值表示情景模型尚未完成，不是没有找到行情或机构报价。</p><a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/VALUATION_SCENARIOS.md" target="_blank" rel="noreferrer">情景估值规则</a></details>
+          <details className="page-help mb-2"><summary>价格研究 · 情景 {valuationCoverage ? `已建模 ${valuationCoverage.available}/${valuationCoverage.available + valuationCoverage.pending} · 待估值 ${valuationCoverage.pending} · 跳过 ${valuationCoverage.not_applicable}` : valuations.error ? '资料读取失败' : '读取中'}</summary><p>乐观／保守／极端保守是按估值日信息折现到今天的情景价值。比较使用未复权收盘价；压力情景可能为零，不是保证底价。</p><p>待估值表示情景模型尚未完成，不是没有找到行情或机构报价。</p><a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/VALUATION_SCENARIOS.md" target="_blank" rel="noreferrer">情景估值规则</a></details>
           <FinancingFilter value={financingFilter} onChange={setFinancingFilter} error={financing.error} retry={financing.retry} counts={financingCounts} />
           <div className="ranking-sticky" data-testid="ranking-sticky">
             <div className="py-2" aria-label="指标选项">
@@ -388,7 +401,7 @@ function App() {
 
 function StateView({ text, error = false }: { text: string; error?: boolean }) {
   const id = getCollectionFromHash()
-  const page = id === 'original' ? 'watchlist' : id === 'pool' ? 'pool' : 'research'
+  const page = id === 'original' ? 'watchlist' : id === 'quality' || id === 'quality-boxes' || id === 'boxes' || id === 'pool-boxes' || id === 'pool' ? id : 'research'
   return (
     <main className="flex min-h-screen items-center justify-center bg-[linear-gradient(180deg,#fcfbf8_0%,#f5f1ea_100%)] px-4">
       <div className="space-y-4"><PageNavigation page={page} /><div role={error ? 'alert' : 'status'} className={`rounded-[1.6rem] border px-5 py-4 text-sm shadow-[0_16px_40px_rgba(15,23,42,0.05)] ${error ? 'border-rose-200 bg-rose-50 text-rose-600' : 'border-slate-200 bg-white text-slate-600'}`}>{text}{error && <button className="ml-3 underline" onClick={() => window.location.reload()}>刷新</button>}</div></div>

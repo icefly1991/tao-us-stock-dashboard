@@ -41,3 +41,6 @@ public/data/history/
 public/data/boxes.json
 public/data/pool-boxes.json
 public/data/update-state.json
+
+public/data/quality-boxes.json
+public/reports/

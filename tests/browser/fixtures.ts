@@ -24,7 +24,7 @@ export function dashboard() {
       low_52w: rank === null ? null : raw ? 80.25 : 40.125,
       ...Object.fromEntries(metricKeys.map(key => [key, rank])) }
   })
-  const collections = [['original', '持仓股', [...codes, 'SUSP', 'MISSING']], ['research', '活跃股观察列表', ['BBB', 'CCC']], ['A', 'A 档', ['BBB']], ['B', 'B 档', ['CCC']], ['C', 'C 档', []]].map(([id, label, members]) => ({
+  const collections = [['original', '持仓股', [...codes, 'SUSP', 'MISSING']], ['research', '活跃股观察列表', ['BBB', 'CCC']], ['A', 'A 档', ['BBB']], ['B', 'B 档', ['CCC']], ['C', 'C 档', []], ['quality', '高质量股观察列表', ['AAA', 'DDD']]].map(([id, label, members]) => ({
     id, label, codes: members, summaries: { adjusted: { ...summary, watchlist_total: members.length }, raw: { ...summary, watchlist_total: members.length, today_up: 1 } },
   }))
   return { source: 'test fixture', updated_at: version, data_date: '20260925', collections,
@@ -70,6 +70,8 @@ export async function seed(page: Page) {
       { code: 'AAA', symbol: 'AAA', status: 'available', low: 80, mean: 120, high: 160, quoted_at: '2026-10-01', source_url: 'https://www.sec.gov/' },
       { code: 'BBB', symbol: 'BBB', status: 'unavailable', low: null, mean: null, high: null },
     ] }
+    else if (url.pathname.endsWith('/quality-review.json')) data = { schema_version: 1, reviewed_at: '2026-12-05', review_due: '2027-06-05', interval_months: 6, report: 'reports/2026-12-05-quality-pool.html' }
+    else if (url.pathname.endsWith('/quality-boxes.json')) data = { ...boxes(), collection_id: 'quality', universe: '高质量股观察列表', universe_count: 2, rows: boxes().rows.slice(0, 2).map((row, index) => ({ ...row, code: index ? 'DDD' : 'AAA' })) }
     else if (url.pathname.endsWith('/boxes.json')) data = boxes()
     else if (url.pathname.endsWith('/list-review.json')) data = { last_updated: '2026-09-19' }
     else {

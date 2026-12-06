@@ -207,6 +207,26 @@ class BoxTests(unittest.TestCase):
             (root / "history/adjusted/X.json").write_text(json.dumps(history))
             self.assertTrue(all(bar["rsi_value"] is None for bar in generate_boxes(root)["rows"][0]["bars"]))
 
+    def test_quality_scan_uses_only_its_collection_and_preserves_active_output(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'history/adjusted').mkdir(parents=True)
+            daily = bars(([100] * 5 + [140] * 5) * 6)
+            dashboard = {'updated_at': 'same', 'data_date': daily[-1]['time'].replace('-', ''),
+                         'collections': [{'id': 'quality', 'codes': ['QUALITY', 'MISSING']}, {'id': 'research', 'codes': ['ACTIVE']}],
+                         'adjustments': {'adjusted': {'rows': [{'code': code, 'name': code} for code in ['QUALITY', 'ACTIVE']]}}}
+            (root / 'dashboard.json').write_text(json.dumps(dashboard))
+            history = {'code': 'QUALITY', 'adjustment': 'adjusted', 'updated_at': 'same', 'actual_end': daily[-1]['time'], 'daily': daily}
+            (root / 'history/adjusted/QUALITY.json').write_text(json.dumps(history))
+            (root / 'boxes.json').write_text('active scan retained')
+            result = generate_boxes(root, 'quality', 'quality-boxes.json')
+            self.assertEqual(result['collection_id'], 'quality')
+            self.assertEqual(result['universe_count'], 2)
+            self.assertEqual([row['code'] for row in result['rows']], ['QUALITY'])
+            self.assertEqual([row['code'] for row in result['errors']], ['MISSING'])
+            self.assertEqual((root / 'boxes.json').read_text(), 'active scan retained')
+            self.assertEqual(json.loads((root / 'quality-boxes.json').read_text(encoding='utf-8'))['schema_version'], 4)
+
     def test_export_rejects_wrong_version_and_preserves_previous(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

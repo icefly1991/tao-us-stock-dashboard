@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import sys
+import json
 import unittest
 from dataclasses import replace
 from unittest.mock import Mock
@@ -14,6 +15,30 @@ from data_pipeline.yfinance_client import YFinancePipelineClient
 
 
 class CollectionTests(unittest.TestCase):
+    def test_quality_snapshot_and_existing_memberships(self):
+        items = load_watchlist(STOCK_LIST_FILE)
+        report = json.loads((STOCK_LIST_FILE.parents[1] / 'docs/reviews/2026-12-05-quality-pool.json').read_text(encoding='utf-8'))
+        selected = {item.code for item in items if item.quality}
+        self.assertEqual(len(selected), 100)
+        self.assertEqual(selected, {row['symbol'] for row in report['rows']})
+        self.assertFalse(selected & {'PG', 'CRWV', 'NBIS', 'ORCL', 'COIN', 'NVDA'})
+        self.assertTrue({'APP', 'NKE', 'MCD', 'HOOD'} <= selected)
+        self.assertEqual(sum(item.watchlist == 'original' for item in items), 46)
+        self.assertEqual(sum(bool(item.tier) for item in items), 101)
+        self.assertEqual(sum(item.pool for item in items), 234)
+
+    def test_quality_summary_counts_shared_missing_and_suspended_separately(self):
+        items = [WatchlistItem('SHARED', 'Shared', 'SHARED', 'stock', tier='A', quality=True),
+                 WatchlistItem('MISSING', 'Missing', 'MISSING', 'stock', watchlist='', quality=True),
+                 WatchlistItem('SUSP', 'Suspended', 'SUSP', 'stock', watchlist='', trading_status='suspended', quality=True),
+                 WatchlistItem('OTHER', 'Other', 'OTHER', 'stock', tier='B')]
+        payload = build_dashboard_payload({'adjusted': [{'code': 'SHARED', 'today_return_pct': 1}, {'code': 'OTHER', 'today_return_pct': -1}],
+                                           'raw': [{'code': 'SHARED', 'today_return_pct': -1}]}, [], 4, watchlist=items)
+        quality = next(row for row in payload['collections'] if row['id'] == 'quality')
+        self.assertEqual(quality['codes'], ['SHARED', 'MISSING', 'SUSP'])
+        self.assertEqual(quality['summaries']['adjusted'], {'watchlist_total': 3, 'today_up': 1, 'today_down': 0})
+        self.assertEqual(quality['summaries']['raw']['today_down'], 1)
+
     def test_suspended_skipped_but_retained_in_total_and_metadata(self):
         items = load_watchlist(STOCK_LIST_FILE)
         pstg = next(item for item in items if item.code == "PSTG")
@@ -51,10 +76,10 @@ class CollectionTests(unittest.TestCase):
         self.assertTrue({'PL', 'LUMN'} <= observation)
         self.assertNotIn('ROKU', observation)
         self.assertNotIn("CFLT", {item.code for item in items})
-        self.assertEqual(len(items), 351)
+        self.assertEqual(len(items), 439)
         self.assertEqual(sum(item.pool for item in items), 234)
         self.assertEqual(len([item for item in items if item.watchlist == 'original' or item.tier]), 135)
-        self.assertEqual(len({item.symbol for item in items}), 351)
+        self.assertEqual(len({item.symbol for item in items}), 439)
         self.assertEqual([sum(item.tier == tier for item in items) for tier in "ABC"], [30, 36, 35])
         self.assertEqual(len(original & {item.code for item in items if item.tier}), 12)
 

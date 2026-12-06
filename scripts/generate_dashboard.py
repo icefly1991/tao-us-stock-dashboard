@@ -110,6 +110,8 @@ def main() -> None:
     generate_boxes(config.output_json_file.parent)
     if any(item.pool for item in config.watchlist):
         generate_boxes(config.output_json_file.parent, "pool", "pool-boxes.json")
+    if any(item.quality for item in config.watchlist):
+        generate_boxes(config.output_json_file.parent, "quality", "quality-boxes.json")
     if target:
         export_dashboard(config.output_json_file.parent / "update-state.json",
                          {"data_date": target, "revision": os.environ.get("GITHUB_SHA", ""),

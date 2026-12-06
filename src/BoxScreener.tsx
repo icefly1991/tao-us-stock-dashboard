@@ -10,6 +10,7 @@ import { FundamentalBadge, FundamentalSummary, PoolFilter } from './PoolReview'
 import { usePoolReview, matchesPoolReview } from './poolReviewData'
 import { useEffect, useMemo, useState } from 'react'
 import ListReviewNotice from './ListReviewNotice'
+import QualityListInfo from './QualityListInfo'
 import SectorEtf from './SectorEtf'
 import type { EtfHolding } from './sectorEtfData'
 import { isBoxScan } from './dataValidation'
@@ -39,7 +40,7 @@ type Box = WindowBox & {
   prior_box?: { window_days: number; low: number; high: number; width_pct: number } | null
 }
 
-type Scan = { schema_version: number; updated_at: string; data_date: string; source: string; universe: string; universe_count: number; rows: Box[]; errors: { code: string; error: string }[] }
+type Scan = { collection_id?: string; schema_version: number; updated_at: string; data_date: string; source: string; universe: string; universe_count: number; rows: Box[]; errors: { code: string; error: string }[] }
 const statusLabels: Record<string, string> = { match: '已验证', watch: '待观察', rejected: '未成箱体', slow: '平均周期过长', broken: '下破箱体', breakout: '向上突破', outside: '暂时越界', insufficient: '历史不足', excluded: '高位 / 暴涨排除' }
 const statusOrder: Record<string, number> = { match: 0, watch: 1, outside: 2, breakout: 3, broken: 4, rejected: 5, insufficient: 6, slow: 7, excluded: 8 }
 const volumeText = (value?: number | null) => value == null ? '—' : new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 0 }).format(value) + ' 股'
@@ -156,7 +157,7 @@ function LongRangeChart({ row }: { row: Box }) {
   </div>
 }
 
-export default function BoxScreener({ pool = false, financing }: { pool?: boolean; financing?: { data: FinancingReview | null; error: boolean } }) {
+export default function BoxScreener({ pool = false, quality = false, financing }: { pool?: boolean; quality?: boolean; financing?: { data: FinancingReview | null; error: boolean } }) {
   const governance = useGovernance()
   const review = usePoolReview(pool)
   const [grade, setGrade] = useState('all')
@@ -168,17 +169,17 @@ export default function BoxScreener({ pool = false, financing }: { pool?: boolea
   const [selected, setSelected] = useState('')
   const [comparison, setComparison] = useState<{ code: string; days: number } | null>(null)
   useEffect(() => {
-    document.title = `${pool ? '高风险公司箱体研究' : '箱体观察'} · Tao 美股趋势看板`
+    document.title = `${quality ? '高质量股箱体观察' : pool ? '高风险公司箱体研究' : '箱体观察'} · Tao 美股趋势看板`
     const controller = new AbortController()
-    fetch(`${import.meta.env.BASE_URL}data/${pool ? 'pool-boxes' : 'boxes'}.json`, { signal: controller.signal }).then(response => {
+    fetch(`${import.meta.env.BASE_URL}data/${quality ? 'quality-boxes' : pool ? 'pool-boxes' : 'boxes'}.json`, { signal: controller.signal }).then(response => {
       if (!response.ok) throw new Error('missing')
       return response.json() as Promise<Scan>
     }).then(result => {
-      if (!isBoxScan(result)) throw new Error('invalid')
+      if (!isBoxScan(result) || (quality && result.collection_id !== 'quality')) throw new Error('invalid')
       setData(result)
     }).catch(error => { if (error.name !== 'AbortError') setError(true) })
     return () => controller.abort()
-  }, [pool])
+  }, [pool, quality])
   const rows = useMemo(() => (data?.rows ?? []).filter(row =>
     (!pool || matchesPoolReview(review.data?.rows.find(item => item.code === row.code), grade, category)) &&
     (filter === 'all' || (filter === 'candidates' ? ['match', 'watch'].includes(row.status) : row.status === filter)) && `${row.code} ${row.name}`.toLowerCase().includes(query.toLowerCase()),
@@ -190,23 +191,24 @@ export default function BoxScreener({ pool = false, financing }: { pool?: boolea
   const watching = data?.rows.filter(row => row.status === 'watch').length ?? 0
   return <main className="box-page">
     <header className="box-hero">
-      <PageNavigation page={pool ? 'pool-boxes' : 'boxes'} />
+      <PageNavigation page={quality ? 'quality-boxes' : pool ? 'pool-boxes' : 'boxes'} />
       <div className="box-hero-heading"><div>
       <div className="box-eyebrow">仅复权日线 · 回顾性形态</div>
-      <h1>{pool ? '高风险公司箱体研究' : '宽箱体形态识别'}</h1>
-      <p>{pool ? '经营困境与潜在反转跟踪。' : '形态筛选，基本面待复核。'}</p>
+      <h1>{quality ? '高质量股箱体观察' : pool ? '高风险公司箱体研究' : '宽箱体形态识别'}</h1>
+      {quality && <QualityListInfo />}
+      <p>{quality ? '宽箱体形态识别 · 仅扫描高质量列表。' : pool ? '经营困境与潜在反转跟踪。' : '形态筛选，基本面待复核。'}</p>
       </div>{data && <DataFreshness updatedAt={data.updated_at} dataDate={data.data_date} />}</div>
     </header>
     {error ? <section className="box-panel" role="alert">箱体数据暂不可用。<button className="underline" onClick={() => window.location.reload()}>刷新重试</button></section> : !data ? <section className="box-panel" role="status">正在读取扫描结果…</section> : <>
       <section className="box-stats" aria-label="扫描概况">
-        <div><small>本轮扫描范围</small><strong>{data.universe_count}<em>只</em></strong><span>{pool ? '高风险公司股票池' : '活跃列表 · 固定扫描池'}</span></div>
-        <div><small>形态候选</small><strong>{matches + watching}<em>只</em></strong><span>已验证 {matches} · 待观察 {watching}{!pool && ' · 基本面待复核'}</span></div>
+        <div><small>本轮扫描范围</small><strong>{data.universe_count}<em>只</em></strong><span>{quality ? '高质量列表 · 固定扫描池' : pool ? '高风险公司股票池' : '活跃列表 · 固定扫描池'}</span></div>
+        <div><small>形态候选</small><strong>{matches + watching}<em>只</em></strong><span>已验证 {matches} · 待观察 {watching}{!pool && !quality && ' · 基本面待复核'}</span></div>
       </section>
-      {!pool && <ListReviewNotice />}
+      {!pool && !quality && <ListReviewNotice />}
       {pool && <PoolFilter review={review.data} error={review.error} value={grade} onChange={setGrade} category={category} onCategoryChange={setCategory} />}
 
       <section className="box-panel">
-        <div className="box-toolbar"><div><h2>形态候选</h2><p>已验证优先 · 同类按空间效率排序</p></div>{!pool && <button className="box-reference" onClick={() => { setFilter('all'); setQuery('CRWV'); setSelected('CRWV') }}>查看 CRWV 对照</button>}</div>
+        <div className="box-toolbar"><div><h2>形态候选</h2><p>已验证优先 · 同类按空间效率排序</p></div>{!pool && !quality && <button className="box-reference" onClick={() => { setFilter('all'); setQuery('CRWV'); setSelected('CRWV') }}>查看 CRWV 对照</button>}</div>
         <div className="box-filters"><label>状态<select aria-label="状态" value={filter} onChange={event => setFilter(event.target.value)}><option value="candidates">候选（已验证 / 待观察）</option><option value="all">全部结果（含已排除）</option>{Object.entries(statusLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label><label>查找股票<input aria-label="查找股票" value={query} onChange={event => setQuery(event.target.value)} placeholder="代码或公司名称" /></label><span>{rows.length} 个结果</span></div>
         <div className="box-table-scroll"><table className="box-table"><thead><tr><th>股票 / 形态</th><th>箱体下沿–上沿</th><th>箱体幅度 / 内部空间</th><th>平均周期 / 完成轮数</th><th>当前未完成</th><th>空间效率</th><th>箱体位置</th><th>长期位置 / 一年涨幅</th></tr></thead><tbody>{rows.map(row => <tr key={row.code} className={active?.code === row.code ? 'selected' : ''}>
           <td data-label="股票 / 形态"><button aria-pressed={active?.code === row.code} onClick={() => setSelected(row.code)}><strong>{row.code}</strong><span>{row.name}</span></button>{pool && <FundamentalBadge compact assessment={review.data?.rows.find(item => item.code === row.code)} />}<span className={`box-status ${row.status}`}>{statusLabels[row.status]}</span><small className="box-history-note">{row.window_days ?? '—'}日窗口{row.contracting ? ' · 宽转窄' : ''}</small></td>
@@ -232,8 +234,8 @@ export default function BoxScreener({ pool = false, financing }: { pool?: boolea
         <div className="box-detail-stats"><span>边界空间 <b>{number(active.width_pct, '%')}</b></span><span>内部空间 <b>{number(active.inner_space_pct, '%')}</b></span><span>空间效率 <b>{number(active.efficiency, '', 2)} 百分点/天</b></span></div>
         <BoxChart key={`${active.code}:${active.window_days}`} row={active} />
         <LongRangeChart row={active} />
-        {active.status === 'excluded' && <p className="box-footnote">原始形态：{statusLabels[active.shape_status ?? 'watch']} · {active.shape_reason}。仅从箱体候选排除，活跃列表仍保留。</p>}
-        <div className="box-detail-stats"><span>窗口内收盘占比 <b>{number(active.occupancy_pct, '%')}</b></span><span>识别区间 <b>{active.window_start ?? '—'} — {active.window_end ?? '—'}</b></span>{!pool && <span>业务复核 <b>待完成</b></span>}</div>
+        {active.status === 'excluded' && <p className="box-footnote">原始形态：{statusLabels[active.shape_status ?? 'watch']} · {active.shape_reason}。仅从箱体候选排除，{quality ? '高质量' : '活跃'}列表仍保留。</p>}
+        <div className="box-detail-stats"><span>窗口内收盘占比 <b>{number(active.occupancy_pct, '%')}</b></span><span>识别区间 <b>{active.window_start ?? '—'} — {active.window_end ?? '—'}</b></span>{!pool && !quality && <span>业务复核 <b>待完成</b></span>}</div>
         <div className="box-cycle-summary">
           <strong>完整轮次 {active.round_count ?? 0} 轮 · 平均 {number(active.cycle_days, ' 自然日')}</strong>
           <p>最近完成一轮：{number(active.latest_cycle_days, ' 自然日')}；当前未完成：{number(active.pending_days, ' 自然日', 0)}{active.pending_start ? `（从 ${active.pending_start} 开始，已完成${active.pending_completed_legs ?? 0}/3个单程，${active.pending_phase === 'awaiting_low' ? '等待进入下区' : '等待进入上区'}）` : '（尚未进入边界区域）'}。</p>
@@ -247,8 +249,8 @@ export default function BoxScreener({ pool = false, financing }: { pool?: boolea
         <p>60/90/120/252日窗口；幅度≥20%，已完成轮次平均≤120自然日。一轮为三个交替单程，未完成耗时不参与平均。</p>
         <p>四年区间位置≥80%、一年涨幅≥100%或较一年低点涨幅≥200%排除。日常扫描本页名单，名单手动维护。</p>
         <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/BOX_DEFINITIONS.md" target="_blank" rel="noreferrer">完整箱体方法</a>
-        <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/LIST_REVIEW.md" target="_blank" rel="noreferrer">选股标准</a>
-        <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/ACTIVE_LIST_UPDATE.md" target="_blank" rel="noreferrer">名单维护</a>
+        {!quality && <><a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/LIST_REVIEW.md" target="_blank" rel="noreferrer">选股标准</a>
+        <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/ACTIVE_LIST_UPDATE.md" target="_blank" rel="noreferrer">名单维护</a></>}
       </details>
       {data.errors.length > 0 && <section className="box-panel"><details><summary>未完成扫描：{data.errors.length} 只</summary>{data.errors.map(item => <p key={item.code}>{item.code}：{item.error}</p>)}</details></section>}
       <footer className="box-footer">{data.source ?? 'yfinance'} · {data.universe} · 数据和形态仅供研究</footer>

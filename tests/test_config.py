@@ -54,6 +54,17 @@ class WatchlistTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "membership"):
                 load_watchlist(path)
 
+    def test_quality_membership_is_optional_independent_and_validated(self):
+        header = "code,name,symbol,asset_type,watchlist,tier,quality\n"
+        items = load_watchlist(self.write_csv(header + "ONLY,Only,ONLY,stock,,,quality\nSHARED,Shared,SHARED,stock,original,A,quality\n"))
+        self.assertTrue(all(item.quality for item in items))
+        self.assertEqual(items[0].watchlist, "")
+        self.assertEqual(items[1].tier, "A")
+        legacy = load_watchlist(self.write_csv("code,name,symbol,asset_type\nOLD,Old,OLD,stock\n"))
+        self.assertFalse(legacy[0].quality)
+        with self.assertRaisesRegex(RuntimeError, "quality membership"):
+            load_watchlist(self.write_csv(header + "BAD,Bad,BAD,stock,,,true\n"))
+
 
 if __name__ == "__main__":
     unittest.main()

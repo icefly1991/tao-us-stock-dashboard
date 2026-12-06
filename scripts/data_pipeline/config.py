@@ -31,6 +31,7 @@ class WatchlistItem:
     business: str = ""
     pool: bool = False
     sector_etf: str = ""
+    quality: bool = False
 
 
 @dataclass(frozen=True)
@@ -85,6 +86,9 @@ def load_watchlist(path: Path) -> list[WatchlistItem]:
             tier = (row.get("tier") or "").strip().upper()
             trading_status = (row.get("trading_status") or "active").strip()
             status_note = (row.get("status_note") or "").strip()
+            quality_value = (row.get("quality") or "").strip()
+            if quality_value not in {"", "quality"}:
+                raise RuntimeError(f"Unsupported quality membership on row {row_number} in {path}")
             pool_value = (row.get("pool") or "").strip()
             if pool_value not in {"", "tradingview"}:
                 raise RuntimeError(f"Unsupported pool on row {row_number} in {path}")
@@ -94,7 +98,7 @@ def load_watchlist(path: Path) -> list[WatchlistItem]:
                 raise RuntimeError(f"Unsupported trading_status on row {row_number} in {path}")
             if watchlist not in {"", "original"} or tier not in {"", "A", "B", "C"}:
                 raise RuntimeError(f"Unsupported list membership on row {row_number} in {path}")
-            if not watchlist and not tier and not pool_value:
+            if not watchlist and not tier and not pool_value and not quality_value:
                 raise RuntimeError(f"Missing list membership on row {row_number} in {path}")
             if not code:
                 continue
@@ -112,6 +116,7 @@ def load_watchlist(path: Path) -> list[WatchlistItem]:
                     status_note=status_note,
                     business=(row.get("business") or "").strip(),
                     pool=pool_value == "tradingview",
+                    quality=quality_value == "quality",
                     sector_etf=(row.get("sector_etf") or "").strip(),
                 )
             )
