@@ -1,6 +1,6 @@
 ## CR-055 / UI-051 / DATA-041（2026-12-05）高质量股观察列表
 
-Accepted：用户确认RES-020名单并要求#/quality和#/quality-boxes。独立100只、CSV quality=quality；可与其他集合重合，原持仓46/活跃101/隐藏高风险234成员不变，总439。复用现有五视图、两口径、since 11/5、K线和v4箱体规则；理由只在两页标题区链接研究报告。dashboard增加quality集合，独立quality-boxes.json v4及collection_id标识，旧快照不回退其他池。quality-review.json静态研究2026-12-05/到期2027-06-05，北京时间半年到期提示，用户确认后手动更新，不自动研究/换股或注册外部提醒。新增公司的其他专项覆盖保留待核实，行情刷新不续研究。尚未部署，验证及最终状态见OPERATIONS。
+Accepted：用户确认RES-020名单并要求#/quality和#/quality-boxes。独立100只、CSV quality=quality；可与其他集合重合，原持仓46/活跃101/隐藏高风险234成员不变，总439。复用现有五视图、两口径、since 11/5、K线和v4箱体规则；理由只在两页标题区链接研究报告。dashboard增加quality集合，独立quality-boxes.json v4及collection_id标识，旧快照不回退其他池。quality-review.json静态研究2026-12-05/到期2027-06-05，北京时间半年到期提示，用户确认后手动更新，不自动研究/换股或注册外部提醒。新增公司的其他专项覆盖保留待核实，行情刷新不续研究。已发布af4a798 / Actions47619155443全部成功；187 Python、4 Node、132 Chromium及lint/build通过，线上质量100行两口径/五视图/七尺寸70组及独立箱体/报告通过。线上行情437成功/2失败（原活跃SITM、隐藏WEAV），874历史/0图表错误；新池100行情和扫描全成功。data_date20261204、纽约2026-12-06 01:47。详见OPERATIONS最终记录。
 
 CR-054已发布验证：e123601 / Actions43080966483全部成功，183 Python、4 Node、116 Chromium及lint/build通过。线上活跃101行、两口径、五视图、七尺寸70组逐行数值/单行/边界检查通过，实际字号至少10px；data_date20261110、纽约2026-11-11 13:51，350行情成功/1失败（隐藏池WEAV）、700历史文件/0图表错误。活跃总表及A/B/C已有since 11/5，1024–1279px沿用持仓四栏带标签分组。JSON契约、名单及研究日期沿用原基线。详见OPERATIONS最终记录。
 

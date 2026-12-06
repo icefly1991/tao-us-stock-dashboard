@@ -1,3 +1,15 @@
+## CR-055 / UI-051 / DATA-041 已发布验证（2026-12-05任务）
+
+功能提交af4a79894ae097c1a0d266dae26d50fbf207eaa9已push；[Actions47619155443](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/47619155443)的prepare、checks、build、deploy全部成功。云端187 Python、4 Node、132 Chromium、lint及build全部通过。此前“本地实现/尚未发布”均为阶段记录，以本段为最终状态。
+
+线上[高质量股观察列表](https://icefly1991.github.io/tao-us-stock-dashboard/#/quality)和[高质量股箱体观察](https://icefly1991.github.io/tao-us-stock-dashboard/#/quality-boxes)已可访问；两页小标题链接[100只入选理由与研究报告](https://icefly1991.github.io/tao-us-stock-dashboard/reports/2026-12-05-quality-pool.html)。update-state.revision与功能提交一致，data_date20261204、updated_at纽约2026-12-06 01:47（来自实际发布元数据，区别于本地任务日期）。线上持仓46、活跃101、隐藏高风险234、高质量100；新池两口径均100可用，箱体100扫描/0错误，报告100卡片，研究2026-12-05/半年复核2027-06-05未推进。
+
+云端行情437成功/2失败、874历史文件/0图表错误。SITM原活跃成员本批历史不足两根，活跃箱体100成功/1错误；WEAV隐藏池仍缺目标日（最后可用20261023），高风险箱体233成功/1错误。两项均沿用普通单只失败规则，未伪装成功、停牌或以旧价填新价；高质量池不含这两只，行情及扫描100/100成功。新页错误提示只统计本集合，其他页缺失提示保留。
+
+线上复验：真实100行、两口径、五视图、320/390/768/1024/1280/1440/1920共70组逐行since数值、所有单元格/页面边界、单行与实际字号至少10px；since升降排序、高质量箱体七尺寸全部100结果、报告100卡片及0浏览器错误通过。静态原7份研究文件及新quality-review共8份逐JSON对比一致；报告JSON与已确认研究快照一致，行情未刷新研究日期。证据.cache/cr055-live.log、cr055-live-assets.log及cr055-live-quality/boxes截图（不入Git）。
+
+契约兼容扩展与未完成专项核查范围见CR-055、COLUMN_RULES；未创建自动换股或外部提醒。页面到期提示后由用户确认更新。当前无需用户操作账号或密钥。
+
 ## 2026-12-05 · CR-055 / UI-051 / DATA-041 本地验证（尚未push/部署）
 
 用户确认RES-020的100只名单，要求仿照活跃列表新增行情页与箱体页，并仅在小标题区链接入选理由。已实现#/quality、#/quality-boxes及报告静态发布副本；CSV quality=quality唯一管理成员，与旧集合可重合。原351行所有身份、名称、归属、业务、ETF字段逐项不变，追加88只，共439唯一证券；原持仓46、活跃101、高风险234不变。
