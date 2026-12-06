@@ -8,7 +8,7 @@ from research_governance import build_governance, distress_summary
 
 class GovernanceTests(unittest.TestCase):
     def setUp(self):
-        self.coverage = json.loads(Path('docs/reviews/2026-11-06-governance-coverage.json').read_text(encoding='utf-8'))
+        self.coverage = json.loads(Path('scripts/governance_coverage.json').read_text(encoding='utf-8'))
         self.events = json.loads(Path('scripts/governance_events.json').read_text(encoding='utf-8'))
         self.members = {r['code'] for r in self.coverage['rows']}
         self.events['overrides'] = {code: items for code, items in self.events['overrides'].items() if code in self.members}
@@ -42,8 +42,8 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(rows['IREN']['events'], [])
         self.assertEqual(rows['IREN']['coverage'], 'screened')
         self.assertEqual(rows['IBIT']['coverage'], 'not_applicable')
-        due = (date.fromisoformat(self.coverage['reviewed_at']) + timedelta(days=30)).isoformat()
-        self.assertTrue(all(e['review_due_at'] == due for row in rows.values() for e in row['events'] if e['state'] == 'current'))
+        self.assertTrue(all(e['review_due_at'] == (date.fromisoformat(row.get('reviewed_at', self.coverage['reviewed_at'])) + timedelta(days=30)).isoformat()
+                            for row in rows.values() for e in row['events'] if e['state'] == 'current'))
         investigation = next(e for e in rows['CVNA']['events'] if e['kind'] == 'enforcement')
         self.assertEqual(investigation['state'], 'resolved')
         self.assertEqual(rows['IONQ']['events'][0]['kind'], 'controls')
@@ -53,6 +53,19 @@ class GovernanceTests(unittest.TestCase):
         for reviewed in [list(self.members)[:-1], list(self.members) + ['HUBG'], list(self.members) + [next(iter(self.members))]]:
             with self.assertRaises(ValueError):
                 build_governance(self.coverage, {**self.events, 'reviewed_codes': reviewed}, self.members)
+
+    def test_mixed_review_dates_do_not_renew_previous_company_or_hide_controls(self):
+        rows = {r['code']: r for r in build_governance(self.coverage, self.events, self.members)['rows']}
+        self.assertEqual(rows['SMCI']['reviewed_at'], '2026-11-06')
+        self.assertEqual(rows['MPWR']['reviewed_at'], '2026-12-05')
+        self.assertTrue(all(e['review_due_at'] == '2026-12-06' for e in rows['SMCI']['events'] if e['state'] == 'current'))
+        self.assertEqual(rows['MPWR']['events'][0]['review_due_at'], '2027-01-04')
+        self.assertEqual(rows['MPWR']['events'][0]['legal_status'], 'disclosed')
+        self.assertEqual(rows['MPWR']['distress']['level'], 'not_flagged')
+        invalid = copy.deepcopy(self.coverage)
+        invalid['rows'][0]['reviewed_at'] = '2099-01-01'
+        with self.assertRaisesRegex(ValueError, 'batch date'):
+            build_governance(invalid, self.events, self.members)
 
     def test_survival_risk_not_inferred_from_criminal_or_controls_severity(self):
         rows = {r['code']: r for r in build_governance(self.coverage, self.events, self.members)['rows']}

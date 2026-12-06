@@ -891,8 +891,8 @@
       "group": "半导体与电子硬件",
       "decision": "纳入半年度研究池",
       "reason": "电源管理芯片有技术及设计导入壁垒，净现金较好",
-      "risk": "AI客户集中、外包制造与高估值",
-      "classification": "通过本轮筛选",
+      "risk": "AI客户集中、外包制造与高估值；另据2026年三季报，递延所得税重大内控缺陷截至9月30日尚未整改，列入治理观察；不等同认定造假或生存危机。",
+      "classification": "入池保留；内控缺陷观察",
       "price_data_date": "2026-12-04",
       "tr_3m_pct": 6.029888967909045,
       "tr_samples": 64,
@@ -938,6 +938,10 @@
         {
           "title": "Yahoo日线历史",
           "url": "https://finance.yahoo.com/quote/MPWR/history/"
+        },
+        {
+          "title": "补充核查：MPWR Q3 10-Q Item 4 Controls and Procedures",
+          "url": "https://www.sec.gov/Archives/edgar/data/1280452/000162828026069440/mpwr-20260930.htm"
         }
       ],
       "additional_filings": [
@@ -8318,5 +8322,20 @@
         }
       ]
     }
-  ]
+  ],
+  "column_research_update": {
+    "reviewed_at": "2026-12-05",
+    "change_request": "CR-056",
+    "business": 100,
+    "etf_verified": 100,
+    "analyst_targets_available": 100,
+    "conditional_valuations_available": 100,
+    "valuation_new_or_expired_refreshed": 90,
+    "valuation_existing_valid_retained": 10,
+    "financing_complete": 10,
+    "financing_partial": 90,
+    "financing_unreviewed": 0,
+    "governance_covered": 100,
+    "limits": "初始入选报告与后续原有列补查分别记录。90只融资仍未穷尽净工具余额及完整未来偿债/可动用资金，不能宣称全部核实。三档为条件现金预算，不是公司公布价格或保证底价。"
+  }
 }

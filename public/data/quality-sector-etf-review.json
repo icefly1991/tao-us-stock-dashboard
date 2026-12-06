@@ -1,0 +1,2193 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-05",
+  "scope": "quality_companies",
+  "funds": {
+    "BUG": {
+      "name": "Cybersecurity ETF | BUG | Global X ETFs",
+      "theme": "网络安全",
+      "issuer": "globalx",
+      "source": "https://www.globalxetfs.com/funds/bug",
+      "as_of": "2026-12-04",
+      "sha256": "eefad3ae43fcebbcf632e9065939776e7d35e7740af228691b9ac17fd1b2c85a"
+    },
+    "EBIZ": {
+      "name": "E-commerce ETF | EBIZ | Global X ETFs",
+      "theme": "电子商务",
+      "issuer": "globalx",
+      "source": "https://www.globalxetfs.com/funds/ebiz",
+      "as_of": "2026-12-04",
+      "sha256": "4fee4d33b0507a8e078e0fbd8e634a4e28cdc2617572d91f599bfed960bb0415"
+    },
+    "IBB": {
+      "name": "iShares Biotechnology ETF",
+      "theme": "生物科技",
+      "issuer": "ishares",
+      "source": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf/latest-holdings.csv",
+      "as_of": "2026-12-03",
+      "sha256": "b23dcdb27e5dd4bdb594c100a1d97b10f333a78125237178f9fbed7f61abd407"
+    },
+    "IGV": {
+      "name": "iShares Expanded Tech-Software Sector ETF",
+      "theme": "软件",
+      "issuer": "ishares",
+      "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv",
+      "as_of": "2026-12-03",
+      "sha256": "b002c9080c793e69101cbd0d1c6172d5fec4ba4894bbf189d8c410fd6914582e"
+    },
+    "IHI": {
+      "name": "iShares U.S. Medical Devices ETF",
+      "theme": "医疗器械",
+      "issuer": "ishares",
+      "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv",
+      "as_of": "2026-12-03",
+      "sha256": "b8a1a2f999aba35c2c59b2f45ade155960b761d2787c0f04b7a7f6d04048fe56"
+    },
+    "IYC": {
+      "name": "iShares U.S. Consumer Discretionary ETF",
+      "theme": "可选消费",
+      "issuer": "ishares",
+      "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv",
+      "as_of": "2026-12-03",
+      "sha256": "61d809c83d49c533c07235984b399aad718844d956f341e7a70cf52a49e7bb67"
+    },
+    "IYJ": {
+      "name": "iShares U.S. Industrials ETF",
+      "theme": "工业",
+      "issuer": "ishares",
+      "source": "https://www.ishares.com/us/products/239514/ishares-u-s-industrials-etf/latest-holdings.csv",
+      "as_of": "2026-12-03",
+      "sha256": "99289145a4cb4102c97e4e2f32e8da6c1b0fe8a715adab171f1363ee0b7d63ab"
+    },
+    "IYW": {
+      "name": "iShares U.S. Technology ETF",
+      "theme": "信息技术",
+      "issuer": "ishares",
+      "source": "https://www.ishares.com/us/products/239522/ishares-u-s-technology-etf/latest-holdings.csv",
+      "as_of": "2026-12-03",
+      "sha256": "427918e9a15c566f8a94225303b15a8508f312f7bbc626604338a7ddf2c666ca"
+    },
+    "KCE": {
+      "name": "State Street® SPDR® S&P® Capital Markets ETF",
+      "theme": "资本市场",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "62de92a0d863b82d4c7a92cb7bb35af2a8f30e45679ab1e59630f327c11e9c21"
+    },
+    "RING": {
+      "name": "iShares MSCI Global Gold Miners ETF",
+      "theme": "黄金矿业",
+      "issuer": "ishares",
+      "source": "https://www.ishares.com/us/products/239654/ishares-msci-global-gold-miners-etf/latest-holdings.csv",
+      "as_of": "2026-12-03",
+      "sha256": "98ae5dc78cf85c65af732bdc9fd00b413f6118aa23c8138eb9c096883a6fa362"
+    },
+    "SOXX": {
+      "name": "iShares Semiconductor ETF",
+      "theme": "半导体",
+      "issuer": "ishares",
+      "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv",
+      "as_of": "2026-12-03",
+      "sha256": "0efa086ba5ec247655b7a7ebdac74ef2b859290e1a33dc51b79a625ec01815d3"
+    },
+    "XAR": {
+      "name": "State Street® SPDR® S&P® Aerospace & Defense ETF",
+      "theme": "航空航天与国防",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xar.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "82a396254bf251a63477c3412c570a984929d02399b255c3ea7a172650997134"
+    },
+    "XHB": {
+      "name": "State Street® SPDR® S&P® Homebuilders ETF",
+      "theme": "住宅建筑",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xhb.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "31426569d8e778ca434edf872e89cc20c5ab7861343c155f7b8561738c73b06b"
+    },
+    "XLB": {
+      "name": "State Street® Materials Select Sector SPDR® ETF",
+      "theme": "原材料",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlb.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "bf9815bf9e595f2e97a836a00ed68b1e37312e47a016149ac0b1c6ee89e9b9c1"
+    },
+    "XLC": {
+      "name": "State Street® Communication Services Select Sector SPDR® ETF",
+      "theme": "通信服务",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlc.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "7bd3714bd68e5e73c41e488941453584d7a65a215c622362fef24d41d0428fa6"
+    },
+    "XLE": {
+      "name": "State Street® Energy Select Sector SPDR® ETF",
+      "theme": "能源",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "71e3fad9b150fe61293505e77b8cb2d40fc9b586d4d39aa5fece3183b3a17e9c"
+    },
+    "XLF": {
+      "name": "State Street® Financial Select Sector SPDR® ETF",
+      "theme": "金融",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlf.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "f9dc67a29f9459b48f0a51387c0844e41b2572ff3ba606876c97030cf4a54648"
+    },
+    "XLI": {
+      "name": "State Street® Industrial Select Sector SPDR® ETF",
+      "theme": "工业",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "8e9954568a4fd1f2b0bda78027a3d52d0ea4c71852eaceeeb4f160ae34a8797b"
+    },
+    "XLK": {
+      "name": "State Street® Technology Select Sector SPDR® ETF",
+      "theme": "信息技术",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "8194e800ef6fb7714535f8c8e9b4931a6a5b8a466a7bad374bf91054b54b2b30"
+    },
+    "XLV": {
+      "name": "State Street® Health Care Select Sector SPDR® ETF",
+      "theme": "医疗保健",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlv.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "ca1fa1d5219fecf37a30ecddeb9b121a30a237b665ce8ce945d5e4a0f5e9dd5b"
+    },
+    "XLY": {
+      "name": "State Street® Consumer Discretionary Select Sector SPDR® ETF",
+      "theme": "可选消费",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xly.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "9b088ebb7c3a4e0d773b6ee80fd7f20880171679ecb1529b1a45440e53ccc79a"
+    },
+    "XME": {
+      "name": "State Street® SPDR® S&P® Metals & Mining ETF",
+      "theme": "金属与采矿",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xme.xlsx",
+      "as_of": "2026-12-03",
+      "sha256": "c9889ec70249a60e52b86423d0c14e612443f2661f938dac1ca1a3428a5082e4"
+    },
+    "PPH": {
+      "name": "VanEck Pharmaceutical ETF",
+      "theme": "制药",
+      "issuer": "vaneck",
+      "source": "https://www.vaneck.com/us/en/etf/equity/pph/holdings/download/xlsx/",
+      "as_of": "2026-12-03",
+      "sha256": "678a6ed50ca5acd26f5ca4491a7602cbb5e901f3f4c96089be7139a87c67c8c6"
+    }
+  },
+  "rows": [
+    {
+      "code": "HOOD",
+      "symbol": "HOOD",
+      "etf": "KCE",
+      "status": "verified",
+      "holding": {
+        "etf": "KCE",
+        "etf_name": "State Street® SPDR® S&P® Capital Markets ETF",
+        "theme": "资本市场",
+        "holding_symbol": "HOOD",
+        "holding_name": "ROBINHOOD MARKETS INC   A",
+        "identifier": "770700102",
+        "position_type": "direct_equity",
+        "shares": 64630.0,
+        "weight_pct": 1.059402,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx"
+      }
+    },
+    {
+      "code": "MCD",
+      "symbol": "MCD",
+      "etf": "XLY",
+      "status": "verified",
+      "holding": {
+        "etf": "XLY",
+        "etf_name": "State Street® Consumer Discretionary Select Sector SPDR® ETF",
+        "theme": "可选消费",
+        "holding_symbol": "MCD",
+        "holding_name": "MCDONALD S CORP",
+        "identifier": "580135101",
+        "position_type": "direct_equity",
+        "shares": 3887039.0,
+        "weight_pct": 4.627515,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xly.xlsx"
+      }
+    },
+    {
+      "code": "NKE",
+      "symbol": "NKE",
+      "etf": "XLY",
+      "status": "verified",
+      "holding": {
+        "etf": "XLY",
+        "etf_name": "State Street® Consumer Discretionary Select Sector SPDR® ETF",
+        "theme": "可选消费",
+        "holding_symbol": "NKE",
+        "holding_name": "NIKE INC  CL B",
+        "identifier": "654106103",
+        "position_type": "direct_equity",
+        "shares": 7115525.0,
+        "weight_pct": 1.087366,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xly.xlsx"
+      }
+    },
+    {
+      "code": "MSFT",
+      "symbol": "MSFT",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "MSFT",
+        "holding_name": "MICROSOFT CORP",
+        "identifier": "594918104",
+        "position_type": "direct_equity",
+        "shares": 2.78131667,
+        "weight_pct": 11.32398,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      }
+    },
+    {
+      "code": "AMD",
+      "symbol": "AMD",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "AMD",
+        "holding_name": "ADVANCED MICRO DEVICES",
+        "identifier": "007903107",
+        "position_type": "direct_equity",
+        "shares": 1.10688877,
+        "weight_pct": 4.731627,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      }
+    },
+    {
+      "code": "APP",
+      "symbol": "APP",
+      "etf": "XLC",
+      "status": "verified",
+      "holding": {
+        "etf": "XLC",
+        "etf_name": "State Street® Communication Services Select Sector SPDR® ETF",
+        "theme": "通信服务",
+        "holding_symbol": "APP",
+        "holding_name": "APPLOVIN CORP CLASS A",
+        "identifier": "03831W108",
+        "position_type": "direct_equity",
+        "shares": 3482136.0,
+        "weight_pct": 6.245787,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlc.xlsx"
+      }
+    },
+    {
+      "code": "ONON",
+      "symbol": "ONON",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "ONON",
+        "holding_name": "ON HOLDING AG CLASS A",
+        "identifier": "Ticker ONON / NYSE",
+        "position_type": "direct_equity",
+        "shares": 56028.0,
+        "weight_pct": 0.12,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "SHOP",
+      "symbol": "SHOP",
+      "etf": "EBIZ",
+      "status": "verified",
+      "holding": {
+        "etf": "EBIZ",
+        "etf_name": "E-commerce ETF | EBIZ | Global X ETFs",
+        "theme": "电子商务",
+        "holding_symbol": "SHOP",
+        "holding_name": "SHOPIFY INC - CLASS A",
+        "identifier": "BXDZ9Z0",
+        "position_type": "direct_equity",
+        "shares": 7407.0,
+        "weight_pct": 4.98,
+        "as_of": "2026-12-04",
+        "verified_on": "2026-12-05",
+        "source": "https://www.globalxetfs.com/funds/ebiz"
+      }
+    },
+    {
+      "code": "PLTR",
+      "symbol": "PLTR",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "PLTR",
+        "holding_name": "PALANTIR TECHNOLOGIES INC A",
+        "identifier": "69608A108",
+        "position_type": "direct_equity",
+        "shares": 1.74483837,
+        "weight_pct": 2.764438,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      }
+    },
+    {
+      "code": "MU",
+      "symbol": "MU",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "MU",
+        "holding_name": "MICRON TECHNOLOGY INC",
+        "identifier": "595112103",
+        "position_type": "direct_equity",
+        "shares": 5612114.0,
+        "weight_pct": 3.72304,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      }
+    },
+    {
+      "code": "CMG",
+      "symbol": "CMG",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "CMG",
+        "holding_name": "CHIPOTLE MEXICAN GRILL",
+        "identifier": "Ticker CMG / NYSE",
+        "position_type": "direct_equity",
+        "shares": 312811.0,
+        "weight_pct": 0.81,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "DOCU",
+      "symbol": "DOCU",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "DOCU",
+        "holding_name": "DOCUSIGN",
+        "identifier": "Ticker DOCU / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 826249.0,
+        "weight_pct": 0.52,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "QCOM",
+      "symbol": "QCOM",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "QCOM",
+        "holding_name": "QUALCOMM",
+        "identifier": "Ticker QCOM / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 10402443.0,
+        "weight_pct": 4.54,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "AMAT",
+      "symbol": "AMAT",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "AMAT",
+        "holding_name": "APPLIED MATERIAL",
+        "identifier": "Ticker AMAT / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 3868748.0,
+        "weight_pct": 3.44,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "LRCX",
+      "symbol": "LRCX",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "LRCX",
+        "holding_name": "LAM RESEARCH",
+        "identifier": "Ticker LRCX / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 5882116.0,
+        "weight_pct": 3.2,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "KLAC",
+      "symbol": "KLAC",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "KLAC",
+        "holding_name": "KLA",
+        "identifier": "Ticker KLAC / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 10107736.0,
+        "weight_pct": 4.03,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ASML",
+      "symbol": "ASML",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "ASML",
+        "holding_name": "ASML HOLDING ADR REPRESENTING",
+        "identifier": "Ticker ASML / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 400136.0,
+        "weight_pct": 1.41,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "TSM",
+      "symbol": "TSM",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "TSM",
+        "holding_name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
+        "identifier": "Ticker TSM / NYSE",
+        "position_type": "direct_equity",
+        "shares": 3267525.0,
+        "weight_pct": 3.17,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ADI",
+      "symbol": "ADI",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "ADI",
+        "holding_name": "ANALOG DEVICES",
+        "identifier": "Ticker ADI / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 4896979.0,
+        "weight_pct": 4.63,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "NXPI",
+      "symbol": "NXPI",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "NXPI",
+        "holding_name": "NXP SEMICONDUCTORS NV",
+        "identifier": "Ticker NXPI / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 6335319.0,
+        "weight_pct": 4.69,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "MPWR",
+      "symbol": "MPWR",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "MPWR",
+        "holding_name": "MONOLITHIC POWER SYSTEMS",
+        "identifier": "Ticker MPWR / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1162367.0,
+        "weight_pct": 4.38,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "TER",
+      "symbol": "TER",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "TER",
+        "holding_name": "TERADYNE",
+        "identifier": "Ticker TER / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 3805438.0,
+        "weight_pct": 2.5,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ANET",
+      "symbol": "ANET",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "ANET",
+        "holding_name": "ARISTA NETWORKS INC",
+        "identifier": "040413205",
+        "position_type": "direct_equity",
+        "shares": 7938906.0,
+        "weight_pct": 1.391907,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      }
+    },
+    {
+      "code": "APH",
+      "symbol": "APH",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "APH",
+        "holding_name": "AMPHENOL CORP CL A",
+        "identifier": "032095101",
+        "position_type": "direct_equity",
+        "shares": 1.87017767,
+        "weight_pct": 1.33798,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      }
+    },
+    {
+      "code": "TXN",
+      "symbol": "TXN",
+      "etf": "SOXX",
+      "status": "verified",
+      "holding": {
+        "etf": "SOXX",
+        "etf_name": "iShares Semiconductor ETF",
+        "theme": "半导体",
+        "holding_symbol": "TXN",
+        "holding_name": "TEXAS INSTRUMENT",
+        "identifier": "Ticker TXN / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 6796918.0,
+        "weight_pct": 5.17,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "CRUS",
+      "symbol": "CRUS",
+      "etf": "IYW",
+      "status": "verified",
+      "holding": {
+        "etf": "IYW",
+        "etf_name": "iShares U.S. Technology ETF",
+        "theme": "信息技术",
+        "holding_symbol": "CRUS",
+        "holding_name": "CIRRUS LOGIC",
+        "identifier": "Ticker CRUS / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 61720.0,
+        "weight_pct": 0.03,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239522/ishares-u-s-technology-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "AAPL",
+      "symbol": "AAPL",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "AAPL",
+        "holding_name": "APPLE INC",
+        "identifier": "037833100",
+        "position_type": "direct_equity",
+        "shares": 5.46639417,
+        "weight_pct": 16.526167,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      }
+    },
+    {
+      "code": "ADBE",
+      "symbol": "ADBE",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "ADBE",
+        "holding_name": "ADOBE INC",
+        "identifier": "Ticker ADBE / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1720119.0,
+        "weight_pct": 3.09,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "INTU",
+      "symbol": "INTU",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "INTU",
+        "holding_name": "INTUIT",
+        "identifier": "Ticker INTU / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1183632.0,
+        "weight_pct": 2.66,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "CDNS",
+      "symbol": "CDNS",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "CDNS",
+        "holding_name": "CADENCE DESIGN SYSTEMS",
+        "identifier": "Ticker CDNS / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1191717.0,
+        "weight_pct": 3.01,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ADSK",
+      "symbol": "ADSK",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "ADSK",
+        "holding_name": "AUTODESK",
+        "identifier": "Ticker ADSK / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 912982.0,
+        "weight_pct": 1.79,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "FTNT",
+      "symbol": "FTNT",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "FTNT",
+        "holding_name": "FORTINET",
+        "identifier": "Ticker FTNT / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 2666979.0,
+        "weight_pct": 3.62,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "CHKP",
+      "symbol": "CHKP",
+      "etf": "BUG",
+      "status": "verified",
+      "holding": {
+        "etf": "BUG",
+        "etf_name": "Cybersecurity ETF | BUG | Global X ETFs",
+        "theme": "网络安全",
+        "holding_symbol": "CHKP",
+        "holding_name": "CHECK POINT SOFTWARE TECH",
+        "identifier": "2181334",
+        "position_type": "direct_equity",
+        "shares": 764913.0,
+        "weight_pct": 4.14,
+        "as_of": "2026-12-04",
+        "verified_on": "2026-12-05",
+        "source": "https://www.globalxetfs.com/funds/bug"
+      }
+    },
+    {
+      "code": "UBER",
+      "symbol": "UBER",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "UBER",
+        "holding_name": "UBER TECHNOLOGIES",
+        "identifier": "Ticker UBER / NYSE",
+        "position_type": "direct_equity",
+        "shares": 485604.0,
+        "weight_pct": 2.13,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "BKNG",
+      "symbol": "BKNG",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "BKNG",
+        "holding_name": "BOOKING HOLDINGS",
+        "identifier": "Ticker BKNG / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 191893.0,
+        "weight_pct": 1.91,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ABNB",
+      "symbol": "ABNB",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "ABNB",
+        "holding_name": "AIRBNB CLASS A",
+        "identifier": "Ticker ABNB / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 102500.0,
+        "weight_pct": 1.25,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "NFLX",
+      "symbol": "NFLX",
+      "etf": "XLC",
+      "status": "verified",
+      "holding": {
+        "etf": "XLC",
+        "etf_name": "State Street® Communication Services Select Sector SPDR® ETF",
+        "theme": "通信服务",
+        "holding_symbol": "NFLX",
+        "holding_name": "NETFLIX INC",
+        "identifier": "64110L106",
+        "position_type": "direct_equity",
+        "shares": 1.39714787,
+        "weight_pct": 3.737485,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlc.xlsx"
+      }
+    },
+    {
+      "code": "SPOT",
+      "symbol": "SPOT",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "SPOT",
+        "holding_name": "SPOTIFY TECHNOLOGY",
+        "identifier": "Ticker SPOT / NYSE",
+        "position_type": "direct_equity",
+        "shares": 39151.0,
+        "weight_pct": 1.66,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ZM",
+      "symbol": "ZM",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "ZM",
+        "holding_name": "ZOOM COMMUNICATIONS CLASS A",
+        "identifier": "Ticker ZM / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1145124.0,
+        "weight_pct": 0.86,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "MANH",
+      "symbol": "MANH",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "MANH",
+        "holding_name": "MANHATTAN ASSOCIATES",
+        "identifier": "Ticker MANH / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 252235.0,
+        "weight_pct": 0.53,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "TYL",
+      "symbol": "TYL",
+      "etf": "IGV",
+      "status": "verified",
+      "holding": {
+        "etf": "IGV",
+        "etf_name": "iShares Expanded Tech-Software Sector ETF",
+        "theme": "软件",
+        "holding_symbol": "TYL",
+        "holding_name": "TYLER TECHNOLOGIES",
+        "identifier": "Ticker TYL / NYSE",
+        "position_type": "direct_equity",
+        "shares": 164747.0,
+        "weight_pct": 0.57,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "LULU",
+      "symbol": "LULU",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "LULU",
+        "holding_name": "LULULEMON ATHLETICA",
+        "identifier": "Ticker LULU / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 24383.0,
+        "weight_pct": 0.17,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "DECK",
+      "symbol": "DECK",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "DECK",
+        "holding_name": "DECKERS OUTDOOR",
+        "identifier": "Ticker DECK / NYSE",
+        "position_type": "direct_equity",
+        "shares": 33574.0,
+        "weight_pct": 0.18,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "TXRH",
+      "symbol": "TXRH",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "TXRH",
+        "holding_name": "TEXAS ROADHOUSE",
+        "identifier": "Ticker TXRH / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 16301.0,
+        "weight_pct": 0.21,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ULTA",
+      "symbol": "ULTA",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "ULTA",
+        "holding_name": "ULTA BEAUTY INC",
+        "identifier": "Ticker ULTA / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 10634.0,
+        "weight_pct": 0.45,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "WSM",
+      "symbol": "WSM",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "WSM",
+        "holding_name": "WILLIAMS SONOMA",
+        "identifier": "Ticker WSM / NYSE",
+        "position_type": "direct_equity",
+        "shares": 28592.0,
+        "weight_pct": 0.37,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "RL",
+      "symbol": "RL",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "RL",
+        "holding_name": "RALPH LAUREN CLASS A",
+        "identifier": "Ticker RL / NYSE",
+        "position_type": "direct_equity",
+        "shares": 8991.0,
+        "weight_pct": 0.24,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "TPR",
+      "symbol": "TPR",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "TPR",
+        "holding_name": "TAPESTRY",
+        "identifier": "Ticker TPR / NYSE",
+        "position_type": "direct_equity",
+        "shares": 50139.0,
+        "weight_pct": 0.44,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "TJX",
+      "symbol": "TJX",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "TJX",
+        "holding_name": "TJX",
+        "identifier": "Ticker TJX / NYSE",
+        "position_type": "direct_equity",
+        "shares": 274231.0,
+        "weight_pct": 2.53,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ROST",
+      "symbol": "ROST",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "ROST",
+        "holding_name": "ROSS STORES",
+        "identifier": "Ticker ROST / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 78308.0,
+        "weight_pct": 1.09,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "HD",
+      "symbol": "HD",
+      "etf": "IYC",
+      "status": "verified",
+      "holding": {
+        "etf": "IYC",
+        "etf_name": "iShares U.S. Consumer Discretionary ETF",
+        "theme": "可选消费",
+        "holding_symbol": "HD",
+        "holding_name": "HOME DEPOT",
+        "identifier": "Ticker HD / NYSE",
+        "position_type": "direct_equity",
+        "shares": 170672.0,
+        "weight_pct": 4.07,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "NVR",
+      "symbol": "NVR",
+      "etf": "XHB",
+      "status": "verified",
+      "holding": {
+        "etf": "XHB",
+        "etf_name": "State Street® SPDR® S&P® Homebuilders ETF",
+        "theme": "住宅建筑",
+        "holding_symbol": "NVR",
+        "holding_name": "NVR INC",
+        "identifier": "62944T105",
+        "position_type": "direct_equity",
+        "shares": 7560.0,
+        "weight_pct": 2.829043,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xhb.xlsx"
+      }
+    },
+    {
+      "code": "PHM",
+      "symbol": "PHM",
+      "etf": "XHB",
+      "status": "verified",
+      "holding": {
+        "etf": "XHB",
+        "etf_name": "State Street® SPDR® S&P® Homebuilders ETF",
+        "theme": "住宅建筑",
+        "holding_symbol": "PHM",
+        "holding_name": "PULTEGROUP INC",
+        "identifier": "745867101",
+        "position_type": "direct_equity",
+        "shares": 393420.0,
+        "weight_pct": 3.310679,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xhb.xlsx"
+      }
+    },
+    {
+      "code": "DHI",
+      "symbol": "DHI",
+      "etf": "XHB",
+      "status": "verified",
+      "holding": {
+        "etf": "XHB",
+        "etf_name": "State Street® SPDR® S&P® Homebuilders ETF",
+        "theme": "住宅建筑",
+        "holding_symbol": "DHI",
+        "holding_name": "DR HORTON INC",
+        "identifier": "23331A109",
+        "position_type": "direct_equity",
+        "shares": 336907.0,
+        "weight_pct": 3.28434,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xhb.xlsx"
+      }
+    },
+    {
+      "code": "TOL",
+      "symbol": "TOL",
+      "etf": "XHB",
+      "status": "verified",
+      "holding": {
+        "etf": "XHB",
+        "etf_name": "State Street® SPDR® S&P® Homebuilders ETF",
+        "theme": "住宅建筑",
+        "holding_symbol": "TOL",
+        "holding_name": "TOLL BROTHERS INC",
+        "identifier": "889478103",
+        "position_type": "direct_equity",
+        "shares": 346586.0,
+        "weight_pct": 3.306574,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xhb.xlsx"
+      }
+    },
+    {
+      "code": "LLY",
+      "symbol": "LLY",
+      "etf": "XLV",
+      "status": "verified",
+      "holding": {
+        "etf": "XLV",
+        "etf_name": "State Street® Health Care Select Sector SPDR® ETF",
+        "theme": "医疗保健",
+        "holding_symbol": "LLY",
+        "holding_name": "ELI LILLY + CO",
+        "identifier": "532457108",
+        "position_type": "direct_equity",
+        "shares": 5708005.0,
+        "weight_pct": 16.860928,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlv.xlsx"
+      }
+    },
+    {
+      "code": "NVO",
+      "symbol": "NVO",
+      "etf": "PPH",
+      "status": "verified",
+      "holding": {
+        "etf": "PPH",
+        "etf_name": "VanEck Pharmaceutical ETF",
+        "theme": "制药",
+        "holding_symbol": "NVO",
+        "holding_name": "Novo Nordisk A/S",
+        "identifier": "BBG000BQBKR3",
+        "position_type": "direct_equity",
+        "shares": 1136495.0,
+        "weight_pct": 5.59,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.vaneck.com/us/en/etf/equity/pph/holdings/download/xlsx/"
+      }
+    },
+    {
+      "code": "VRTX",
+      "symbol": "VRTX",
+      "etf": "IBB",
+      "status": "verified",
+      "holding": {
+        "etf": "IBB",
+        "etf_name": "iShares Biotechnology ETF",
+        "theme": "生物科技",
+        "holding_symbol": "VRTX",
+        "holding_name": "VERTEX PHARMACEUTICALS",
+        "identifier": "Ticker VRTX / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1627878.0,
+        "weight_pct": 7.19,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "REGN",
+      "symbol": "REGN",
+      "etf": "IBB",
+      "status": "verified",
+      "holding": {
+        "etf": "IBB",
+        "etf_name": "iShares Biotechnology ETF",
+        "theme": "生物科技",
+        "holding_symbol": "REGN",
+        "holding_name": "REGENERON PHARMACEUTICALS",
+        "identifier": "Ticker REGN / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 777386.0,
+        "weight_pct": 6.45,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ISRG",
+      "symbol": "ISRG",
+      "etf": "IHI",
+      "status": "verified",
+      "holding": {
+        "etf": "IHI",
+        "etf_name": "iShares U.S. Medical Devices ETF",
+        "theme": "医疗器械",
+        "holding_symbol": "ISRG",
+        "holding_name": "INTUITIVE SURGICAL",
+        "identifier": "Ticker ISRG / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1313499.0,
+        "weight_pct": 14.25,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "BSX",
+      "symbol": "BSX",
+      "etf": "IHI",
+      "status": "verified",
+      "holding": {
+        "etf": "IHI",
+        "etf_name": "iShares U.S. Medical Devices ETF",
+        "theme": "医疗器械",
+        "holding_symbol": "BSX",
+        "holding_name": "BOSTON SCIENTIFIC",
+        "identifier": "Ticker BSX / NYSE",
+        "position_type": "direct_equity",
+        "shares": 3593291.0,
+        "weight_pct": 4.1,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "SYK",
+      "symbol": "SYK",
+      "etf": "IHI",
+      "status": "verified",
+      "holding": {
+        "etf": "IHI",
+        "etf_name": "iShares U.S. Medical Devices ETF",
+        "theme": "医疗器械",
+        "holding_symbol": "SYK",
+        "holding_name": "STRYKER",
+        "identifier": "Ticker SYK / NYSE",
+        "position_type": "direct_equity",
+        "shares": 586719.0,
+        "weight_pct": 4.76,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "EW",
+      "symbol": "EW",
+      "etf": "IHI",
+      "status": "verified",
+      "holding": {
+        "etf": "IHI",
+        "etf_name": "iShares U.S. Medical Devices ETF",
+        "theme": "医疗器械",
+        "holding_symbol": "EW",
+        "holding_name": "EDWARDS LIFESCIENCES",
+        "identifier": "Ticker EW / NYSE",
+        "position_type": "direct_equity",
+        "shares": 1874619.0,
+        "weight_pct": 5.09,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "IDXX",
+      "symbol": "IDXX",
+      "etf": "IHI",
+      "status": "verified",
+      "holding": {
+        "etf": "IHI",
+        "etf_name": "iShares U.S. Medical Devices ETF",
+        "theme": "医疗器械",
+        "holding_symbol": "IDXX",
+        "holding_name": "IDEXX LABORATORIES",
+        "identifier": "Ticker IDXX / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 313604.0,
+        "weight_pct": 5.78,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "ZTS",
+      "symbol": "ZTS",
+      "etf": "PPH",
+      "status": "verified",
+      "holding": {
+        "etf": "PPH",
+        "etf_name": "VanEck Pharmaceutical ETF",
+        "theme": "制药",
+        "holding_symbol": "ZTS",
+        "holding_name": "Zoetis Inc",
+        "identifier": "BBG0039320N9",
+        "position_type": "direct_equity",
+        "shares": 272280.0,
+        "weight_pct": 2.53,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.vaneck.com/us/en/etf/equity/pph/holdings/download/xlsx/"
+      }
+    },
+    {
+      "code": "DXCM",
+      "symbol": "DXCM",
+      "etf": "IHI",
+      "status": "verified",
+      "holding": {
+        "etf": "IHI",
+        "etf_name": "iShares U.S. Medical Devices ETF",
+        "theme": "医疗器械",
+        "holding_symbol": "DXCM",
+        "holding_name": "DEXCOM INC",
+        "identifier": "Ticker DXCM / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1888594.0,
+        "weight_pct": 3.5,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "PODD",
+      "symbol": "PODD",
+      "etf": "IHI",
+      "status": "verified",
+      "holding": {
+        "etf": "IHI",
+        "etf_name": "iShares U.S. Medical Devices ETF",
+        "theme": "医疗器械",
+        "holding_symbol": "PODD",
+        "holding_name": "INSULET",
+        "identifier": "Ticker PODD / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 347099.0,
+        "weight_pct": 1.19,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "A",
+      "symbol": "A",
+      "etf": "XLV",
+      "status": "verified",
+      "holding": {
+        "etf": "XLV",
+        "etf_name": "State Street® Health Care Select Sector SPDR® ETF",
+        "theme": "医疗保健",
+        "holding_symbol": "A",
+        "holding_name": "AGILENT TECHNOLOGIES INC",
+        "identifier": "00846U101",
+        "position_type": "direct_equity",
+        "shares": 2014763.0,
+        "weight_pct": 0.777564,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlv.xlsx"
+      }
+    },
+    {
+      "code": "MDT",
+      "symbol": "MDT",
+      "etf": "IHI",
+      "status": "verified",
+      "holding": {
+        "etf": "IHI",
+        "etf_name": "iShares U.S. Medical Devices ETF",
+        "theme": "医疗器械",
+        "holding_symbol": "MDT",
+        "holding_name": "MEDTRONIC PLC",
+        "identifier": "Ticker MDT / NYSE",
+        "position_type": "direct_equity",
+        "shares": 4551246.0,
+        "weight_pct": 10.96,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239516/ishares-u-s-medical-devices-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "EXEL",
+      "symbol": "EXEL",
+      "etf": "IBB",
+      "status": "verified",
+      "holding": {
+        "etf": "IBB",
+        "etf_name": "iShares Biotechnology ETF",
+        "theme": "生物科技",
+        "holding_symbol": "EXEL",
+        "holding_name": "EXELIXIS",
+        "identifier": "Ticker EXEL / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 1881843.0,
+        "weight_pct": 1.07,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "NBIX",
+      "symbol": "NBIX",
+      "etf": "IBB",
+      "status": "verified",
+      "holding": {
+        "etf": "IBB",
+        "etf_name": "iShares Biotechnology ETF",
+        "theme": "生物科技",
+        "holding_symbol": "NBIX",
+        "holding_name": "NEUROCRINE BIOSCIENCES",
+        "identifier": "Ticker NBIX / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 788185.0,
+        "weight_pct": 1.13,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239699/ishares-biotechnology-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "CMI",
+      "symbol": "CMI",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "CMI",
+        "holding_name": "CUMMINS INC",
+        "identifier": "231021106",
+        "position_type": "direct_equity",
+        "shares": 797036.0,
+        "weight_pct": 1.14871,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      }
+    },
+    {
+      "code": "EMR",
+      "symbol": "EMR",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "EMR",
+        "holding_name": "EMERSON ELECTRIC CO",
+        "identifier": "291011104",
+        "position_type": "direct_equity",
+        "shares": 3229652.0,
+        "weight_pct": 1.728255,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      }
+    },
+    {
+      "code": "ROK",
+      "symbol": "ROK",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "ROK",
+        "holding_name": "ROCKWELL AUTOMATION INC",
+        "identifier": "773903109",
+        "position_type": "direct_equity",
+        "shares": 642985.0,
+        "weight_pct": 0.826043,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      }
+    },
+    {
+      "code": "TT",
+      "symbol": "TT",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "TT",
+        "holding_name": "TRANE TECHNOLOGIES PLC",
+        "identifier": "G8994E103",
+        "position_type": "direct_equity",
+        "shares": 1273766.0,
+        "weight_pct": 1.739114,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      }
+    },
+    {
+      "code": "PWR",
+      "symbol": "PWR",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "PWR",
+        "holding_name": "QUANTA SERVICES INC",
+        "identifier": "74762E102",
+        "position_type": "direct_equity",
+        "shares": 870387.0,
+        "weight_pct": 1.869315,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      }
+    },
+    {
+      "code": "GE",
+      "symbol": "GE",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "GE",
+        "holding_name": "GENERAL ELECTRIC",
+        "identifier": "369604301",
+        "position_type": "direct_equity",
+        "shares": 6007545.0,
+        "weight_pct": 6.439769,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      }
+    },
+    {
+      "code": "RTX",
+      "symbol": "RTX",
+      "etf": "XAR",
+      "status": "verified",
+      "holding": {
+        "etf": "XAR",
+        "etf_name": "State Street® SPDR® S&P® Aerospace & Defense ETF",
+        "theme": "航空航天与国防",
+        "holding_symbol": "RTX",
+        "holding_name": "RTX CORP",
+        "identifier": "75513E101",
+        "position_type": "direct_equity",
+        "shares": 766733.0,
+        "weight_pct": 3.079127,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xar.xlsx"
+      }
+    },
+    {
+      "code": "LMT",
+      "symbol": "LMT",
+      "etf": "XAR",
+      "status": "verified",
+      "holding": {
+        "etf": "XAR",
+        "etf_name": "State Street® SPDR® S&P® Aerospace & Defense ETF",
+        "theme": "航空航天与国防",
+        "holding_symbol": "LMT",
+        "holding_name": "LOCKHEED MARTIN CORP",
+        "identifier": "539830109",
+        "position_type": "direct_equity",
+        "shares": 288826.0,
+        "weight_pct": 3.489911,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xar.xlsx"
+      }
+    },
+    {
+      "code": "NOC",
+      "symbol": "NOC",
+      "etf": "XAR",
+      "status": "verified",
+      "holding": {
+        "etf": "XAR",
+        "etf_name": "State Street® SPDR® S&P® Aerospace & Defense ETF",
+        "theme": "航空航天与国防",
+        "holding_symbol": "NOC",
+        "holding_name": "NORTHROP GRUMMAN CORP",
+        "identifier": "666807102",
+        "position_type": "direct_equity",
+        "shares": 293784.0,
+        "weight_pct": 3.36236,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xar.xlsx"
+      }
+    },
+    {
+      "code": "GD",
+      "symbol": "GD",
+      "etf": "XAR",
+      "status": "verified",
+      "holding": {
+        "etf": "XAR",
+        "etf_name": "State Street® SPDR® S&P® Aerospace & Defense ETF",
+        "theme": "航空航天与国防",
+        "holding_symbol": "GD",
+        "holding_name": "GENERAL DYNAMICS CORP",
+        "identifier": "369550108",
+        "position_type": "direct_equity",
+        "shares": 429494.0,
+        "weight_pct": 3.140645,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xar.xlsx"
+      }
+    },
+    {
+      "code": "HWM",
+      "symbol": "HWM",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "HWM",
+        "holding_name": "HOWMET AEROSPACE INC",
+        "identifier": "443201108",
+        "position_type": "direct_equity",
+        "shares": 2309063.0,
+        "weight_pct": 1.686505,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      }
+    },
+    {
+      "code": "HEI",
+      "symbol": "HEI",
+      "etf": "XAR",
+      "status": "verified",
+      "holding": {
+        "etf": "XAR",
+        "etf_name": "State Street® SPDR® S&P® Aerospace & Defense ETF",
+        "theme": "航空航天与国防",
+        "holding_symbol": "HEI",
+        "holding_name": "HEICO CORP",
+        "identifier": "422806109",
+        "position_type": "direct_equity",
+        "shares": 484968.0,
+        "weight_pct": 3.475591,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xar.xlsx"
+      }
+    },
+    {
+      "code": "ODFL",
+      "symbol": "ODFL",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "ODFL",
+        "holding_name": "OLD DOMINION FREIGHT LINE",
+        "identifier": "679580100",
+        "position_type": "direct_equity",
+        "shares": 1080535.0,
+        "weight_pct": 0.632559,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      }
+    },
+    {
+      "code": "SAIA",
+      "symbol": "SAIA",
+      "etf": "IYJ",
+      "status": "verified",
+      "holding": {
+        "etf": "IYJ",
+        "etf_name": "iShares U.S. Industrials ETF",
+        "theme": "工业",
+        "holding_symbol": "SAIA",
+        "holding_name": "SAIA",
+        "identifier": "Ticker SAIA / NASDAQ",
+        "position_type": "direct_equity",
+        "shares": 6023.0,
+        "weight_pct": 0.11,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239514/ishares-u-s-industrials-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "NUE",
+      "symbol": "NUE",
+      "etf": "XME",
+      "status": "verified",
+      "holding": {
+        "etf": "XME",
+        "etf_name": "State Street® SPDR® S&P® Metals & Mining ETF",
+        "theme": "金属与采矿",
+        "holding_symbol": "NUE",
+        "holding_name": "NUCOR CORP",
+        "identifier": "670346105",
+        "position_type": "direct_equity",
+        "shares": 777225.0,
+        "weight_pct": 6.318606,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xme.xlsx"
+      }
+    },
+    {
+      "code": "STLD",
+      "symbol": "STLD",
+      "etf": "XME",
+      "status": "verified",
+      "holding": {
+        "etf": "XME",
+        "etf_name": "State Street® SPDR® S&P® Metals & Mining ETF",
+        "theme": "金属与采矿",
+        "holding_symbol": "STLD",
+        "holding_name": "STEEL DYNAMICS INC",
+        "identifier": "858119100",
+        "position_type": "direct_equity",
+        "shares": 832836.0,
+        "weight_pct": 5.796693,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xme.xlsx"
+      }
+    },
+    {
+      "code": "VMC",
+      "symbol": "VMC",
+      "etf": "XLB",
+      "status": "verified",
+      "holding": {
+        "etf": "XLB",
+        "etf_name": "State Street® Materials Select Sector SPDR® ETF",
+        "theme": "原材料",
+        "holding_symbol": "VMC",
+        "holding_name": "VULCAN MATERIALS CO",
+        "identifier": "929160109",
+        "position_type": "direct_equity",
+        "shares": 1529233.0,
+        "weight_pct": 5.376108,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlb.xlsx"
+      }
+    },
+    {
+      "code": "XOM",
+      "symbol": "XOM",
+      "etf": "XLE",
+      "status": "verified",
+      "holding": {
+        "etf": "XLE",
+        "etf_name": "State Street® Energy Select Sector SPDR® ETF",
+        "theme": "能源",
+        "holding_symbol": "XOM",
+        "holding_name": "EXXONMOBIL HOLDINGS CORP",
+        "identifier": "30233Q108",
+        "position_type": "direct_equity",
+        "shares": 5.7428267,
+        "weight_pct": 23.399139,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx"
+      }
+    },
+    {
+      "code": "CVX",
+      "symbol": "CVX",
+      "etf": "XLE",
+      "status": "verified",
+      "holding": {
+        "etf": "XLE",
+        "etf_name": "State Street® Energy Select Sector SPDR® ETF",
+        "theme": "能源",
+        "holding_symbol": "CVX",
+        "holding_name": "CHEVRON CORP",
+        "identifier": "166764100",
+        "position_type": "direct_equity",
+        "shares": 3.43821127,
+        "weight_pct": 18.432971,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx"
+      }
+    },
+    {
+      "code": "COP",
+      "symbol": "COP",
+      "etf": "XLE",
+      "status": "verified",
+      "holding": {
+        "etf": "XLE",
+        "etf_name": "State Street® Energy Select Sector SPDR® ETF",
+        "theme": "能源",
+        "holding_symbol": "COP",
+        "holding_name": "CONOCOPHILLIPS",
+        "identifier": "20825C104",
+        "position_type": "direct_equity",
+        "shares": 2.09055027,
+        "weight_pct": 7.25849,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx"
+      }
+    },
+    {
+      "code": "EOG",
+      "symbol": "EOG",
+      "etf": "XLE",
+      "status": "verified",
+      "holding": {
+        "etf": "XLE",
+        "etf_name": "State Street® Energy Select Sector SPDR® ETF",
+        "theme": "能源",
+        "holding_symbol": "EOG",
+        "holding_name": "EOG RESOURCES INC",
+        "identifier": "26875P101",
+        "position_type": "direct_equity",
+        "shares": 1.08775127,
+        "weight_pct": 4.112897,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx"
+      }
+    },
+    {
+      "code": "FANG",
+      "symbol": "FANG",
+      "etf": "XLE",
+      "status": "verified",
+      "holding": {
+        "etf": "XLE",
+        "etf_name": "State Street® Energy Select Sector SPDR® ETF",
+        "theme": "能源",
+        "holding_symbol": "FANG",
+        "holding_name": "DIAMONDBACK ENERGY INC",
+        "identifier": "25278X109",
+        "position_type": "direct_equity",
+        "shares": 4239141.0,
+        "weight_pct": 1.942701,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx"
+      }
+    },
+    {
+      "code": "SLB",
+      "symbol": "SLB",
+      "etf": "XLE",
+      "status": "verified",
+      "holding": {
+        "etf": "XLE",
+        "etf_name": "State Street® Energy Select Sector SPDR® ETF",
+        "theme": "能源",
+        "holding_symbol": "SLB",
+        "holding_name": "SLB LTD",
+        "identifier": "806857108",
+        "position_type": "direct_equity",
+        "shares": 3.0777587,
+        "weight_pct": 3.819526,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xle.xlsx"
+      }
+    },
+    {
+      "code": "AEM",
+      "symbol": "AEM",
+      "etf": "RING",
+      "status": "verified",
+      "holding": {
+        "etf": "RING",
+        "etf_name": "iShares MSCI Global Gold Miners ETF",
+        "theme": "黄金矿业",
+        "holding_symbol": "AEM",
+        "holding_name": "AGNICO EAGLE MINES",
+        "identifier": "Ticker AEM / Toronto Stock Exchange",
+        "position_type": "direct_equity",
+        "shares": 1465247.0,
+        "weight_pct": 12.69,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ishares.com/us/products/239654/ishares-msci-global-gold-miners-etf/latest-holdings.csv"
+      }
+    },
+    {
+      "code": "IBKR",
+      "symbol": "IBKR",
+      "etf": "KCE",
+      "status": "verified",
+      "holding": {
+        "etf": "KCE",
+        "etf_name": "State Street® SPDR® S&P® Capital Markets ETF",
+        "theme": "资本市场",
+        "holding_symbol": "IBKR",
+        "holding_name": "INTERACTIVE BROKERS GRO CL A",
+        "identifier": "45841N107",
+        "position_type": "direct_equity",
+        "shares": 82512.0,
+        "weight_pct": 1.425505,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx"
+      }
+    },
+    {
+      "code": "MA",
+      "symbol": "MA",
+      "etf": "XLF",
+      "status": "verified",
+      "holding": {
+        "etf": "XLF",
+        "etf_name": "State Street® Financial Select Sector SPDR® ETF",
+        "theme": "金融",
+        "holding_symbol": "MA",
+        "holding_name": "MASTERCARD INC   A",
+        "identifier": "57636Q104",
+        "position_type": "direct_equity",
+        "shares": 5317849.0,
+        "weight_pct": 6.757163,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlf.xlsx"
+      }
+    },
+    {
+      "code": "CME",
+      "symbol": "CME",
+      "etf": "KCE",
+      "status": "verified",
+      "holding": {
+        "etf": "KCE",
+        "etf_name": "State Street® SPDR® S&P® Capital Markets ETF",
+        "theme": "资本市场",
+        "holding_symbol": "CME",
+        "holding_name": "CME GROUP INC",
+        "identifier": "12572Q105",
+        "position_type": "direct_equity",
+        "shares": 27113.0,
+        "weight_pct": 1.925139,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx"
+      }
+    },
+    {
+      "code": "SPGI",
+      "symbol": "SPGI",
+      "etf": "KCE",
+      "status": "verified",
+      "holding": {
+        "etf": "KCE",
+        "etf_name": "State Street® SPDR® S&P® Capital Markets ETF",
+        "theme": "资本市场",
+        "holding_symbol": "SPGI",
+        "holding_name": "S+P GLOBAL INC",
+        "identifier": "78409V104",
+        "position_type": "direct_equity",
+        "shares": 17797.0,
+        "weight_pct": 1.837509,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx"
+      }
+    },
+    {
+      "code": "MCO",
+      "symbol": "MCO",
+      "etf": "KCE",
+      "status": "verified",
+      "holding": {
+        "etf": "KCE",
+        "etf_name": "State Street® SPDR® S&P® Capital Markets ETF",
+        "theme": "资本市场",
+        "holding_symbol": "MCO",
+        "holding_name": "MOODY S CORP",
+        "identifier": "615369105",
+        "position_type": "direct_equity",
+        "shares": 15713.0,
+        "weight_pct": 1.703972,
+        "as_of": "2026-12-03",
+        "verified_on": "2026-12-05",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx"
+      }
+    }
+  ]
+}

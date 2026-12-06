@@ -3,7 +3,7 @@ from __future__ import annotations
 import csv
 import calendar
 import os
-from .sector_etf import load_sector_etf_review, validate_sector_etf_assignments
+from .sector_etf import reviewed_funds, validate_sector_etf_assignments
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -127,7 +127,7 @@ def load_watchlist(path: Path) -> list[WatchlistItem]:
     seen: set[str] = set()
     duplicate_codes: set[str] = set()
     for item in items:
-        if item.sector_etf and (item.asset_type != "stock" or item.sector_etf not in load_sector_etf_review()['funds']):
+        if item.sector_etf and (item.asset_type != "stock" or item.sector_etf not in reviewed_funds()):
             raise RuntimeError(f"Invalid sector ETF for {item.code}: {item.sector_etf}")
         if item.code in seen:
             duplicate_codes.add(item.code)

@@ -43,6 +43,9 @@ def build_governance(coverage: dict, events: dict, members: set[str]) -> dict:
                 raise ValueError('Primary HTTPS evidence required')
     result = []
     for row in rows:
+        row_reviewed_at = row.get('reviewed_at', cutoff)
+        if date.fromisoformat(row_reviewed_at) > date.fromisoformat(cutoff):
+            raise ValueError('Company review date cannot exceed batch date')
         if row['coverage'] not in {'targeted', 'screened', 'unavailable', 'not_applicable'}:
             raise ValueError('Invalid coverage')
         sources(row['sources'], row['coverage'] in {'targeted', 'screened'})
@@ -50,7 +53,7 @@ def build_governance(coverage: dict, events: dict, members: set[str]) -> dict:
         for event in items:
             if event['kind'] not in KINDS or event['state'] not in {'current', 'historical', 'resolved'} or event['legal_status'] not in {'disclosed', 'investigation', 'charged', 'admitted', 'adjudicated', 'alleged'} or event['severity'] not in {'high', 'elevated', 'info'}:
                 raise ValueError('Invalid event taxonomy')
-            if not event['label'] or not event['detail'] or date.fromisoformat(event['disclosed_at']) > date.fromisoformat(cutoff):
+            if not event['label'] or not event['detail'] or date.fromisoformat(event['disclosed_at']) > date.fromisoformat(row_reviewed_at):
                 raise ValueError('Invalid or future event')
             sources(event['sources'])
             if event.get('distress') not in {None, 'major', 'watch'}:
@@ -59,7 +62,7 @@ def build_governance(coverage: dict, events: dict, members: set[str]) -> dict:
                 raise ValueError('Governance alone is not a survival signal')
         if row['coverage'] == 'not_applicable' and items:
             raise ValueError('Inapplicable coverage cannot contain company events')
-        scheduled = [{**event, 'review_due_at': (date.fromisoformat(cutoff) + timedelta(days=30)).isoformat()} if event['state'] == 'current' else event for event in items]
+        scheduled = [{**event, 'review_due_at': (date.fromisoformat(row_reviewed_at) + timedelta(days=30)).isoformat()} if event['state'] == 'current' else event for event in items]
         result.append({**row, 'events': scheduled, 'distress': distress_summary(row['coverage'], items)})
     return {'schema_version': 1, 'reviewed_at': cutoff, 'rows': result}
 
@@ -71,9 +74,9 @@ if __name__ == '__main__':
     parser.add_argument('--events', type=Path, default=Path('scripts/governance_events.json'))
     parser.add_argument('--output', type=Path, default=Path('public/data/governance-review.json'))
     parser.add_argument('--scope', choices=('all', 'visible'), default='all',
-                        help='visible: only holdings and active list; paused pool evidence is retained in the source')
+                        help='visible: holdings, active and quality lists; paused pool evidence is retained in the source')
     args = parser.parse_args()
-    members = {r.code for r in load_watchlist(STOCK_LIST_FILE) if args.scope == 'all' or r.watchlist == 'original' or r.tier}
+    members = {r.code for r in load_watchlist(STOCK_LIST_FILE) if args.scope == 'all' or r.watchlist == 'original' or r.tier or r.quality}
     events = json.loads(args.events.read_text(encoding='utf-8'))
     if args.scope == 'visible':
         events = {**events, 'overrides': {code: items for code, items in events['overrides'].items() if code in members}}

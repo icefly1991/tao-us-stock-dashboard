@@ -10,12 +10,26 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 REVIEW_PATH = Path(__file__).resolve().parents[2] / 'public/data/sector-etf-review.json'
-ISSUER_HOSTS = {'www.ssga.com', 'www.globalxetfs.com', 'www.ishares.com', 'www.ftportfolios.com', 'www.defianceetfs.com', 'assets.ark-funds.com', 'sprottetfs.com', 'www.proshares.com'}
+QUALITY_REVIEW_PATH = REVIEW_PATH.with_name('quality-sector-etf-review.json')
+ISSUER_HOSTS = {'www.ssga.com', 'www.globalxetfs.com', 'www.ishares.com', 'www.ftportfolios.com', 'www.defianceetfs.com', 'assets.ark-funds.com', 'sprottetfs.com', 'www.proshares.com', 'www.vaneck.com'}
 
 
 @lru_cache(maxsize=1)
 def load_sector_etf_review() -> dict:
-    data = json.loads(REVIEW_PATH.read_text(encoding='utf-8'))
+    return _load_review(REVIEW_PATH)
+
+
+@lru_cache(maxsize=1)
+def load_quality_sector_etf_review() -> dict:
+    return _load_review(QUALITY_REVIEW_PATH)
+
+
+def reviewed_funds() -> set[str]:
+    return set(load_sector_etf_review()['funds']) | set(load_quality_sector_etf_review()['funds'])
+
+
+def _load_review(path: Path) -> dict:
+    data = json.loads(path.read_text(encoding='utf-8'))
     if data.get('schema_version') != 1 or not isinstance(data.get('funds'), dict) or not isinstance(data.get('rows'), list):
         raise ValueError('Invalid ETF holdings review schema')
     reviewed_on = date.fromisoformat(data['reviewed_on'])
@@ -63,7 +77,9 @@ def valid_holding(h: dict, symbol: str, etf: str) -> None:
 def sector_etf_holding(code: str, symbol: str, etf: str) -> dict | None:
     if not etf:
         return None
-    row = next((row for row in load_sector_etf_review()['rows'] if row['code'] == code), None)
+    row = next((row for row in load_quality_sector_etf_review()['rows'] if row['code'] == code), None)
+    if row is None:
+        row = next((row for row in load_sector_etf_review()['rows'] if row['code'] == code), None)
     if not row or row['status'] != 'verified' or row['symbol'] != symbol or row['etf'] != etf:
         raise ValueError(f'No matching issuer ETF holding evidence: {code}/{etf}')
     valid_holding(row['holding'], symbol, etf)
@@ -72,10 +88,17 @@ def sector_etf_holding(code: str, symbol: str, etf: str) -> dict | None:
 
 def validate_sector_etf_assignments(items: list) -> dict:
     review = load_sector_etf_review()
+    quality_review = load_quality_sector_etf_review()
     companies = {item.code: item for item in items if item.asset_type == 'stock' and (item.watchlist == 'original' or item.tier)}
     records = {row['code']: row for row in review['rows']}
     if companies.keys() != records.keys():
         raise ValueError('ETF holdings research scope differs from visible company list')
+    extra_companies = {item.code: item for item in items if item.asset_type == 'stock' and item.quality}
+    extra_records = {row['code']: row for row in quality_review['rows']}
+    if extra_companies.keys() != extra_records.keys():
+        raise ValueError('Quality ETF research scope differs from quality companies')
+    companies.update(extra_companies)
+    records.update(extra_records)
     for code, item in companies.items():
         row = records[code]
         if item.symbol != row['symbol'] or item.sector_etf != row['etf']:

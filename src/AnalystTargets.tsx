@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export type TargetRow = { code: string; symbol: string; status: 'available' | 'unavailable'; low: number | null; mean: number | null; high: number | null; source_url?: string; quoted_at?: string | null }
+export type TargetRow = { code: string; symbol: string; status: 'available' | 'unavailable'; low: number | null; mean: number | null; high: number | null; source_url?: string; quoted_at?: string | null; fetched_at?: string }
 type Snapshot = { schema_version: 1; source: string; fetched_at: string; rows: TargetRow[] }
 
 const validNumber = (value: unknown) => value === null || (typeof value === 'number' && Number.isFinite(value) && value > 0)
@@ -17,6 +17,7 @@ function validSnapshot(value: unknown): value is Snapshot {
       !['available', 'unavailable'].includes(String(row.status)) || ![row.low, row.mean, row.high].every(validNumber)) return false
     codes.add(row.code)
     if (row.source_url !== undefined && (typeof row.source_url !== 'string' || !row.source_url.startsWith('https://'))) return false
+    if (row.fetched_at !== undefined && (typeof row.fetched_at !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(row.fetched_at) || !Number.isFinite(Date.parse(row.fetched_at)))) return false
     if (row.quoted_at !== undefined && row.quoted_at !== null && (typeof row.quoted_at !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(row.quoted_at) || !Number.isFinite(Date.parse(row.quoted_at)) || new Date(row.quoted_at).toISOString().slice(0, 10) !== row.quoted_at)) return false
     if (row.status === 'available' && row.low === null && row.mean === null && row.high === null) return false
     if (row.status === 'unavailable' && (row.low !== null || row.mean !== null || row.high !== null)) return false

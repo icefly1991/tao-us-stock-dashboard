@@ -4,7 +4,7 @@ export type EtfHolding = {
   as_of: string; verified_on: string; source: string
 }
 
-const issuerHosts = ['www.ssga.com', 'www.globalxetfs.com', 'www.ishares.com', 'www.ftportfolios.com', 'www.defianceetfs.com', 'assets.ark-funds.com', 'sprottetfs.com', 'www.proshares.com']
+const issuerHosts = ['www.ssga.com', 'www.globalxetfs.com', 'www.ishares.com', 'www.ftportfolios.com', 'www.defianceetfs.com', 'assets.ark-funds.com', 'sprottetfs.com', 'www.proshares.com', 'www.vaneck.com']
 const isoDate = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value
 export function isEtfHolding(value: unknown, symbol: unknown, etf: unknown): value is EtfHolding {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false

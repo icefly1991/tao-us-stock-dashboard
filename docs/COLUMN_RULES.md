@@ -1,3 +1,13 @@
+## CR-056 / RES-021 / DATA-042：高质量池研究接入补齐
+
+本轮细化CSV的100只business，ETF以新增quality-sector-etf-review.json v1核对100只实际持仓（新增90/重核10），旧sector-etf-review.json129只历史证据和日期不改。CSV仍唯一选基金；Python优先使用该股本轮质量池证据并验证两份范围与身份，不把不同股份或衍生品当直接股权。新增VanEck官方源www.vaneck.com；NVO为美股ADR，AEM为TSX/NYSE同类普通股交叉挂牌，身份依据逐只存档。
+
+融资入口仍financing_assessments.json，补90只记录但保留partial和净工具余额/受限资金/未来偿债缺口。74只有统一类别且不跨未调整拆股的可比实发股数；股数增长仍仅由indicators.py计算。治理覆盖输入scripts/governance_coverage.json225可见资产，MPWR内控缺陷单列disclosed/elevated，不能推断造假/生存危机。
+
+机构参考100只重新取得；TargetRow新增可选fetched_at，主表/详情优先行日期，旧行回退根级最后全池抓取日，不给其他339行续期。quoted_at=null仍明示原始报告日未核。治理行新增可选reviewed_at，徽标和到期优先逐股日期；根级reviewed_at为最近批次，旧135行仍2026-11-06，不以新90行研究续期旧事件。
+
+建议价新增88只及更新CMG/DOCU两只过期模型，10只沿用有效的2026-11-06条件模型；估值日与行情日、证据日及名单半年周期独立。90组未来FCFE为逐公司研究条件预算，不是公司指引，不从现价/机构价打折；本币百万按2026-12-04明确FX换美元，TSM按ADS等价股数、NVO合并A/B经济股数、IBKR仅上市公司归属现金与A类分母并排除客户资金/非控股权益。未证明可分配现金不额外加入模型；融资及稀释预算超出时模型须重做，不把部分融资研究称为完整尽调。详见逐只quality-valuation/financing证据及补充报告。
+
 ## UI-051 / DATA-041：高质量列表及箱体（CR-055）
 
 新增#/quality、#/quality-boxes，行情表与箱体各列完全沿用本索引及现有专项公式；不新增理由列。名单由CSV quality=quality唯一提供，dashboard quality集合/独立quality-boxes.json分别汇总和扫描。

@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from data_pipeline.config import load_watchlist, build_runtime_config, WatchlistItem
 from data_pipeline.yfinance_client import YFinancePipelineClient
 from data_pipeline.summary import build_dashboard_payload
-from data_pipeline.sector_etf import load_sector_etf_review, valid_holding, sector_etf_holding, validate_sector_etf_assignments
+from data_pipeline.sector_etf import load_sector_etf_review, load_quality_sector_etf_review, valid_holding, sector_etf_holding, validate_sector_etf_assignments
 
 
 class SectorEtfTests(unittest.TestCase):
@@ -52,12 +52,13 @@ class SectorEtfTests(unittest.TestCase):
 
     def test_all_displayed_assignments_have_exact_official_extracted_record(self):
         items = load_watchlist(Path('scripts/stock_list.csv'))
-        self.assertEqual(validate_sector_etf_assignments(items), {'companies': 129, 'verified': 120, 'unverified': 9})
+        self.assertEqual(validate_sector_etf_assignments(items), {'companies': 219, 'verified': 210, 'unverified': 9})
         audit = json.loads(Path('docs/reviews/2026-11-06-etf-holdings-evidence.json').read_text(encoding='utf-8'))
         extracted = {r['code']: r for r in audit['verified_records']}
         for row in load_sector_etf_review()['rows']:
             if row['status'] == 'verified':
-                h = sector_etf_holding(row['code'], row['symbol'], row['etf'])
+                h = row['holding']
+                valid_holding(h, row['symbol'], row['etf'])
                 self.assertEqual(h, extracted[row['code']]['holding'])
                 self.assertEqual(extracted[row['code']]['source_sha256'], load_sector_etf_review()['funds'][row['etf']]['sha256'])
                 raw = extracted[row['code']]['issuer_row']
@@ -78,6 +79,29 @@ class SectorEtfTests(unittest.TestCase):
             h = {**original, key: value}
             with self.subTest(key=key), self.assertRaises(ValueError):
                 valid_holding(h, 'SMR', 'URA')
+
+    def test_quality_expansion_has_independent_direct_holdings_evidence(self):
+        items = load_watchlist(Path('scripts/stock_list.csv'))
+        quality = [item for item in items if item.quality]
+        self.assertEqual(len(quality), 100)
+        self.assertTrue(all(item.sector_etf for item in quality))
+        original = load_sector_etf_review()
+        extra = load_quality_sector_etf_review()
+        self.assertEqual(original['reviewed_on'], '2026-11-06')
+        self.assertEqual(extra['reviewed_on'], '2026-12-05')
+        self.assertEqual(len({r['code'] for r in original['rows']} & {r['code'] for r in extra['rows']}), 10)
+        audit = json.loads(Path('docs/reviews/2026-12-05-quality-etf-holdings-evidence.json').read_text(encoding='utf-8'))
+        records = {r['code']: r for r in audit['verified_records']}
+        self.assertEqual(len(records), 100)
+        for row in extra['rows']:
+            holding = sector_etf_holding(row['code'], row['symbol'], row['etf'])
+            self.assertEqual(holding, records[row['code']]['holding'])
+            self.assertEqual(records[row['code']]['source_sha256'], extra['funds'][row['etf']]['sha256'])
+            raw = records[row['code']]['issuer_row']
+            self.assertEqual(raw.get('Ticker', raw.get('ticker')), row['symbol'])
+        self.assertEqual(sector_etf_holding('NVO', 'NVO', 'PPH')['position_type'], 'direct_equity')
+        with self.assertRaises(ValueError):
+            sector_etf_holding('NVO', 'NOVO-B', 'PPH')
 
     def test_alias_uses_query_symbol_and_not_old_display_ticker(self):
         h = sector_etf_holding('PSTG', 'P', 'XLK')

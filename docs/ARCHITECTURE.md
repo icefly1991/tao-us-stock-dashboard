@@ -1,3 +1,11 @@
+## DATA-042 / CR-056：研究扩展与逐行日期
+
+新增quality-sector-etf-review.json v1，与原ETF研究分别保持完整来源目录和真实核查日；runtime按代码优先质量池证据、回退旧证据。两个scope必须分别匹配CSV原可见公司与quality公司，合并219；不在前端另存映射。VanEck官方发行商白名单扩展不改变直接股权门禁。
+
+analyst-targets rows兼容可选fetched_at，单股更新保持未变行及根级旧全池日期；主表/详情采用行日期或旧fallback，quoted_at独立。governance-review rows兼容可选reviewed_at，root为最近批次，事件30天行政复核基于逐股研究日；未核旧行不因部分更新续期。原快照缺可选字段继续兼容。
+
+governance_coverage.json保存可复现的225可见资产覆盖，配合governance_events.json执行research_governance.py --scope visible；金融/估值仍原人工入口和原生成器，公式仅indicators.py。旧公共金融字段、日常频率、名单和半年元数据不变。四只与隐藏池重合公司的business仅从CSV同步到pool-review，不更新隐藏池财务评级或研究日期。
+
 ## DATA-041：独立高质量池（CR-055）
 
 CSV可选quality列：空或quality；缺列视为false，不改变原watchlist/tier/pool含义。dashboard collections兼容增加id=quality；两口径行及金融字段不变。共439唯一证券，100只高质量成员复用同批行情。generate_dashboard同批导出quality-boxes.json，沿用schema_version=4、额外collection_id=quality；不改变箱体指标或过滤。所有箱体导出兼容增加collection_id，旧页继续兼容原v4。

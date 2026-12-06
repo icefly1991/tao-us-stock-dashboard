@@ -64,6 +64,9 @@ test('ETF必须有匹配官方持仓证据，两口径保留截至日与来源�
 
 test('ETF证据拒绝错股、错基金、衍生品、零持仓、伪官方来源与无效日期', () => {
   expect(isEtfHolding(holding, 'AAA', 'XLC')).toBe(true)
+  const pharmaceutical = { ...holding, etf: 'PPH', holding_symbol: 'NVO', source: 'https://www.vaneck.com/us/en/etf/equity/pph/holdings/download/xlsx/' }
+  expect(isEtfHolding(pharmaceutical, 'NVO', 'PPH')).toBe(true)
+  expect(isEtfHolding({ ...pharmaceutical, source: 'https://www.vaneck.com.evil.example/holdings/' }, 'NVO', 'PPH')).toBe(false)
   for (const patch of [{ holding_symbol: 'BBB' }, { etf: 'XLI' }, { shares: 0 }, { weight_pct: -1 }, { position_type: 'swap' }, { source: 'https://www.ssga.com.evil.example/' }, { source: 'javascript:alert(1)' }, { as_of: '2026-02-31' }, { as_of: '2026-11-07' }]) {
     expect(isEtfHolding({ ...holding, ...patch }, 'AAA', 'XLC')).toBe(false)
   }

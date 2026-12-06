@@ -3,7 +3,7 @@ SMR,NuScale Power,SMR,stock,original,,active,,小型核反应堆,tradingview,URA
 VIX,CBOE Volatility Index,^VIX,index,original,,active,,市场波动率指数,,,
 IMSR,Terrestrial Energy,IMSR,stock,original,,active,,熔盐核反应堆,tradingview,URA,
 NABL,N-able,NABL,stock,original,,active,,IT运维软件,tradingview,KOMP,
-HOOD,Robinhood Markets,HOOD,stock,original,A,active,,证券/加密交易,,KCE,quality
+HOOD,Robinhood Markets,HOOD,stock,original,A,active,,证券与数字资产经纪,,KCE,quality
 MP,MP Materials,MP,stock,original,C,active,,稀土开采/磁材,,XME,
 ORCL,Oracle,ORCL,stock,original,,active,,数据库/云服务,,XLK,
 HIMS,Hims & Hers Health,HIMS,stock,original,A,active,,在线医疗,,XHS,
@@ -11,15 +11,15 @@ BITX,2x Bitcoin Strategy ETF,BITX,etf,original,,active,,两倍比特币期货ETF
 CRWV,CoreWeave,CRWV,stock,original,A,active,,AI算力云,,SKYY,
 IBIT,iShares Bitcoin Trust ETF,IBIT,etf,original,,active,,比特币现货ETF,,,
 RZLV,Rezolve AI,RZLV,stock,original,,active,,AI电商软件,tradingview,,
-MCD,McDonald's,MCD,stock,original,,active,,连锁快餐,tradingview,XLY,quality
+MCD,McDonald's,MCD,stock,original,,active,,快餐品牌与加盟经营,tradingview,XLY,quality
 IREN,IREN Limited,IREN,stock,original,A,active,,AI数据中心/挖矿,,BKCH,
 ATCH,AtlasClear Holdings,ATCH,stock,original,,active,,证券清算服务,,,
 CRCL,Circle Internet Group,CRCL,stock,original,A,active,,稳定币/支付,,BKCH,
 NVDA,NVIDIA,NVDA,stock,original,,active,,GPU/AI芯片,,XLK,
-NKE,NIKE,NKE,stock,original,,active,,运动服饰,tradingview,XLY,quality
+NKE,NIKE,NKE,stock,original,,active,,运动鞋服与品牌零售,tradingview,XLY,quality
 KLAR,Klarna Group,KLAR,stock,original,,active,,先买后付,tradingview,ARKF,
 MNTN,"MNTN, Inc.",MNTN,stock,original,,active,,联网电视广告,tradingview,,
-MSFT,Microsoft,MSFT,stock,original,,active,,软件/云服务,,XLK,quality
+MSFT,Microsoft,MSFT,stock,original,,active,,云计算与企业软件,,XLK,quality
 META,Meta Platforms,META,stock,original,,active,,社交平台/广告,,XLC,
 RGTI,Rigetti Computing,RGTI,stock,original,,active,,量子计算,tradingview,QTUM,
 NXH,Neighborhood Intelligence,NXH,stock,original,,active,,家居零售/服务,,EBIZ,
@@ -36,9 +36,9 @@ MSTR,Strategy,MSTR,stock,original,,active,,比特币资产/软件,,XSW,
 GEMI,Gemini Space Station,GEMI,stock,original,,active,,加密交易平台,tradingview,BKCH,
 OSCR,Oscar Health,OSCR,stock,,B,active,,健康保险,,KIE,
 DKNG,DraftKings,DKNG,stock,original,B,active,,在线体育博彩,,IYC,
-AMD,Advanced Micro Devices,AMD,stock,original,,active,,CPU/GPU芯片,,XLK,quality
+AMD,Advanced Micro Devices,AMD,stock,original,,active,,CPU与AI加速芯片,,XLK,quality
 TQQQ,ProShares UltraPro QQQ,TQQQ,etf,original,,active,,三倍纳指100ETF,,,
-APP,AppLovin,APP,stock,original,A,active,,广告技术,,XLC,quality
+APP,AppLovin,APP,stock,original,A,active,,移动广告技术平台,,XLC,quality
 WBTN,WEBTOON Entertainment,WBTN,stock,original,,active,,数字漫画平台,tradingview,,
 FIG,Figma,FIG,stock,original,B,active,,协作设计软件,,SKYY,
 CRDO,Credo Technology Group Holding Ltd,CRDO,stock,,A,active,,高速互联芯片,,XSD,
@@ -54,21 +54,21 @@ CVNA,Carvana Co.,CVNA,stock,,A,active,,二手车电商,,XLY,
 APLD,Applied Digital Corporation,APLD,stock,,A,active,,AI数据中心,,IYW,
 RBLX,Roblox Corporation,RBLX,stock,,A,active,,游戏创作平台,,XSW,
 CAVA,"CAVA Group, Inc.",CAVA,stock,,A,active,,连锁餐饮,,IYC,
-ONON,On Holding AG,ONON,stock,,A,active,,运动鞋服,,IYC,quality
+ONON,On Holding AG,ONON,stock,,A,active,,运动跑鞋与服饰,,IYC,quality
 DUOL,"Duolingo, Inc.",DUOL,stock,,A,active,,语言学习平台,,IYC,
 ELF,"e.l.f. Beauty, Inc.",ELF,stock,,A,active,,美妆品牌,,IYC,
 SOFI,"SoFi Technologies, Inc.",SOFI,stock,original,A,active,,数字银行/金融,,FINX,
-SHOP,Shopify Inc.,SHOP,stock,,A,active,,电商建站平台,,EBIZ,quality
+SHOP,Shopify Inc.,SHOP,stock,,A,active,,电商建站与商户服务,,EBIZ,quality
 SE,Sea Limited,SE,stock,,A,active,,电商/游戏/金融,,EBIZ,
 NET,"Cloudflare, Inc.",NET,stock,,A,active,,云网络/安全,,CLOU,
-PLTR,Palantir Technologies Inc.,PLTR,stock,,A,active,,数据分析/AI软件,,XLK,quality
+PLTR,Palantir Technologies Inc.,PLTR,stock,,A,active,,数据分析与AI软件,,XLK,quality
 ARM,Arm Holdings plc,ARM,stock,,A,active,,芯片架构授权,,SOXX,
 LITE,Lumentum Holdings Inc.,LITE,stock,,A,active,,光通信器件,,XLK,
 COHR,Coherent Corp.,COHR,stock,,A,active,,光通信/激光,,XLK,
 MRVL,"Marvell Technology, Inc.",MRVL,stock,,B,active,,定制AI/网络芯片,,XLK,
 CLS,"Celestica, Inc.",CLS,stock,,B,active,,电子制造/AI硬件,,AIQ,
 VRT,"Vertiv Holdings, LLC",VRT,stock,,B,active,,数据中心电力/散热,,XLI,
-MU,"Micron Technology, Inc.",MU,stock,,B,active,,存储芯片,,XLK,quality
+MU,"Micron Technology, Inc.",MU,stock,,B,active,,DRAM与闪存芯片,,XLK,quality
 SNDK,Sandisk Corporation,SNDK,stock,,B,active,,闪存存储,,XLK,
 WDC,Western Digital Corporation,WDC,stock,,B,active,,硬盘存储,,XLK,
 CIEN,Ciena Corporation,CIEN,stock,,B,active,,光网络设备,,XLK,
@@ -177,7 +177,7 @@ INV,"Innventure, Inc.",INV,stock,,,active,,资产管理,tradingview,,
 RBRK,"Rubrik, Inc.",RBRK,stock,,,active,,基础软件,tradingview,,
 WMG,Warner Music Group Corp.,WMG,stock,,,active,,娱乐内容,tradingview,,
 OLN,OLIN Corp,OLN,stock,,,active,,化工产品,tradingview,,
-CMG,CHIPOTLE MEXICAN GRILL INC,CMG,stock,,,active,,连锁餐饮,tradingview,,quality
+CMG,CHIPOTLE MEXICAN GRILL INC,CMG,stock,,,active,,墨西哥风味连锁快餐,tradingview,IYC,quality
 CXM,"Sprinklr, Inc.",CXM,stock,,,active,,应用软件,tradingview,,
 NKLR,Terra Innovatum Global N.V.,NKLR,stock,,,active,,电力供应,tradingview,,
 SAIL,"SailPoint, Inc.",SAIL,stock,,,active,,基础软件,tradingview,,
@@ -188,7 +188,7 @@ FWRG,"First Watch Restaurant Group, Inc.",FWRG,stock,,,active,,连锁餐饮,trad
 SLDE,"Slide Insurance Holdings, Inc.",SLDE,stock,,,active,,财产保险,tradingview,,
 INDI,"indie Semiconductor, Inc.",INDI,stock,,,active,,半导体,tradingview,,
 MYGN,MYRIAD GENETICS INC,MYGN,stock,,,active,,诊断/生命科学,tradingview,,
-DOCU,"DOCUSIGN, INC.",DOCU,stock,,,active,,应用软件,tradingview,,quality
+DOCU,"DOCUSIGN, INC.",DOCU,stock,,,active,,电子签名与合同软件,tradingview,IGV,quality
 CLFD,"Clearfield, Inc.",CLFD,stock,,,active,,通信设备,tradingview,,
 RUM,RUM Group Inc.,RUM,stock,,,active,,互联网内容,tradingview,,
 EGHT,8X8 INC /DE/,EGHT,stock,,,active,,应用软件,tradingview,,
@@ -350,91 +350,91 @@ PRME,"Prime Medicine, Inc.",PRME,stock,,,active,,生物技术研发,tradingview,
 PPLI,People Inc,PPLI,stock,,,active,,互联网内容,tradingview,,
 PL,Planet Labs PBC,PL,stock,,B,active,,卫星遥感数据,,IYJ,
 LUMN,Lumen Technologies,LUMN,stock,,C,active,,光纤网络转型,,XTL,
-QCOM,QUALCOMM Incorporated,QCOM,stock,,,active,,半导体与电子硬件,,,quality
-AMAT,"Applied Materials, Inc.",AMAT,stock,,,active,,半导体与电子硬件,,,quality
-LRCX,Lam Research Corporation,LRCX,stock,,,active,,半导体与电子硬件,,,quality
-KLAC,KLA Corporation,KLAC,stock,,,active,,半导体与电子硬件,,,quality
-ASML,ASML Holding N.V.,ASML,stock,,,active,,半导体与电子硬件,,,quality
-TSM,Taiwan Semiconductor Manufacturing Company Limited,TSM,stock,,,active,,半导体与电子硬件,,,quality
-ADI,"Analog Devices, Inc.",ADI,stock,,,active,,半导体与电子硬件,,,quality
-NXPI,NXP Semiconductors N.V.,NXPI,stock,,,active,,半导体与电子硬件,,,quality
-MPWR,"Monolithic Power Systems, Inc.",MPWR,stock,,,active,,半导体与电子硬件,,,quality
-TER,"Teradyne, Inc.",TER,stock,,,active,,半导体与电子硬件,,,quality
-ANET,"Arista Networks, Inc.",ANET,stock,,,active,,半导体与电子硬件,,,quality
-APH,Amphenol Corporation,APH,stock,,,active,,半导体与电子硬件,,,quality
-TXN,Texas Instruments Incorporated,TXN,stock,,,active,,半导体与电子硬件,,,quality
-CRUS,"Cirrus Logic, Inc.",CRUS,stock,,,active,,半导体与电子硬件,,,quality
-AAPL,Apple Inc.,AAPL,stock,,,active,,软件与互联网平台,,,quality
-ADBE,Adobe Inc.,ADBE,stock,,,active,,软件与互联网平台,,,quality
-INTU,Intuit Inc.,INTU,stock,,,active,,软件与互联网平台,,,quality
-CDNS,"Cadence Design Systems, Inc.",CDNS,stock,,,active,,软件与互联网平台,,,quality
-ADSK,"Autodesk, Inc.",ADSK,stock,,,active,,软件与互联网平台,,,quality
-FTNT,"Fortinet, Inc.",FTNT,stock,,,active,,软件与互联网平台,,,quality
-CHKP,Check Point Software Technologies Ltd.,CHKP,stock,,,active,,软件与互联网平台,,,quality
-UBER,"Uber Technologies, Inc.",UBER,stock,,,active,,软件与互联网平台,,,quality
-BKNG,Booking Holdings Inc.,BKNG,stock,,,active,,软件与互联网平台,,,quality
-ABNB,"Airbnb, Inc.",ABNB,stock,,,active,,软件与互联网平台,,,quality
-NFLX,"Netflix, Inc.",NFLX,stock,,,active,,软件与互联网平台,,,quality
-SPOT,Spotify Technology S.A.,SPOT,stock,,,active,,软件与互联网平台,,,quality
-ZM,"Zoom Communications, Inc.",ZM,stock,,,active,,软件与互联网平台,,,quality
-MANH,"Manhattan Associates, Inc.",MANH,stock,,,active,,软件与互联网平台,,,quality
-TYL,"Tyler Technologies, Inc.",TYL,stock,,,active,,软件与互联网平台,,,quality
-LULU,lululemon athletica inc.,LULU,stock,,,active,,消费品牌与住宅,,,quality
-DECK,Deckers Outdoor Corporation,DECK,stock,,,active,,消费品牌与住宅,,,quality
-TXRH,"Texas Roadhouse, Inc.",TXRH,stock,,,active,,消费品牌与住宅,,,quality
-ULTA,"Ulta Beauty, Inc.",ULTA,stock,,,active,,消费品牌与住宅,,,quality
-WSM,"Williams-Sonoma, Inc.",WSM,stock,,,active,,消费品牌与住宅,,,quality
-RL,Ralph Lauren Corporation,RL,stock,,,active,,消费品牌与住宅,,,quality
-TPR,"Tapestry, Inc.",TPR,stock,,,active,,消费品牌与住宅,,,quality
-TJX,"The TJX Companies, Inc.",TJX,stock,,,active,,消费品牌与住宅,,,quality
-ROST,"Ross Stores, Inc.",ROST,stock,,,active,,消费品牌与住宅,,,quality
-HD,"The Home Depot, Inc.",HD,stock,,,active,,消费品牌与住宅,,,quality
-NVR,"NVR, Inc.",NVR,stock,,,active,,消费品牌与住宅,,,quality
-PHM,"PulteGroup, Inc.",PHM,stock,,,active,,消费品牌与住宅,,,quality
-DHI,"D.R. Horton, Inc.",DHI,stock,,,active,,消费品牌与住宅,,,quality
-TOL,"Toll Brothers, Inc.",TOL,stock,,,active,,消费品牌与住宅,,,quality
-LLY,Eli Lilly and Company,LLY,stock,,,active,,医疗与生命科学,,,quality
-NVO,Novo Nordisk A/S,NVO,stock,,,active,,医疗与生命科学,,,quality
-VRTX,Vertex Pharmaceuticals Incorporated,VRTX,stock,,,active,,医疗与生命科学,,,quality
-REGN,"Regeneron Pharmaceuticals, Inc.",REGN,stock,,,active,,医疗与生命科学,,,quality
-ISRG,"Intuitive Surgical, Inc.",ISRG,stock,,,active,,医疗与生命科学,,,quality
-BSX,Boston Scientific Corporation,BSX,stock,,,active,,医疗与生命科学,,,quality
-SYK,Stryker Corporation,SYK,stock,,,active,,医疗与生命科学,,,quality
-EW,Edwards Lifesciences Corporation,EW,stock,,,active,,医疗与生命科学,,,quality
-IDXX,"IDEXX Laboratories, Inc.",IDXX,stock,,,active,,医疗与生命科学,,,quality
-ZTS,Zoetis Inc.,ZTS,stock,,,active,,医疗与生命科学,,,quality
-DXCM,"DexCom, Inc.",DXCM,stock,,,active,,医疗与生命科学,,,quality
-PODD,Insulet Corporation,PODD,stock,,,active,,医疗与生命科学,,,quality
-A,"Agilent Technologies, Inc.",A,stock,,,active,,医疗与生命科学,,,quality
-MDT,Medtronic plc,MDT,stock,,,active,,医疗与生命科学,,,quality
-EXEL,"Exelixis, Inc.",EXEL,stock,,,active,,医疗与生命科学,,,quality
-NBIX,"Neurocrine Biosciences, Inc.",NBIX,stock,,,active,,医疗与生命科学,,,quality
-CMI,Cummins Inc.,CMI,stock,,,active,,工业与材料,,,quality
-EMR,Emerson Electric Co.,EMR,stock,,,active,,工业与材料,,,quality
-ROK,"Rockwell Automation, Inc.",ROK,stock,,,active,,工业与材料,,,quality
-TT,Trane Technologies plc,TT,stock,,,active,,工业与材料,,,quality
-PWR,"Quanta Services, Inc.",PWR,stock,,,active,,工业与材料,,,quality
-GE,GE Aerospace,GE,stock,,,active,,工业与材料,,,quality
-RTX,RTX Corporation,RTX,stock,,,active,,工业与材料,,,quality
-LMT,Lockheed Martin Corporation,LMT,stock,,,active,,工业与材料,,,quality
-NOC,Northrop Grumman Corporation,NOC,stock,,,active,,工业与材料,,,quality
-GD,General Dynamics Corporation,GD,stock,,,active,,工业与材料,,,quality
-HWM,Howmet Aerospace Inc.,HWM,stock,,,active,,工业与材料,,,quality
-HEI,HEICO Corporation,HEI,stock,,,active,,工业与材料,,,quality
-ODFL,"Old Dominion Freight Line, Inc.",ODFL,stock,,,active,,工业与材料,,,quality
-SAIA,"Saia, Inc.",SAIA,stock,,,active,,工业与材料,,,quality
-NUE,Nucor Corporation,NUE,stock,,,active,,工业与材料,,,quality
-STLD,"Steel Dynamics, Inc.",STLD,stock,,,active,,工业与材料,,,quality
-VMC,Vulcan Materials Company,VMC,stock,,,active,,工业与材料,,,quality
-XOM,ExxonMobil Holdings Corporation,XOM,stock,,,active,,能源与黄金,,,quality
-CVX,Chevron Corporation,CVX,stock,,,active,,能源与黄金,,,quality
-COP,ConocoPhillips,COP,stock,,,active,,能源与黄金,,,quality
-EOG,"EOG Resources, Inc.",EOG,stock,,,active,,能源与黄金,,,quality
-FANG,"Diamondback Energy, Inc.",FANG,stock,,,active,,能源与黄金,,,quality
-SLB,SLB N.V.,SLB,stock,,,active,,能源与黄金,,,quality
-AEM,Agnico Eagle Mines Limited,AEM,stock,,,active,,能源与黄金,,,quality
-IBKR,"Interactive Brokers Group, Inc.",IBKR,stock,,,active,,金融平台与数据,,,quality
-MA,Mastercard Incorporated,MA,stock,,,active,,金融平台与数据,,,quality
-CME,CME Group Inc.,CME,stock,,,active,,金融平台与数据,,,quality
-SPGI,S&P Global Inc.,SPGI,stock,,,active,,金融平台与数据,,,quality
-MCO,Moody's Corporation,MCO,stock,,,active,,金融平台与数据,,,quality
+QCOM,QUALCOMM Incorporated,QCOM,stock,,,active,,手机芯片与专利授权,,SOXX,quality
+AMAT,"Applied Materials, Inc.",AMAT,stock,,,active,,半导体制造设备,,SOXX,quality
+LRCX,Lam Research Corporation,LRCX,stock,,,active,,刻蚀与薄膜沉积设备,,SOXX,quality
+KLAC,KLA Corporation,KLAC,stock,,,active,,半导体检测量测,,SOXX,quality
+ASML,ASML Holding N.V.,ASML,stock,,,active,,光刻设备与维护,,SOXX,quality
+TSM,Taiwan Semiconductor Manufacturing Company Limited,TSM,stock,,,active,,晶圆代工与先进封装,,SOXX,quality
+ADI,"Analog Devices, Inc.",ADI,stock,,,active,,模拟与混合信号芯片,,SOXX,quality
+NXPI,NXP Semiconductors N.V.,NXPI,stock,,,active,,汽车与工业芯片,,SOXX,quality
+MPWR,"Monolithic Power Systems, Inc.",MPWR,stock,,,active,,电源管理芯片,,SOXX,quality
+TER,"Teradyne, Inc.",TER,stock,,,active,,芯片测试与工业自动化,,SOXX,quality
+ANET,"Arista Networks, Inc.",ANET,stock,,,active,,数据中心以太网设备,,XLK,quality
+APH,Amphenol Corporation,APH,stock,,,active,,连接器与互连系统,,XLK,quality
+TXN,Texas Instruments Incorporated,TXN,stock,,,active,,模拟与嵌入式芯片,,SOXX,quality
+CRUS,"Cirrus Logic, Inc.",CRUS,stock,,,active,,音频与混合信号芯片,,IYW,quality
+AAPL,Apple Inc.,AAPL,stock,,,active,,消费电子与数字服务,,XLK,quality
+ADBE,Adobe Inc.,ADBE,stock,,,active,,创意与文档软件,,IGV,quality
+INTU,Intuit Inc.,INTU,stock,,,active,,财税与小企业软件,,IGV,quality
+CDNS,"Cadence Design Systems, Inc.",CDNS,stock,,,active,,芯片设计软件,,IGV,quality
+ADSK,"Autodesk, Inc.",ADSK,stock,,,active,,工程设计与建模软件,,IGV,quality
+FTNT,"Fortinet, Inc.",FTNT,stock,,,active,,网络安全设备与服务,,IGV,quality
+CHKP,Check Point Software Technologies Ltd.,CHKP,stock,,,active,,网络与云安全,,BUG,quality
+UBER,"Uber Technologies, Inc.",UBER,stock,,,active,,网约车与即时配送,,IYC,quality
+BKNG,Booking Holdings Inc.,BKNG,stock,,,active,,在线旅行预订,,IYC,quality
+ABNB,"Airbnb, Inc.",ABNB,stock,,,active,,短租住宿预订平台,,IYC,quality
+NFLX,"Netflix, Inc.",NFLX,stock,,,active,,流媒体影视订阅,,XLC,quality
+SPOT,Spotify Technology S.A.,SPOT,stock,,,active,,音频流媒体订阅,,IYC,quality
+ZM,"Zoom Communications, Inc.",ZM,stock,,,active,,视频会议与通信软件,,IGV,quality
+MANH,"Manhattan Associates, Inc.",MANH,stock,,,active,,仓储与供应链软件,,IGV,quality
+TYL,"Tyler Technologies, Inc.",TYL,stock,,,active,,政府公共部门软件,,IGV,quality
+LULU,lululemon athletica inc.,LULU,stock,,,active,,运动休闲服饰,,IYC,quality
+DECK,Deckers Outdoor Corporation,DECK,stock,,,active,,HOKA与UGG鞋履,,IYC,quality
+TXRH,"Texas Roadhouse, Inc.",TXRH,stock,,,active,,连锁牛排餐厅,,IYC,quality
+ULTA,"Ulta Beauty, Inc.",ULTA,stock,,,active,,美妆零售与门店服务,,IYC,quality
+WSM,"Williams-Sonoma, Inc.",WSM,stock,,,active,,家居用品与家具零售,,IYC,quality
+RL,Ralph Lauren Corporation,RL,stock,,,active,,服饰品牌与授权,,IYC,quality
+TPR,"Tapestry, Inc.",TPR,stock,,,active,,Coach等时尚品牌,,IYC,quality
+TJX,"The TJX Companies, Inc.",TJX,stock,,,active,,折扣服饰与家居零售,,IYC,quality
+ROST,"Ross Stores, Inc.",ROST,stock,,,active,,折扣百货零售,,IYC,quality
+HD,"The Home Depot, Inc.",HD,stock,,,active,,家装建材零售,,IYC,quality
+NVR,"NVR, Inc.",NVR,stock,,,active,,住宅建造与按揭服务,,XHB,quality
+PHM,"PulteGroup, Inc.",PHM,stock,,,active,,住宅建造与金融服务,,XHB,quality
+DHI,"D.R. Horton, Inc.",DHI,stock,,,active,,住宅建造与开发,,XHB,quality
+TOL,"Toll Brothers, Inc.",TOL,stock,,,active,,高端住宅建造,,XHB,quality
+LLY,Eli Lilly and Company,LLY,stock,,,active,,糖尿病肥胖与专科药,,XLV,quality
+NVO,Novo Nordisk A/S,NVO,stock,,,active,,糖尿病与肥胖治疗药,,PPH,quality
+VRTX,Vertex Pharmaceuticals Incorporated,VRTX,stock,,,active,,囊性纤维化与专科药,,IBB,quality
+REGN,"Regeneron Pharmaceuticals, Inc.",REGN,stock,,,active,,抗体与生物制药,,IBB,quality
+ISRG,"Intuitive Surgical, Inc.",ISRG,stock,,,active,,机器人辅助手术系统,,IHI,quality
+BSX,Boston Scientific Corporation,BSX,stock,,,active,,微创介入医疗器械,,IHI,quality
+SYK,Stryker Corporation,SYK,stock,,,active,,骨科与外科医疗器械,,IHI,quality
+EW,Edwards Lifesciences Corporation,EW,stock,,,active,,心脏瓣膜与结构心脏,,IHI,quality
+IDXX,"IDEXX Laboratories, Inc.",IDXX,stock,,,active,,宠物诊断与检测服务,,IHI,quality
+ZTS,Zoetis Inc.,ZTS,stock,,,active,,动物疫苗与兽药,,PPH,quality
+DXCM,"DexCom, Inc.",DXCM,stock,,,active,,连续血糖监测系统,,IHI,quality
+PODD,Insulet Corporation,PODD,stock,,,active,,贴片式胰岛素泵,,IHI,quality
+A,"Agilent Technologies, Inc.",A,stock,,,active,,生命科学分析仪器,,XLV,quality
+MDT,Medtronic plc,MDT,stock,,,active,,多领域医疗器械,,IHI,quality
+EXEL,"Exelixis, Inc.",EXEL,stock,,,active,,肿瘤治疗药物,,IBB,quality
+NBIX,"Neurocrine Biosciences, Inc.",NBIX,stock,,,active,,神经与精神疾病药物,,IBB,quality
+CMI,Cummins Inc.,CMI,stock,,,active,,发动机与动力系统,,XLI,quality
+EMR,Emerson Electric Co.,EMR,stock,,,active,,工业自动化与控制,,XLI,quality
+ROK,"Rockwell Automation, Inc.",ROK,stock,,,active,,工业自动化软件硬件,,XLI,quality
+TT,Trane Technologies plc,TT,stock,,,active,,暖通空调与温控系统,,XLI,quality
+PWR,"Quanta Services, Inc.",PWR,stock,,,active,,电力能源基础设施工程,,XLI,quality
+GE,GE Aerospace,GE,stock,,,active,,航空发动机与服务,,XLI,quality
+RTX,RTX Corporation,RTX,stock,,,active,,航空航天与国防系统,,XAR,quality
+LMT,Lockheed Martin Corporation,LMT,stock,,,active,,军用航空与导弹系统,,XAR,quality
+NOC,Northrop Grumman Corporation,NOC,stock,,,active,,国防航空与航天系统,,XAR,quality
+GD,General Dynamics Corporation,GD,stock,,,active,,军舰战车与公务机,,XAR,quality
+HWM,Howmet Aerospace Inc.,HWM,stock,,,active,,航空航天精密金属件,,XLI,quality
+HEI,HEICO Corporation,HEI,stock,,,active,,航空零部件与电子设备,,XAR,quality
+ODFL,"Old Dominion Freight Line, Inc.",ODFL,stock,,,active,,零担货运物流,,XLI,quality
+SAIA,"Saia, Inc.",SAIA,stock,,,active,,零担货运物流,,IYJ,quality
+NUE,Nucor Corporation,NUE,stock,,,active,,钢铁生产与加工,,XME,quality
+STLD,"Steel Dynamics, Inc.",STLD,stock,,,active,,钢铁与金属循环利用,,XME,quality
+VMC,Vulcan Materials Company,VMC,stock,,,active,,建筑骨料与材料,,XLB,quality
+XOM,ExxonMobil Holdings Corporation,XOM,stock,,,active,,油气一体化与炼化,,XLE,quality
+CVX,Chevron Corporation,CVX,stock,,,active,,油气勘探生产与炼化,,XLE,quality
+COP,ConocoPhillips,COP,stock,,,active,,油气勘探与生产,,XLE,quality
+EOG,"EOG Resources, Inc.",EOG,stock,,,active,,油气勘探与生产,,XLE,quality
+FANG,"Diamondback Energy, Inc.",FANG,stock,,,active,,二叠纪盆地油气开采,,XLE,quality
+SLB,SLB N.V.,SLB,stock,,,active,,油田技术与服务,,XLE,quality
+AEM,Agnico Eagle Mines Limited,AEM,stock,,,active,,黄金勘探与采矿,,RING,quality
+IBKR,"Interactive Brokers Group, Inc.",IBKR,stock,,,active,,电子证券经纪平台,,KCE,quality
+MA,Mastercard Incorporated,MA,stock,,,active,,银行卡支付网络与服务,,XLF,quality
+CME,CME Group Inc.,CME,stock,,,active,,期货期权交易与清算,,KCE,quality
+SPGI,S&P Global Inc.,SPGI,stock,,,active,,信用评级与金融数据,,KCE,quality
+MCO,Moody's Corporation,MCO,stock,,,active,,信用评级与风险分析,,KCE,quality
