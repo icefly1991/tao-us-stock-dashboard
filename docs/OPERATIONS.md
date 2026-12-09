@@ -1,3 +1,13 @@
+## CR-057 / CR-058 已发布并线上验证（2026-12-09）
+
+功能提交ff1be36bd06950d1a746ee55e6078075761e9360已push；[Actions48378639597](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/48378639597) prepare、checks/regression、build和deploy全部成功。195 Python、4 Node、145 Chromium及lint/build通过。本段覆盖此前“未部署”本地记录。
+
+线上已确认update-state.revision与功能提交相等；data_date=20261208、纽约updated_at=2026-12-09T13:57-05:00；行情成功442、失败1。失败明细：WEAV：adjusted: Ticker 'WEAV' has no usable daily bars.；WEAV：raw: Ticker 'WEAV' has no usable daily bars.。质量100只均有行情与独立箱体结果，箱体0错误，数据/版本/日期与主表一致；研究静态JSON逐文件与仓库相等，旧2026-12-05报告链接保留。
+
+真实网站无mock验证：七屏宽320/390/768/1024/1279/1440/1920×两口径×三新增视图共42组，每组100行逐行since及金融指标数值一致，无横向溢出/裁切，MetricLine实际字号>=10px；Q/R/C筛选50/20/30，持仓/活跃及A/B/C均显示since 11/20，PG/NKE两口径线上历史精确基准和收益公式相等。质量箱体100结果、报告100条及页头链接通过，浏览器错误0。名单归属持仓46/活跃101/高风险234/质量100；非质量归属不变。
+
+覆盖与限制仍为PE100、FCF97（IBKR/PGR/CB不适用）、压力估值100、ETF99（LOGI待核）。融资4完整/96部分，未完成的净融资工具、偿债与可用资金等缺口继续展示，不因上线改成clear；研究/模型日期和半年确认更新规则保持。JSON兼容新增字段，真实行情由云端生成，安全占位不回写。
+
 ## CR-057 / CR-058 本地完成验证（2026-12-08，未部署）
 
 用户确认since改为11/20；附件Quality Value 100替换已完成。关联DATA-043/044、UI-052、RES-022。CSV当前443唯一代码，高质量100（Q50/R20/C30），持仓46、活跃101（30/36/35）和高风险234的成员/归属逐项保持。新质量成员39、退出39，其中36新增CSV、32质量专属退出CSV；退出的研究与原成员行保存在2026-12-08-quality-removed-history.json，2026-12-05报告及历史链接继续可访问。
