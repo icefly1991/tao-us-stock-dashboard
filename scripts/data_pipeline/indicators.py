@@ -314,6 +314,47 @@ def build_volatility_metrics(frame: pd.DataFrame) -> dict[str, Any]:
     return {**result, 'value': round(sum(values) / len(values), 2), 'sample_count': len(values), 'status': 'available'}
 
 
+def calculate_quality_value(entry: dict, raw_close: float, valuation: dict | None, today) -> dict:
+    """DATA-044: fiscal-year samples, USD equity denominator, dated stress model."""
+    from datetime import date
+    from statistics import median
+    import math
+
+    def number(value):
+        return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+
+    age = (today - date.fromisoformat(entry['reviewed_at'])).days
+    usable = 0 <= age <= 60 and number(raw_close) and raw_close > 0
+    result = {'reviewed_at': entry['reviewed_at'], 'raw_close': raw_close,
+              'status': 'available' if usable else 'expired' if age > 60 else 'unavailable',
+              'current_pe': None, 'pe_5y_median': None, 'pe_sample_count': 0,
+              'pe_vs_5y_median_pct': None, 'normalized_fcf_usd_m': None,
+              'fcf_sample_count': 0, 'normalized_fcf_yield_pct': None,
+              'cashflow_method': entry['cashflow_method'], 'pessimistic_value': None,
+              'pessimistic_gap_pct': None, 'valued_at': None,
+              'notes': entry.get('notes', []), 'sources': entry.get('sources', [])}
+    if usable:
+        pe_samples = [r['value'] for r in entry['annual_pe'][:5] if number(r.get('value')) and r['value'] > 0]
+        result['pe_sample_count'] = len(pe_samples)
+        if len(pe_samples) >= 3 and number(entry.get('eps_usd')) and entry['eps_usd'] > 0:
+            current_pe, historical = raw_close / entry['eps_usd'], median(pe_samples)
+            result.update(current_pe=round(current_pe, 4), pe_5y_median=round(historical, 4),
+                          pe_vs_5y_median_pct=round((current_pe / historical - 1) * 100, 2))
+        samples = [r['fcf_m'] for r in entry['annual_cashflow'][:5] if number(r.get('fcf_m'))]
+        result['fcf_sample_count'] = len(samples)
+        if entry['cashflow_method'] == 'median_reported_fcf' and len(samples) >= 3:
+            normalized = median(samples) * entry['usd_per_local']
+            market_cap = entry['reference_market_cap_usd'] * raw_close / entry['reference_price_usd']
+            result.update(normalized_fcf_usd_m=round(normalized, 4),
+                          normalized_fcf_yield_pct=round(normalized * 1e6 / market_cap * 100, 2))
+    if valuation and valuation.get('status') == 'available' and valuation.get('symbol') == entry['symbol']:
+        model_age = (today - date.fromisoformat(valuation['valued_at'])).days
+        value = valuation.get('scenarios', {}).get('stress', {}).get('value')
+        if 0 <= model_age <= 60 and number(value) and value >= 0 and number(raw_close) and raw_close > 0:
+            result.update(pessimistic_value=value, pessimistic_gap_pct=calculate_scenario_gap(value, raw_close), valued_at=valuation['valued_at'])
+    return result
+
+
 def build_metrics(frame: pd.DataFrame, year_start: str) -> dict[str, Any]:
     ordered = normalize_history(frame)
     latest = ordered.iloc[-1]
@@ -329,8 +370,8 @@ def build_metrics(frame: pd.DataFrame, year_start: str) -> dict[str, Any]:
     prior_month = ordered[(dates < month_start) & (dates >= month_start - pd.DateOffset(months=1))]
     month_base = float(prior_month.iloc[-1]["close"]) if not prior_month.empty else None
 
-    # CR-053: fixed date; never substitute a nearby session or roll the year.
-    baseline = ordered[dates == pd.Timestamp("2026-11-05")]
+    # CR-057: fixed date; never substitute a nearby session or roll the year.
+    baseline = ordered[dates == pd.Timestamp("2026-11-20")]
     since_close = float(baseline.iloc[-1]["close"]) if not baseline.empty else None
 
     high_52w: float | None = None
@@ -344,8 +385,8 @@ def build_metrics(frame: pd.DataFrame, year_start: str) -> dict[str, Any]:
         "close": round(close, 4),
         "today_return_pct": rounded_percent_change(close, float(previous["close"])),
         "month_return_pct": rounded_percent_change(close, month_base),
-        "since_20261105_pct": rounded_percent_change(close, since_close),
-        "close_20261105": round(since_close, 8) if since_close is not None else None,
+        "since_20261120_pct": rounded_percent_change(close, since_close),
+        "close_20261120": round(since_close, 8) if since_close is not None else None,
         "distance_ma250_pct": rounded_percent_change(close, ma250),
         "ytd_return_pct": rounded_percent_change(close, year_start_close),
         "high_52w": round(high_52w, 8) if high_52w is not None else None,

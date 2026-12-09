@@ -17,12 +17,14 @@ from data_pipeline.yfinance_client import YFinancePipelineClient
 class CollectionTests(unittest.TestCase):
     def test_quality_snapshot_and_existing_memberships(self):
         items = load_watchlist(STOCK_LIST_FILE)
-        report = json.loads((STOCK_LIST_FILE.parents[1] / 'docs/reviews/2026-12-05-quality-pool.json').read_text(encoding='utf-8'))
+        report = json.loads((STOCK_LIST_FILE.parents[1] / 'docs/reviews/2026-12-08-quality-pool.json').read_text(encoding='utf-8'))
         selected = {item.code for item in items if item.quality}
         self.assertEqual(len(selected), 100)
         self.assertEqual(selected, {row['symbol'] for row in report['rows']})
-        self.assertFalse(selected & {'PG', 'CRWV', 'NBIS', 'ORCL', 'COIN', 'NVDA'})
-        self.assertTrue({'APP', 'NKE', 'MCD', 'HOOD'} <= selected)
+        self.assertFalse(selected & {'APP', 'MCD', 'HOOD', 'CRWV', 'NBIS', 'ORCL', 'COIN', 'NVDA'})
+        self.assertTrue({'PG', 'NKE', 'PYPL', 'SANM'} <= selected)
+        self.assertEqual({item.code: item.quality_class for item in items if item.quality}, {r['symbol']: r['classification'] for r in report['rows']})
+        self.assertEqual([sum(item.quality_class == c for item in items) for c in 'QRC'], [50, 20, 30])
         self.assertEqual(sum(item.watchlist == 'original' for item in items), 46)
         self.assertEqual(sum(bool(item.tier) for item in items), 101)
         self.assertEqual(sum(item.pool for item in items), 234)
@@ -76,10 +78,10 @@ class CollectionTests(unittest.TestCase):
         self.assertTrue({'PL', 'LUMN'} <= observation)
         self.assertNotIn('ROKU', observation)
         self.assertNotIn("CFLT", {item.code for item in items})
-        self.assertEqual(len(items), 439)
+        self.assertEqual(len(items), 443)
         self.assertEqual(sum(item.pool for item in items), 234)
         self.assertEqual(len([item for item in items if item.watchlist == 'original' or item.tier]), 135)
-        self.assertEqual(len({item.symbol for item in items}), 439)
+        self.assertEqual(len({item.symbol for item in items}), 443)
         self.assertEqual([sum(item.tier == tier for item in items) for tier in "ABC"], [30, 36, 35])
         self.assertEqual(len(original & {item.code for item in items if item.tier}), 12)
 

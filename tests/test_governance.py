@@ -57,11 +57,13 @@ class GovernanceTests(unittest.TestCase):
     def test_mixed_review_dates_do_not_renew_previous_company_or_hide_controls(self):
         rows = {r['code']: r for r in build_governance(self.coverage, self.events, self.members)['rows']}
         self.assertEqual(rows['SMCI']['reviewed_at'], '2026-11-06')
-        self.assertEqual(rows['MPWR']['reviewed_at'], '2026-12-05')
+        self.assertEqual(rows['ADBE']['reviewed_at'], '2026-12-05')
+        self.assertEqual(rows['ACN']['reviewed_at'], '2026-12-08')
         self.assertTrue(all(e['review_due_at'] == '2026-12-06' for e in rows['SMCI']['events'] if e['state'] == 'current'))
-        self.assertEqual(rows['MPWR']['events'][0]['review_due_at'], '2027-01-04')
-        self.assertEqual(rows['MPWR']['events'][0]['legal_status'], 'disclosed')
-        self.assertEqual(rows['MPWR']['distress']['level'], 'not_flagged')
+        self.assertNotIn('MPWR', rows)
+        archive = json.loads(Path('docs/reviews/2026-12-08-quality-removed-history.json').read_text(encoding='utf-8'))
+        self.assertEqual(archive['research']['governance_events']['MPWR'][0]['legal_status'], 'disclosed')
+        self.assertEqual(next(r for r in archive['research']['scripts/governance_coverage.json'] if r['code'] == 'MPWR')['reviewed_at'], '2026-12-05')
         invalid = copy.deepcopy(self.coverage)
         invalid['rows'][0]['reviewed_at'] = '2099-01-01'
         with self.assertRaisesRegex(ValueError, 'batch date'):

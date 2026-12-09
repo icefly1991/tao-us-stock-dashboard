@@ -25,6 +25,7 @@ import type { SortKey, SortOrder } from './dashboardSort'
 import { SHOW_HIGH_RISK_POOL } from './features'
 import SectorEtf from './SectorEtf'
 import MetricLine from './MetricLine'
+import QualityValueCell from './QualityValueCell'
 
 const tabs: { id: MetricKey; label: string }[] = [
   { id: 'position_52w_pct', label: '52周内进度' },
@@ -32,7 +33,11 @@ const tabs: { id: MetricKey; label: string }[] = [
   { id: 'ytd_return_pct', label: '今年涨跌幅' },
   { id: 'distance_52w_high_pct', label: '距52周高点' },
   { id: 'distance_52w_low_pct', label: '距52周低点' },
+  { id: 'pe_vs_5y_median_pct', label: 'PE相对5年中位数' },
+  { id: 'normalized_fcf_yield_pct', label: '正常化FCF收益率' },
+  { id: 'pessimistic_gap_pct', label: '悲观合理价差' },
 ]
+const qualityMetrics: MetricKey[] = ['pe_vs_5y_median_pct', 'normalized_fcf_yield_pct', 'pessimistic_gap_pct']
 
 const cards: { key: SummaryKey; label: string }[] = [
   { key: 'watchlist_total', label: '自选总数' },
@@ -41,6 +46,9 @@ const cards: { key: SummaryKey; label: string }[] = [
 ]
 
 const metricText: Record<MetricKey, string> = {
+  pe_vs_5y_median_pct: 'PE相对5年中位数',
+  normalized_fcf_yield_pct: '正常化FCF收益率',
+  pessimistic_gap_pct: '悲观合理价差',
   distance_ma250_pct: '距年线',
   ytd_return_pct: '今年涨跌幅',
   distance_52w_high_pct: '距52周高点',
@@ -136,6 +144,7 @@ function App() {
   const targets = useAnalystTargets()
   const targetRows = useMemo(() => new Map(targets.snapshot?.rows.map(row => [row.code, row])), [targets.snapshot])
   const [riskFilter, setRiskFilter] = useState('all')
+  const [qualityClass, setQualityClass] = useState('all')
   const [grade, setGrade] = useState('all')
   const [category, setCategory] = useState('all')
   const researchPage = collectionId !== 'original'
@@ -200,11 +209,11 @@ function App() {
   const rows = useMemo(
     () =>
       current
-        ? current.rows.filter((row) => matchesGovernance(governance.data?.rows.find(item => item.code === row.code), riskFilter) && matchesFinancing(!financing.error && financingRows.get(row.code)?.symbol === row.symbol && financingRows.get(row.code)?.asset_type === row.asset_type ? financingRows.get(row.code) : undefined, row.asset_type, financingFilter) && (!collection || collection.codes.includes(row.code)) && (!poolPage || matchesPoolReview(poolReview.data?.rows.find(item => item.code === row.code), grade, category))).sort((a, b) => {
+        ? current.rows.filter((row) => (!qualityPage || qualityClass === 'all' || row.quality_class === qualityClass) && matchesGovernance(governance.data?.rows.find(item => item.code === row.code), riskFilter) && matchesFinancing(!financing.error && financingRows.get(row.code)?.symbol === row.symbol && financingRows.get(row.code)?.asset_type === row.asset_type ? financingRows.get(row.code) : undefined, row.asset_type, financingFilter) && (!collection || collection.codes.includes(row.code)) && (!poolPage || matchesPoolReview(poolReview.data?.rows.find(item => item.code === row.code), grade, category))).sort((a, b) => {
           return compareRows(a, b, sort)
         })
         : [],
-    [current, collection, poolPage, grade, category, poolReview.data, sort, governance.data, riskFilter, financingRows, financing.error, financingFilter],
+    [current, collection, poolPage, qualityPage, qualityClass, grade, category, poolReview.data, sort, governance.data, riskFilter, financingRows, financing.error, financingFilter],
   )
   const maxMetric = useMemo(
     () => Math.max(...rows.map((row) => Math.abs(row[tab] ?? 0)), 1),
@@ -238,7 +247,7 @@ function App() {
             <PageNavigation page={qualityPage ? 'quality' : poolPage ? 'pool' : researchPage ? 'research' : 'watchlist'} />
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
-                <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{qualityPage ? '高质量股观察列表' : poolPage ? '高风险公司股票池' : researchPage ? '活跃股观察列表' : '持仓股'}</h1>
+                <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{qualityPage ? 'Quality Value 100 · 高质量股观察列表' : poolPage ? '高风险公司股票池' : researchPage ? '活跃股观察列表' : '持仓股'}</h1>
                 {qualityPage && <QualityListInfo />}
                 <p className="mt-2 text-xs text-slate-500">{poolPage ? '经营困境与潜在反转跟踪 · yfinance 日线' : 'yfinance 日线 · 仅供研究'}</p>
               </div>
@@ -305,11 +314,14 @@ function App() {
           </details>
           <details className="page-help mb-2"><summary>价格研究 · 情景 {valuationCoverage ? `已建模 ${valuationCoverage.available}/${valuationCoverage.available + valuationCoverage.pending} · 待估值 ${valuationCoverage.pending} · 跳过 ${valuationCoverage.not_applicable}` : valuations.error ? '资料读取失败' : '读取中'}</summary><p>乐观／保守／极端保守是按估值日信息折现到今天的情景价值。比较使用未复权收盘价；压力情景可能为零，不是保证底价。</p><p>待估值表示情景模型尚未完成，不是没有找到行情或机构报价。</p><a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/VALUATION_SCENARIOS.md" target="_blank" rel="noreferrer">情景估值规则</a></details>
           <FinancingFilter value={financingFilter} onChange={setFinancingFilter} error={financing.error} retry={financing.retry} counts={financingCounts} />
+          {qualityPage && <label className="mb-3 block text-sm">质量分类 <select aria-label="质量分类" value={qualityClass} onChange={event => setQualityClass(event.target.value)}>
+            <option value="all">全部 Q / R / C</option><option value="Q">Q · 优质候选，等待价格</option><option value="R">R · 承压与修复观察</option><option value="C">C · 附条件观察</option>
+          </select></label>}
           <div className="ranking-sticky" data-testid="ranking-sticky">
             <div className="py-2" aria-label="指标选项">
               <div className="flex flex-wrap gap-2">
-                {tabs.map((item) => (
-                  <button key={item.id} type="button" onClick={() => { setTab(item.id); setSort({ key: item.id, direction: 'asc' }) }} aria-pressed={tab === item.id && !volatilitySort}
+                {tabs.filter(item => qualityPage || !qualityMetrics.includes(item.id)).map((item) => (
+                  <button key={item.id} type="button" onClick={() => { setTab(item.id); setSort({ key: item.id, direction: item.id === 'normalized_fcf_yield_pct' || item.id === 'pessimistic_gap_pct' ? 'desc' : 'asc' }) }} aria-pressed={tab === item.id && !volatilitySort}
                     className={`rounded-full border px-4 py-2 text-sm font-medium ${tab === item.id && !volatilitySort ? 'border-slate-400 bg-slate-100 text-slate-950' : 'border-slate-200 bg-white text-slate-600'}`}>
                     {item.label}
                   </button>
@@ -322,7 +334,7 @@ function App() {
             </div>
             <div className="market-sort-controls">
               <label>排序 <select aria-label="排序字段" value={sort.key} onChange={event => setSort({ key: event.target.value as SortKey, direction: 'asc' })}>
-                {Object.entries(sortLabels).filter(([key]) => key !== 'since_20261105_pct' || !poolPage).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                {Object.entries(sortLabels).filter(([key]) => (key !== 'since_20261120_pct' || !poolPage) && (qualityPage || !qualityMetrics.includes(key as MetricKey))).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
               </select></label>
               <button type="button" aria-label="切换排序方向" onClick={() => setSort(current => ({ ...current, direction: current.direction === 'asc' ? 'desc' : 'asc' }))}>{sort.direction === 'asc' ? '升序 ↑' : '降序 ↓'}</button>
             </div>
@@ -332,7 +344,7 @@ function App() {
                 <div>#</div><div className="stock-identity text-left">标的</div><div className="business-cell">业务/板块</div><div className="financing-heading">融资／稀释风险</div>{poolPage && <><div className="fundamental-column-heading">基本面亮点</div><div className="fundamental-column-heading">基本面风险</div></>}<div>收盘价</div>{sortHeading('today_return_pct', '今日')}
                 {sortHeading('month_return_pct')}
                 {contextMetrics.map((metric) => <div key={metric}>{sortHeading(metric)}</div>)}
-                {!poolPage && <div title="相对于2026-11-05同口径收盘价；括号内为当日收盘价">{sortHeading('since_20261105_pct')}</div>}
+                {!poolPage && <div title="相对于2026-11-20同口径收盘价；括号内为当日收盘价">{sortHeading('since_20261120_pct')}</div>}
                 <div className="target-column-heading" title="前三档为情景建议价；分析师低位为目标价参考"><b>建议价</b><span>乐观</span><span>保守</span><span>极端保守</span><span>分析师低位</span></div>
                 <div><button className="volatility-sort" aria-pressed={volatilitySort} onClick={toggleVolatilitySort} title="近三个自然月日均真实波幅百分比，含跳空；点击按波动从大到小排序">近3月日均波幅{volatilitySort ? ' ↓' : ' ↕'}</button></div>
                 <div title="日线Wilder RSI(14)与该股票自身年内百分位">RSI(14) / 年内分位</div>
@@ -347,6 +359,7 @@ function App() {
                   <div className="text-xs text-slate-400">{index + 1}</div>
                   <div className="stock-identity min-w-0 text-left">
                     <span title={row.name} className="block truncate font-medium text-slate-900">{row.name}</span>
+                    {qualityPage && <span className="text-[10px] text-sky-700" title={row.quality_class === 'Q' ? '优质候选，等待价格' : row.quality_class === 'R' ? '承压与修复观察，不代表底部' : '周期、杠杆、资本开支或监管等附条件观察'}>{row.quality_class ? `${row.quality_class} 类` : '分类待更新'}</span>}
                     <StockHistoryCode code={row.code} name={row.name} updatedAt={data.updated_at} adjustment={adjustment} available={row.history_available}>
                       <CopyStockButton value={row.code} label="代码" target={`${row.code}-code`} secondary />
                     </StockHistoryCode>
@@ -359,13 +372,13 @@ function App() {
                   <div data-label="今日" className={getMetricTextClass(row.today_return_pct)}>{formatPct(row.today_return_pct)}</div>
                   <div data-label="本月涨跌幅" className={getMetricTextClass(row.month_return_pct)}>{formatPct(row.month_return_pct)}</div>
                   {contextMetrics.map((metric) => <div key={metric} data-label={metricText[metric]} className={getMetricTextClass(row[metric])}>{metric === 'distance_52w_high_pct' || metric === 'distance_52w_low_pct' ? <MetricLine>{formatMetric(metric, row[metric])}{rangePrice(row, metric)}</MetricLine> : formatMetric(metric, row[metric])}</div>)}
-                  {!poolPage && <div data-label="since 11/5" title="基准：2026-11-05收盘价" className={getMetricTextClass(row.since_20261105_pct)}><MetricLine>{formatPct(row.since_20261105_pct)}{typeof row.since_20261105_pct === 'number' && <small className="range-price">（{formatPrice(row, row.close_20261105)}）</small>}</MetricLine></div>}
+                  {!poolPage && <div data-label="since 11/20" title="基准：2026-11-20收盘价" className={getMetricTextClass(row.since_20261120_pct)}><MetricLine>{formatPct(row.since_20261120_pct)}{typeof row.since_20261120_pct === 'number' && <small className="range-price">（{formatPrice(row, row.close_20261120)}）</small>}</MetricLine></div>}
                   <PriceResearchCell code={row.code} assetType={row.asset_type} valuation={valuationRows.get(row.code)?.symbol === row.symbol ? valuationRows.get(row.code) : undefined} valuationAvailable={!!valuations.data} rawClose={rawRows.get(row.code)?.close} comparison={rawRows.get(row.code)?.scenario_comparison} target={targetRows.get(row.code)?.symbol === row.symbol ? targetRows.get(row.code) : undefined} targetsLoaded={!!targets.snapshot} targetsError={targets.error} targetsDate={targetRows.get(row.code)?.fetched_at ?? targets.snapshot?.fetched_at} />
                   <div data-label="近3月日均波幅"><VolatilityCell value={row.volatility_3m} /></div>
                   <RsiCell key={`${row.code}/${adjustment}/${data.updated_at}`} rsi={row.rsi} stock={{ code: row.code, name: row.name, adjustment, updatedAt: data.updated_at }} />
                   <div data-label={metricText[tab]}>
                     <div className={getActiveMetricCellClass(tab, tab)}>
-                      <MetricLine className={getActiveMetricTextClass(tab, row[tab])}>{formatMetric(tab, row[tab])}{rangePrice(row, tab)}</MetricLine>
+                      {qualityMetrics.includes(tab) ? <QualityValueCell row={row} metric={tab} /> : <MetricLine className={getActiveMetricTextClass(tab, row[tab])}>{formatMetric(tab, row[tab])}{rangePrice(row, tab)}</MetricLine>}
                       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
                         <div className={`h-full rounded-full ${tab === 'position_52w_pct' ? 'bg-sky-400' : (row[tab] ?? 0) >= 0 ? 'bg-emerald-400' : 'bg-rose-400'}`}
                           style={{ width: `${getMetricBarWidth(tab, row[tab], maxMetric)}%` }} />
@@ -386,7 +399,7 @@ function App() {
                     <GovernanceBadge row={governance.data?.rows.find(row => row.code === item.code)} reviewedAt={governance.data?.reviewed_at} />
                   </div>
                   <div data-label="业务/板块" className="business-cell"><span>{item.business || '—'}</span><SectorEtf code={item.sector_etf} symbol={item.symbol} assetType="stock" holding={item.sector_etf_holding} /></div><FinancingCell code={item.code} assetType="stock" row={financingFor(item.code, item.symbol)} error={financing.error} />{poolPage && <><FundamentalPhrases assessment={poolReview.data?.rows.find(row => row.code === item.code)} kind="highlights" /><FundamentalPhrases assessment={poolReview.data?.rows.find(row => row.code === item.code)} kind="risks" /></>}
-                  {['收盘价', '今日', '本月涨跌幅', ...contextMetrics.map(metric => metricText[metric]), ...(!poolPage ? ['since 11/5'] : []), '建议价', '近3月日均波幅', 'RSI(14) / 年内分位', metricText[tab]].map((label, column) => <div key={column} data-label={label}>—</div>)}
+                  {['收盘价', '今日', '本月涨跌幅', ...contextMetrics.map(metric => metricText[metric]), ...(!poolPage ? ['since 11/20'] : []), '建议价', '近3月日均波幅', 'RSI(14) / 年内分位', metricText[tab]].map((label, column) => <div key={column} data-label={label}>—</div>)}
                 </div>
               ))}
             </div>

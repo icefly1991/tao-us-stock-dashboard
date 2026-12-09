@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 test('高质量列表独立成员，报告仅在小标题，保留两口径五视图', async ({ page }) => {
   await page.route('**/data/financing-review.json', route => route.fulfill({ json: { schema_version: 1, generated_at: '2026-12-05T12:00-05:00', rows: [] } }))
   await page.goto('#/quality')
-  await expect(page.getByRole('heading', { name: '高质量股观察列表', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Quality Value 100 · 高质量股观察列表', exact: true })).toBeVisible()
   await expect(page.locator('[data-code]')).toHaveCount(2)
   await expect(page.locator('[data-code="BBB"]')).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'A 档', exact: true })).toHaveCount(0)

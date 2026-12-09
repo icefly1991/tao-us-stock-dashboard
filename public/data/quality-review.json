@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-05",
-  "review_due": "2027-06-05",
+  "reviewed_at": "2026-12-08",
+  "review_due": "2027-06-08",
   "interval_months": 6,
-  "report": "reports/2026-12-05-quality-pool.html"
+  "report": "reports/2026-12-08-quality-pool.html"
 }

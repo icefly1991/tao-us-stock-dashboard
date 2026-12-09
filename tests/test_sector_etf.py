@@ -52,7 +52,7 @@ class SectorEtfTests(unittest.TestCase):
 
     def test_all_displayed_assignments_have_exact_official_extracted_record(self):
         items = load_watchlist(Path('scripts/stock_list.csv'))
-        self.assertEqual(validate_sector_etf_assignments(items), {'companies': 219, 'verified': 210, 'unverified': 9})
+        self.assertEqual(validate_sector_etf_assignments(items), {'companies': 224, 'verified': 214, 'unverified': 10})
         audit = json.loads(Path('docs/reviews/2026-11-06-etf-holdings-evidence.json').read_text(encoding='utf-8'))
         extracted = {r['code']: r for r in audit['verified_records']}
         for row in load_sector_etf_review()['rows']:
@@ -84,16 +84,20 @@ class SectorEtfTests(unittest.TestCase):
         items = load_watchlist(Path('scripts/stock_list.csv'))
         quality = [item for item in items if item.quality]
         self.assertEqual(len(quality), 100)
-        self.assertTrue(all(item.sector_etf for item in quality))
+        self.assertEqual({item.code for item in quality if not item.sector_etf}, {'LOGI'})
         original = load_sector_etf_review()
         extra = load_quality_sector_etf_review()
         self.assertEqual(original['reviewed_on'], '2026-11-06')
-        self.assertEqual(extra['reviewed_on'], '2026-12-05')
-        self.assertEqual(len({r['code'] for r in original['rows']} & {r['code'] for r in extra['rows']}), 10)
-        audit = json.loads(Path('docs/reviews/2026-12-05-quality-etf-holdings-evidence.json').read_text(encoding='utf-8'))
+        self.assertEqual(extra['reviewed_on'], '2026-12-08')
+        self.assertEqual(len({r['code'] for r in original['rows']} & {r['code'] for r in extra['rows']}), 5)
+        audit = json.loads(Path('docs/reviews/2026-12-08-quality-etf-evidence.json').read_text(encoding='utf-8'))
         records = {r['code']: r for r in audit['verified_records']}
-        self.assertEqual(len(records), 100)
+        self.assertEqual(len(records), 99)
         for row in extra['rows']:
+            if row['status'] == 'unverified':
+                self.assertEqual(row['code'], 'LOGI')
+                self.assertIsNone(sector_etf_holding(row['code'], row['symbol'], row['etf']))
+                continue
             holding = sector_etf_holding(row['code'], row['symbol'], row['etf'])
             self.assertEqual(holding, records[row['code']]['holding'])
             self.assertEqual(records[row['code']]['source_sha256'], extra['funds'][row['etf']]['sha256'])

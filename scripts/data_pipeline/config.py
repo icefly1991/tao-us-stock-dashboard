@@ -32,6 +32,7 @@ class WatchlistItem:
     pool: bool = False
     sector_etf: str = ""
     quality: bool = False
+    quality_class: str = ""
 
 
 @dataclass(frozen=True)
@@ -87,6 +88,9 @@ def load_watchlist(path: Path) -> list[WatchlistItem]:
             trading_status = (row.get("trading_status") or "active").strip()
             status_note = (row.get("status_note") or "").strip()
             quality_value = (row.get("quality") or "").strip()
+            quality_class = (row.get("quality_class") or "").strip()
+            if quality_class not in {'', 'Q', 'R', 'C'} or (quality_class and quality_value != 'quality'):
+                raise RuntimeError(f"Invalid quality classification on row {row_number} in {path}")
             if quality_value not in {"", "quality"}:
                 raise RuntimeError(f"Unsupported quality membership on row {row_number} in {path}")
             pool_value = (row.get("pool") or "").strip()
@@ -117,6 +121,7 @@ def load_watchlist(path: Path) -> list[WatchlistItem]:
                     business=(row.get("business") or "").strip(),
                     pool=pool_value == "tradingview",
                     quality=quality_value == "quality",
+                    quality_class=quality_class,
                     sector_etf=(row.get("sector_etf") or "").strip(),
                 )
             )

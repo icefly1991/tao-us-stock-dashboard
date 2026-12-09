@@ -25,6 +25,22 @@ export function validVolatility(value: unknown): boolean {
     (value.status === 'available' ? finite(value.value) && value.value >= 0 && Number(value.sample_count) > 0 : ['insufficient', 'invalid'].includes(String(value.status)) && value.value === null)
 }
 
+function qualityValue(row: Record<string, unknown>): boolean {
+  if (row.quality_class !== undefined && !['Q', 'R', 'C'].includes(String(row.quality_class))) return false
+  const keys = ['pe_vs_5y_median_pct', 'normalized_fcf_yield_pct', 'pessimistic_gap_pct']
+  if (!keys.every(key => row[key] === undefined || nullable(row[key]))) return false
+  const value = row.quality_value
+  if (value === undefined) return true
+  return record(value) && text(value.reviewed_at) && finite(value.raw_close) && value.raw_close > 0 &&
+    ['available', 'expired', 'unavailable'].includes(String(value.status)) &&
+    ['current_pe', 'pe_5y_median', 'normalized_fcf_usd_m', 'pessimistic_value'].every(key => nullable(value[key])) &&
+    keys.every(key => nullable(value[key]) && row[key] === value[key]) &&
+    ['pe_sample_count', 'fcf_sample_count'].every(key => Number.isInteger(value[key]) && Number(value[key]) >= 0 && Number(value[key]) <= 5) &&
+    ['median_reported_fcf', 'not_applicable_financial'].includes(String(value.cashflow_method)) &&
+    (value.valued_at === null || text(value.valued_at)) &&
+    Array.isArray(value.notes) && value.notes.every(text) && Array.isArray(value.sources) && value.sources.every(source => record(source) && text(source.title) && text(source.url) && /^https:\/\//.test(source.url))
+}
+
 export function isDashboardData(value: unknown): value is DashboardData {
   if (!record(value) || !text(value.updated_at) || !text(value.source) || !(value.data_date === null || text(value.data_date)) || !record(value.adjustments)) return false
   for (const mode of ['adjusted', 'raw']) {
@@ -33,9 +49,9 @@ export function isDashboardData(value: unknown): value is DashboardData {
     if (!current.rows.every(row => record(row) && text(row.code) && text(row.name) && text(row.symbol) &&
       ['stock', 'etf', 'index', 'crypto'].includes(String(row.asset_type)) && finite(row.close) && finite(row.today_return_pct) &&
       ['distance_ma250_pct', 'ytd_return_pct', 'distance_52w_high_pct', 'distance_52w_low_pct', 'position_52w_pct'].every(key => nullable(row[key])) &&
-      (row.month_return_pct === undefined || nullable(row.month_return_pct)) &&
-      (row.since_20261105_pct === undefined || nullable(row.since_20261105_pct)) &&
-      ['close_20261105', 'high_52w', 'low_52w'].every(key => row[key] == null || finite(row[key]) && row[key] > 0) &&
+      (row.month_return_pct === undefined || nullable(row.month_return_pct)) && qualityValue(row) &&
+      (row.since_20261120_pct === undefined || nullable(row.since_20261120_pct)) &&
+      ['close_20261120', 'high_52w', 'low_52w'].every(key => row[key] == null || finite(row[key]) && row[key] > 0) &&
       (row.business === undefined || text(row.business)) && sectorEtf(row.sector_etf) && etfEvidence(row) && (row.asset_type === 'stock' || !row.sector_etf_holding) && rsi(row.rsi) && validVolatility(row.volatility_3m)) || !uniqueCodes(current.rows)) return false
   }
   if (value.collections !== undefined && (!Array.isArray(value.collections) || !value.collections.every(item =>

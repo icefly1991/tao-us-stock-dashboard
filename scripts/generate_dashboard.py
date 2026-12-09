@@ -11,6 +11,8 @@ from data_pipeline.summary import build_dashboard_payload
 from data_pipeline.yfinance_client import YFinancePipelineClient
 from generate_boxes import generate_boxes
 from data_pipeline.diagnostics import write_diagnostics
+from data_pipeline.quality_value import add_quality_value_metrics
+from datetime import datetime
 
 
 def add_scenario_comparisons(payload: dict, snapshot: dict) -> None:
@@ -103,6 +105,11 @@ def main() -> None:
             add_scenario_comparisons(payload, json.loads(scenario_path.read_text(encoding="utf-8")))
         except (ValueError, TypeError, KeyError):
             print("Scenario comparisons unavailable; market data retained.")
+    quality_inputs = Path(__file__).resolve().parent / 'quality_value_inputs.json'
+    if quality_inputs.exists() and any(item.quality for item in config.watchlist):
+        add_quality_value_metrics(payload, json.loads(quality_inputs.read_text(encoding='utf-8')),
+                                  json.loads(scenario_path.read_text(encoding='utf-8')),
+                                  datetime.fromisoformat(config.updated_at).date())
     for adjustment, histories in result.histories.items():
         for code, history in histories.items():
             export_dashboard(config.output_json_file.parent / "history" / adjustment / f"{code}.json", history)
