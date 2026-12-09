@@ -1,3 +1,15 @@
+## CR-059 / RES-023 / DATA-045 / UI-053 已发布并线上验证（2026-12-09）
+
+功能提交83969f80a800ae88d729a1cd7d0e5df47242b0ca，Actions [48402518509](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/48402518509) prepare、checks/regression、build及deploy全部成功；201 Python、4 Node、149 Chromium及lint/build通过。本段覆盖前述待部署记录。
+
+线上版本标记与功能提交一致，data_date=20261208、纽约生成2026-12-09T15:57-05:00；440行情成功，失败1，明细：WEAV：adjusted: Ticker 'WEAV' has no usable daily bars.；WEAV：raw: Ticker 'WEAV' has no usable daily bars.。质量100行情及100独立箱体结果全部可用、箱体0错误、版本/数据日与主表相同；原持仓46/活跃101/高风险234归属及since 11/20保留。
+
+真实网站无mock核验100只与用户V4清单、S39/A54/B7筛选、质量行情及箱体标题区两个独立链接、本期报告100条、稳定标准页与机器规则JSON一致；全部研究静态快照逐文件与仓库相等。七屏宽×两口径×三价值视图42组，每组100行逐行数值、since基准价和布局/字号检查通过，MetricLine>=10px，无横向溢出，浏览器错误0；PG/NKE两口径线上历史基准与公式一致。
+
+质量评级与交易吸引力分开展示，未用无定义阈值生成自动等级；S/A/B和财务/融资/治理完整性分离。当前PE100、五年年度中位数比较99（HOOD样本不足）、FCF95（5只金融/保险不适用）、压力价100、ETF99（LOGI待核），融资6完整/94部分，已知研究缺口如实保留。标准唯一维护入口quality_pool_policy.json，QUALITY_POOL_POLICY/UPDATE及AGENTS记录未来执行规则；新名单2026-12-09/2027-06-09确认更新，无自动换股，旧研究不续期。
+
+变更及JSON兼容影响见下方本地记录与CR-059：评级/日期/稳定标准元数据和ETF分批快照为兼容扩展，旧Q/R/C不映射；价格、箱体、复权和since公式不变。当前PE在历史样本不足时独立显示，比较仍null。本次真实行情由云端生成，安全占位未写回。
+
 ## CR-059 / RES-023 / DATA-045 / UI-053 本地验证（2026-12-09，待发布）
 
 用户新V4文案完整表格和末尾代码一致，100只S39/A54/B7；相对上一版6进6出，完整名单优先于文中历史“仅换ONON/EXPE”。CSV441唯一标的，持仓46、活跃101（30/36/35）、高风险234逐项保持。新增BRK.B/GWW/HOOD/MU/NVDA/TSLA，其中仅BRK.B/GWW/TSLA为新CSV；移出CL/GE/MCO/ONON/SANM/ZTS，ONON其他归属保留，5只专属退出研究归档。

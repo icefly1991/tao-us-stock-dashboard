@@ -1,3 +1,7 @@
+## 2026-12-09 已发布：Quality 100 V4（CR-059）
+
+83969f8 / Actions48402518509全流程成功，201 Python、4 Node、149 Chromium及lint/build通过；线上100只S39/A54/B7、两质量页独立标准链接、稳定quality-pool-policy页、报告100条及42组逐行数值/布局/字号检查通过，0浏览器错误。data_date=20261208，440行情成功；质量箱体100/0错误。当前PE100/中位数比较99（HOOD样本不足）、FCF95（5金融/保险不适用）、压力价100、ETF99（LOGI待核），融资6完整/94部分。未来更新先读QUALITY_POOL_POLICY及QUALITY_POOL_UPDATE，评级与交易吸引力/研究完整性分开，旧研究不因改评级续期，详见OPERATIONS。
+
 ## 高质量池后续更新入口（CR-059 / RES-023）
 
 用户要求今后按所附标准更新质量候选池。先读[Quality 100 V4标准](docs/QUALITY_POOL_POLICY.md)及[更新执行流程](docs/QUALITY_POOL_UPDATE.md)；规则唯一内容入口scripts/quality_pool_policy.json。稳定标准页reports/quality-pool-policy.html在质量行情及箱体页头链接。S39/A54/B7来自本次用户文案，独立于交易吸引力与研究完整性；不沿用历史Q/R/C或活跃池高波动偏好，不按股价或普通季度波动改企业评级，不在无确认阈值时自动划低估/合理/高估。新数据字段quality_rating/quality_rating_reviewed_at；旧质量分类仅兼容读取不映射。未来按当次授权核查和更新，名单稳定优先，半年提示后确认，无自动换股；事实和模型日期不随评级更新续期。

@@ -1,3 +1,7 @@
+## 2026-12-09 已发布：Quality 100 V4（CR-059）
+
+83969f8 / Actions48402518509全流程成功，201 Python、4 Node、149 Chromium及lint/build通过；线上100只S39/A54/B7、两质量页独立标准链接、稳定quality-pool-policy页、报告100条及42组逐行数值/布局/字号检查通过，0浏览器错误。data_date=20261208，440行情成功；质量箱体100/0错误。当前PE100/中位数比较99（HOOD样本不足）、FCF95（5金融/保险不适用）、压力价100、ETF99（LOGI待核），融资6完整/94部分。未来更新先读QUALITY_POOL_POLICY及QUALITY_POOL_UPDATE，评级与交易吸引力/研究完整性分开，旧研究不因改评级续期，详见OPERATIONS。
+
 ## CR-059 / RES-023 / DATA-045 / UI-053：Quality 100 V4稳定质量评级（2026-12-09）
 
 Accepted，用户提供V4文案，要求按名单/标准修改、长期记录并部署。详细十板块与末尾代码清单完全一致：100只，S39/A54/B7。以完整名单为准，相对CR-058为6进6出；不能把文案中历史“只换ONON/EXPE”误当本仓库差异。新增BRK.B/GWW/HOOD/MU/NVDA/TSLA；移出CL/GE/MCO/ONON/SANM/ZTS。ONON仅保留历史/候补说明，不纳入当前100或自动建立新池。持仓/活跃/隐藏高风险归属不变。
