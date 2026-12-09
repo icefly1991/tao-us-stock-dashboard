@@ -1,0 +1,178 @@
+{
+  "research_date": "2026-12-09",
+  "rows": [
+    {
+      "code": "BRK.B",
+      "symbol": "BRK-B",
+      "primary": {
+        "code": "BRK.B",
+        "name": "BERKSHIRE HATHAWAY INC",
+        "cik": 1067983,
+        "form": "10-Q",
+        "filed": "2026-11-09",
+        "period": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm",
+        "sha256": "f7ab6b78ee5a342c4c452acba3b3244a55c9952213587a1d45b5069764dae78c",
+        "chars": 251190,
+        "symbol": "BRK-B"
+      },
+      "selected_facts": [
+        {
+          "tag": "dei:EntityCommonStockSharesOutstanding",
+          "context": "0001067983 us-gaap:CommonClassAMember 2026-10-28",
+          "value": 480476.0
+        },
+        {
+          "tag": "dei:EntityCommonStockSharesOutstanding",
+          "context": "0001067983 us-gaap:CommonClassBMember 2026-10-28",
+          "value": 1403805594.0
+        },
+        {
+          "tag": "us-gaap:StockholdersEquity",
+          "context": "0001067983 2026-09-30",
+          "value": 761368000000.0
+        },
+        {
+          "tag": "us-gaap:StockholdersEquity",
+          "context": "0001067983 2025-12-31",
+          "value": 717419000000.0
+        },
+        {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "context": "0001067983 2026-01-01 2026-09-30",
+          "value": 33914000000.0
+        },
+        {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "context": "0001067983 2025-01-01 2025-09-30",
+          "value": 34777000000.0
+        },
+        {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context": "0001067983 2026-01-01 2026-09-30",
+          "value": 16137000000.0
+        },
+        {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context": "0001067983 2025-01-01 2025-09-30",
+          "value": 14725000000.0
+        }
+      ],
+      "actual_economic_shares": 2124519594.0,
+      "share_scope": "A类按1:1500转换为B类经济权益后加B类；不是只用B类法定股数",
+      "scope": "本轮摘录事实与原文初筛，不是完整融资尽调"
+    },
+    {
+      "code": "GWW",
+      "symbol": "GWW",
+      "primary": {
+        "code": "GWW",
+        "name": "W.W. GRAINGER, INC.",
+        "cik": 277135,
+        "form": "10-Q",
+        "filed": "2026-11-04",
+        "period": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm",
+        "sha256": "fe1262c1b6a53c61c63ed8422d80256bfef5dc5e8446426fdde389f094a73fe5",
+        "chars": 107345,
+        "symbol": "GWW"
+      },
+      "selected_facts": [
+        {
+          "tag": "dei:EntityCommonStockSharesOutstanding",
+          "context": "0000277135 2026-10-28",
+          "value": 46814148.0
+        },
+        {
+          "tag": "us-gaap:StockholdersEquity",
+          "context": "0000277135 2026-09-30",
+          "value": 4341000000.0
+        },
+        {
+          "tag": "us-gaap:StockholdersEquity",
+          "context": "0000277135 2025-12-31",
+          "value": 3736000000.0
+        },
+        {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "context": "0000277135 2026-01-01 2026-09-30",
+          "value": 1844000000.0
+        },
+        {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "context": "0000277135 2025-01-01 2025-09-30",
+          "value": 1620000000.0
+        },
+        {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context": "0000277135 2026-01-01 2026-09-30",
+          "value": 396000000.0
+        },
+        {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context": "0000277135 2025-01-01 2025-09-30",
+          "value": 558000000.0
+        }
+      ],
+      "actual_economic_shares": 46814148.0,
+      "share_scope": "同一普通股类别的封面实发股数",
+      "scope": "本轮摘录事实与原文初筛，不是完整融资尽调"
+    },
+    {
+      "code": "TSLA",
+      "symbol": "TSLA",
+      "primary": {
+        "code": "TSLA",
+        "name": "Tesla, Inc.",
+        "cik": 1318605,
+        "form": "10-Q",
+        "filed": "2026-10-22",
+        "period": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+        "sha256": "06aa88a8fce9a540929fd64c7e786b83df1d3e5d324da9da99ffaf78bd8cbc82",
+        "chars": 166320,
+        "symbol": "TSLA"
+      },
+      "selected_facts": [
+        {
+          "tag": "dei:EntityCommonStockSharesOutstanding",
+          "context": "0001318605 2026-10-15",
+          "value": 3952757946.0
+        },
+        {
+          "tag": "us-gaap:StockholdersEquity",
+          "context": "0001318605 2026-09-30",
+          "value": 89289000000.0
+        },
+        {
+          "tag": "us-gaap:StockholdersEquity",
+          "context": "0001318605 2025-12-31",
+          "value": 82137000000.0
+        },
+        {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "context": "0001318605 2026-01-01 2026-09-30",
+          "value": 14897000000.0
+        },
+        {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "context": "0001318605 2025-01-01 2025-09-30",
+          "value": 10934000000.0
+        },
+        {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context": "0001318605 2026-01-01 2026-09-30",
+          "value": 13014000000.0
+        },
+        {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "context": "0001318605 2025-01-01 2025-09-30",
+          "value": 6134000000.0
+        }
+      ],
+      "actual_economic_shares": 3952757946.0,
+      "share_scope": "同一普通股类别的封面实发股数",
+      "scope": "本轮摘录事实与原文初筛，不是完整融资尽调"
+    }
+  ]
+}

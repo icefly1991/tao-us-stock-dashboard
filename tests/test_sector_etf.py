@@ -52,7 +52,7 @@ class SectorEtfTests(unittest.TestCase):
 
     def test_all_displayed_assignments_have_exact_official_extracted_record(self):
         items = load_watchlist(Path('scripts/stock_list.csv'))
-        self.assertEqual(validate_sector_etf_assignments(items), {'companies': 224, 'verified': 214, 'unverified': 10})
+        self.assertEqual(validate_sector_etf_assignments(items), {'companies': 222, 'verified': 212, 'unverified': 10})
         audit = json.loads(Path('docs/reviews/2026-11-06-etf-holdings-evidence.json').read_text(encoding='utf-8'))
         extracted = {r['code']: r for r in audit['verified_records']}
         for row in load_sector_etf_review()['rows']:
@@ -88,9 +88,9 @@ class SectorEtfTests(unittest.TestCase):
         original = load_sector_etf_review()
         extra = load_quality_sector_etf_review()
         self.assertEqual(original['reviewed_on'], '2026-11-06')
-        self.assertEqual(extra['reviewed_on'], '2026-12-08')
-        self.assertEqual(len({r['code'] for r in original['rows']} & {r['code'] for r in extra['rows']}), 5)
-        audit = json.loads(Path('docs/reviews/2026-12-08-quality-etf-evidence.json').read_text(encoding='utf-8'))
+        self.assertEqual(extra['reviewed_on'], '2026-12-09')
+        self.assertEqual(len({r['code'] for r in original['rows']} & {r['code'] for r in extra['rows']}), 7)
+        audit = json.loads(Path('docs/reviews/2026-12-09-quality-etf-evidence.json').read_text(encoding='utf-8'))
         records = {r['code']: r for r in audit['verified_records']}
         self.assertEqual(len(records), 99)
         for row in extra['rows']:
@@ -100,9 +100,11 @@ class SectorEtfTests(unittest.TestCase):
                 continue
             holding = sector_etf_holding(row['code'], row['symbol'], row['etf'])
             self.assertEqual(holding, records[row['code']]['holding'])
-            self.assertEqual(records[row['code']]['source_sha256'], extra['funds'][row['etf']]['sha256'])
+            fund = extra['fund_snapshots'][row['fund_snapshot']] if row.get('fund_snapshot') else extra['funds'][row['etf']]
+            self.assertEqual(records[row['code']]['source_sha256'], fund['sha256'])
             raw = records[row['code']]['issuer_row']
-            self.assertEqual(raw.get('Ticker', raw.get('ticker')), row['symbol'])
+            self.assertEqual(raw.get('Ticker', raw.get('ticker')), row['code'] if row['code']=='BRK.B' else row['symbol'])
+            self.assertEqual(holding['verified_on'], '2026-12-09' if row['code'] in {'BRK.B','GWW','HOOD','MU','NVDA','TSLA'} else '2026-12-08')
         self.assertEqual(sector_etf_holding('NVO', 'NVO', 'PPH')['position_type'], 'direct_equity')
         with self.assertRaises(ValueError):
             sector_etf_holding('NVO', 'NOVO-B', 'PPH')

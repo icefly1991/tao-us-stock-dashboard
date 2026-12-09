@@ -336,10 +336,13 @@ def calculate_quality_value(entry: dict, raw_close: float, valuation: dict | Non
     if usable:
         pe_samples = [r['value'] for r in entry['annual_pe'][:5] if number(r.get('value')) and r['value'] > 0]
         result['pe_sample_count'] = len(pe_samples)
-        if len(pe_samples) >= 3 and number(entry.get('eps_usd')) and entry['eps_usd'] > 0:
-            current_pe, historical = raw_close / entry['eps_usd'], median(pe_samples)
-            result.update(current_pe=round(current_pe, 4), pe_5y_median=round(historical, 4),
-                          pe_vs_5y_median_pct=round((current_pe / historical - 1) * 100, 2))
+        if number(entry.get('eps_usd')) and entry['eps_usd'] > 0:
+            current_pe = raw_close / entry['eps_usd']
+            result['current_pe'] = round(current_pe, 4)
+            if len(pe_samples) >= 3:
+                historical = median(pe_samples)
+                result.update(pe_5y_median=round(historical, 4),
+                              pe_vs_5y_median_pct=round((current_pe / historical - 1) * 100, 2))
         samples = [r['fcf_m'] for r in entry['annual_cashflow'][:5] if number(r.get('fcf_m'))]
         result['fcf_sample_count'] = len(samples)
         if entry['cashflow_method'] == 'median_reported_fcf' and len(samples) >= 3:

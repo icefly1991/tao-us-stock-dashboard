@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-08",
+  "reviewed_on": "2026-12-09",
   "scope": "quality_companies",
   "funds": {
     "BUG": {
@@ -510,26 +510,6 @@
       }
     },
     {
-      "code": "CL",
-      "symbol": "CL",
-      "etf": "XLP",
-      "status": "verified",
-      "holding": {
-        "etf": "XLP",
-        "etf_name": "State Street® Consumer Staples Select Sector SPDR® ETF",
-        "theme": "日常消费",
-        "holding_symbol": "CL",
-        "holding_name": "COLGATE PALMOLIVE CO",
-        "identifier": "194162103",
-        "position_type": "direct_equity",
-        "shares": 7281134.0,
-        "weight_pct": 4.466059,
-        "as_of": "2026-12-07",
-        "verified_on": "2026-12-08",
-        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlp.xlsx"
-      }
-    },
-    {
       "code": "CME",
       "symbol": "CME",
       "etf": "KCE",
@@ -950,26 +930,6 @@
       }
     },
     {
-      "code": "GE",
-      "symbol": "GE",
-      "etf": "XLI",
-      "status": "verified",
-      "holding": {
-        "etf": "XLI",
-        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
-        "theme": "工业",
-        "holding_symbol": "GE",
-        "holding_name": "GENERAL ELECTRIC",
-        "identifier": "369604301",
-        "position_type": "direct_equity",
-        "shares": 6007545.0,
-        "weight_pct": 6.439769,
-        "as_of": "2026-12-03",
-        "verified_on": "2026-12-08",
-        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
-      }
-    },
-    {
       "code": "GGG",
       "symbol": "GGG",
       "etf": "IYJ",
@@ -1278,26 +1238,6 @@
       }
     },
     {
-      "code": "MCO",
-      "symbol": "MCO",
-      "etf": "KCE",
-      "status": "verified",
-      "holding": {
-        "etf": "KCE",
-        "etf_name": "State Street® SPDR® S&P® Capital Markets ETF",
-        "theme": "资本市场",
-        "holding_symbol": "MCO",
-        "holding_name": "MOODY S CORP",
-        "identifier": "615369105",
-        "position_type": "direct_equity",
-        "shares": 15713.0,
-        "weight_pct": 1.703972,
-        "as_of": "2026-12-03",
-        "verified_on": "2026-12-08",
-        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx"
-      }
-    },
-    {
       "code": "MEDP",
       "symbol": "MEDP",
       "etf": "IYH",
@@ -1498,26 +1438,6 @@
       }
     },
     {
-      "code": "ONON",
-      "symbol": "ONON",
-      "etf": "IYC",
-      "status": "verified",
-      "holding": {
-        "etf": "IYC",
-        "etf_name": "iShares U.S. Consumer Discretionary ETF",
-        "theme": "可选消费",
-        "holding_symbol": "ONON",
-        "holding_name": "ON HOLDING AG CLASS A",
-        "identifier": "Ticker ONON / NYSE",
-        "position_type": "direct_equity",
-        "shares": 56028.0,
-        "weight_pct": 0.12,
-        "as_of": "2026-12-03",
-        "verified_on": "2026-12-08",
-        "source": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf/latest-holdings.csv"
-      }
-    },
-    {
       "code": "PG",
       "symbol": "PG",
       "etf": "XLP",
@@ -1715,26 +1635,6 @@
         "as_of": "2026-12-03",
         "verified_on": "2026-12-08",
         "source": "https://www.ishares.com/us/products/239514/ishares-u-s-industrials-etf/latest-holdings.csv"
-      }
-    },
-    {
-      "code": "SANM",
-      "symbol": "SANM",
-      "etf": "IYW",
-      "status": "verified",
-      "holding": {
-        "etf": "IYW",
-        "etf_name": "iShares U.S. Technology ETF",
-        "theme": "信息技术",
-        "holding_symbol": "SANM",
-        "holding_name": "SANMINA",
-        "identifier": "Ticker SANM / NASDAQ",
-        "position_type": "direct_equity",
-        "shares": 62883.0,
-        "weight_pct": 0.05,
-        "as_of": "2026-12-03",
-        "verified_on": "2026-12-08",
-        "source": "https://www.ishares.com/us/products/239522/ishares-u-s-technology-etf/latest-holdings.csv"
       }
     },
     {
@@ -2158,24 +2058,177 @@
       }
     },
     {
-      "code": "ZTS",
-      "symbol": "ZTS",
-      "etf": "PPH",
+      "code": "BRK.B",
+      "symbol": "BRK-B",
+      "etf": "XLF",
       "status": "verified",
       "holding": {
-        "etf": "PPH",
-        "etf_name": "VanEck Pharmaceutical ETF",
-        "theme": "制药",
-        "holding_symbol": "ZTS",
-        "holding_name": "Zoetis Inc",
-        "identifier": "BBG0039320N9",
+        "etf": "XLF",
+        "etf_name": "State Street® Financial Select Sector SPDR® ETF",
+        "theme": "金融",
+        "holding_symbol": "BRK-B",
+        "holding_name": "BERKSHIRE HATHAWAY INC CL B",
+        "identifier": "084670702",
         "position_type": "direct_equity",
-        "shares": 272280.0,
-        "weight_pct": 2.53,
-        "as_of": "2026-12-03",
-        "verified_on": "2026-12-08",
-        "source": "https://www.vaneck.com/us/en/etf/equity/pph/holdings/download/xlsx/"
-      }
+        "shares": 12157422.0,
+        "weight_pct": 13.533493,
+        "as_of": "2026-12-08",
+        "verified_on": "2026-12-09",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlf.xlsx"
+      },
+      "fund_snapshot": "v4-XLF"
+    },
+    {
+      "code": "GWW",
+      "symbol": "GWW",
+      "etf": "XLI",
+      "status": "verified",
+      "holding": {
+        "etf": "XLI",
+        "etf_name": "State Street® Industrial Select Sector SPDR® ETF",
+        "theme": "工业",
+        "holding_symbol": "GWW",
+        "holding_name": "WW GRAINGER INC",
+        "identifier": "384802104",
+        "position_type": "direct_equity",
+        "shares": 248692.0,
+        "weight_pct": 1.194874,
+        "as_of": "2026-12-08",
+        "verified_on": "2026-12-09",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx"
+      },
+      "fund_snapshot": "v4-XLI"
+    },
+    {
+      "code": "TSLA",
+      "symbol": "TSLA",
+      "etf": "XLY",
+      "status": "verified",
+      "holding": {
+        "etf": "XLY",
+        "etf_name": "State Street® Consumer Discretionary Select Sector SPDR® ETF",
+        "theme": "可选消费",
+        "holding_symbol": "TSLA",
+        "holding_name": "TESLA INC",
+        "identifier": "88160R101",
+        "position_type": "direct_equity",
+        "shares": 10447331.0,
+        "weight_pct": 16.838798,
+        "as_of": "2026-12-08",
+        "verified_on": "2026-12-09",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xly.xlsx"
+      },
+      "fund_snapshot": "v4-XLY"
+    },
+    {
+      "code": "HOOD",
+      "symbol": "HOOD",
+      "etf": "KCE",
+      "status": "verified",
+      "holding": {
+        "etf": "KCE",
+        "etf_name": "State Street® SPDR® S&P® Capital Markets ETF",
+        "theme": "资本市场",
+        "holding_symbol": "HOOD",
+        "holding_name": "ROBINHOOD MARKETS INC   A",
+        "identifier": "770700102",
+        "position_type": "direct_equity",
+        "shares": 65188.0,
+        "weight_pct": 1.01591,
+        "as_of": "2026-12-08",
+        "verified_on": "2026-12-09",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx"
+      },
+      "fund_snapshot": "v4-KCE"
+    },
+    {
+      "code": "MU",
+      "symbol": "MU",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "MU",
+        "holding_name": "MICRON TECHNOLOGY INC",
+        "identifier": "595112103",
+        "position_type": "direct_equity",
+        "shares": 5617431.0,
+        "weight_pct": 3.40751,
+        "as_of": "2026-12-08",
+        "verified_on": "2026-12-09",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      },
+      "fund_snapshot": "v4-XLK"
+    },
+    {
+      "code": "NVDA",
+      "symbol": "NVDA",
+      "etf": "XLK",
+      "status": "verified",
+      "holding": {
+        "etf": "XLK",
+        "etf_name": "State Street® Technology Select Sector SPDR® ETF",
+        "theme": "信息技术",
+        "holding_symbol": "NVDA",
+        "holding_name": "NVIDIA CORP",
+        "identifier": "67066G104",
+        "position_type": "direct_equity",
+        "shares": 90729281.0,
+        "weight_pct": 10.744906,
+        "as_of": "2026-12-08",
+        "verified_on": "2026-12-09",
+        "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx"
+      },
+      "fund_snapshot": "v4-XLK"
     }
-  ]
+  ],
+  "fund_snapshots": {
+    "v4-XLY": {
+      "etf": "XLY",
+      "name": "State Street® Consumer Discretionary Select Sector SPDR® ETF",
+      "theme": "可选消费",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xly.xlsx",
+      "as_of": "2026-12-08",
+      "sha256": "f6d8f34610aefecbdb57c95080a4ac2551351ff77b19222e5fdcbba04eaec323"
+    },
+    "v4-XLF": {
+      "etf": "XLF",
+      "name": "State Street® Financial Select Sector SPDR® ETF",
+      "theme": "金融",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlf.xlsx",
+      "as_of": "2026-12-08",
+      "sha256": "e18c86783abf1c884325a1105d6bafda2479b8fe39f3cbedc880b42b6c26ec82"
+    },
+    "v4-XLK": {
+      "etf": "XLK",
+      "name": "State Street® Technology Select Sector SPDR® ETF",
+      "theme": "信息技术",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xlk.xlsx",
+      "as_of": "2026-12-08",
+      "sha256": "093bdaa1230d02d6678e164ea077bb4e825be22e2e2acaf044a2ef4dbbac6127"
+    },
+    "v4-XLI": {
+      "etf": "XLI",
+      "name": "State Street® Industrial Select Sector SPDR® ETF",
+      "theme": "工业",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xli.xlsx",
+      "as_of": "2026-12-08",
+      "sha256": "7ced50d08ff25fa6300c7bd8c773bacc85f83f5f982d4abe7634f941e054b498"
+    },
+    "v4-KCE": {
+      "etf": "KCE",
+      "name": "State Street® SPDR® S&P® Capital Markets ETF",
+      "theme": "资本市场",
+      "issuer": "ssga",
+      "source": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-kce.xlsx",
+      "as_of": "2026-12-08",
+      "sha256": "425c57e48b9f0c139f62f61b26b94c48321e8e5cd9ccb2f60edca5ef0e2e4aed"
+    }
+  }
 }

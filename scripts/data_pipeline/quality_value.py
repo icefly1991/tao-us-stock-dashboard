@@ -18,10 +18,10 @@ def add_quality_value_metrics(payload: dict, snapshot: dict, valuations: dict, t
             if row['code'] not in members:
                 continue
             entry = inputs[row['code']]
-            if entry['symbol'] != row['symbol'] or entry.get('classification') not in ['Q', 'R', 'C']:
-                raise ValueError('Invalid quality value company identity/classification')
-            if row.get('quality_class') != entry['classification']:
-                raise ValueError('Quality classification differs from CSV')
+            if entry['symbol'] != row['symbol']:
+                raise ValueError('Invalid quality value company identity')
+            if row.get('quality_rating') not in ['S', 'A', 'B']:
+                raise ValueError('Missing current CSV quality rating')
             for field in ['reference_price_usd', 'reference_market_cap_usd', 'usd_per_local']:
                 value = entry.get(field)
                 if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
@@ -38,7 +38,6 @@ def add_quality_value_metrics(payload: dict, snapshot: dict, valuations: dict, t
                     raise ValueError('Quality fiscal period is not completed at review date')
             if entry['cashflow_method'] not in ['median_reported_fcf', 'not_applicable_financial']:
                 raise ValueError('Invalid quality cashflow method')
-            row['quality_class'] = entry['classification']
             base = raw.get(row['code'])
             if base is None:
                 continue

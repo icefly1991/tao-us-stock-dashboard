@@ -235,6 +235,9 @@ class YFinancePipelineClient:
         row["business"] = item.business
         if item.quality_class:
             row["quality_class"] = item.quality_class
+        if item.quality_rating:
+            row["quality_rating"] = item.quality_rating
+            row["quality_rating_reviewed_at"] = item.quality_rating_reviewed_at
         row["sector_etf"] = item.sector_etf
         row["sector_etf_holding"] = sector_etf_holding(item.code, item.symbol, item.sector_etf)
         row["symbol"] = item.symbol

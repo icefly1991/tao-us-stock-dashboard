@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-08",
+  "reviewed_at": "2026-12-09",
   "overrides": {
     "ABAT": [
       {
@@ -1977,7 +1977,6 @@
     "FSLY",
     "FTNT",
     "GD",
-    "GE",
     "GEMI",
     "GTLB",
     "HIMS",
@@ -2007,7 +2006,6 @@
     "MA",
     "MANH",
     "MCD",
-    "MCO",
     "MDB",
     "META",
     "MNDY",
@@ -2099,13 +2097,11 @@
     "XOM",
     "ZETA",
     "ZM",
-    "ZTS",
     "ACN",
     "AIT",
     "AOS",
     "CB",
     "CHD",
-    "CL",
     "COST",
     "CSCO",
     "CW",
@@ -2126,7 +2122,6 @@
     "NTAP",
     "PGR",
     "RMD",
-    "SANM",
     "SEIC",
     "SFM",
     "TEL",
@@ -2136,6 +2131,9 @@
     "WMT",
     "WTS",
     "WWD",
-    "PYPL"
+    "PYPL",
+    "BRK.B",
+    "GWW",
+    "TSLA"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-08",
+  "reviewed_at": "2026-12-09",
   "scope": "quality",
   "pe_method": "five_completed_fiscal_year_end_positive_pe",
   "normalization_method": "median_five_complete_reported_fcf",
@@ -8,7 +8,6 @@
     {
       "code": "ADBE",
       "symbol": "ADBE",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 18.38,
       "reference_price_usd": 220.58,
@@ -86,12 +85,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ADBE/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "INTU",
       "symbol": "INTU",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 17.57,
       "reference_price_usd": 283.0,
@@ -169,12 +168,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/INTU/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "MSFT",
       "symbol": "MSFT",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 19.16,
       "reference_price_usd": 476.88,
@@ -252,12 +251,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/MSFT/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "CHKP",
       "symbol": "CHKP",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 8.55,
       "reference_price_usd": 181.46,
@@ -335,12 +334,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CHKP/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "FTNT",
       "symbol": "FTNT",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.06,
       "reference_price_usd": 184.555,
@@ -418,12 +417,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/FTNT/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "FFIV",
       "symbol": "FFIV",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 12.52,
       "reference_price_usd": 412.53,
@@ -501,12 +500,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/FFIV/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "VEEV",
       "symbol": "VEEV",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 6.45,
       "reference_price_usd": 279.52,
@@ -584,12 +583,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/VEEV/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "ACN",
       "symbol": "ACN",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 13.56,
       "reference_price_usd": 251.95,
@@ -667,12 +666,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ACN/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "MANH",
       "symbol": "MANH",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.57,
       "reference_price_usd": 262.81,
@@ -750,12 +749,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/MANH/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "CDNS",
       "symbol": "CDNS",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.03,
       "reference_price_usd": 307.0,
@@ -833,12 +832,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CDNS/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "GOOGL",
       "symbol": "GOOGL",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 19.28,
       "reference_price_usd": 284.55,
@@ -916,12 +915,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/GOOGL/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "META",
       "symbol": "META",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 29.31,
       "reference_price_usd": 660.62,
@@ -999,12 +998,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/META/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "ABNB",
       "symbol": "ABNB",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.38,
       "reference_price_usd": 185.76,
@@ -1082,12 +1081,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ABNB/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "BKNG",
       "symbol": "BKNG",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 9.38,
       "reference_price_usd": 151.32,
@@ -1165,12 +1164,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/BKNG/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "NFLX",
       "symbol": "NFLX",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.49,
       "reference_price_usd": 59.46,
@@ -1248,12 +1247,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/NFLX/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "EXPE",
       "symbol": "EXPE",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 16.88,
       "reference_price_usd": 251.76,
@@ -1331,12 +1330,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/EXPE/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "PYPL",
       "symbol": "PYPL",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.24,
       "reference_price_usd": 57.11,
@@ -1414,12 +1413,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/PYPL/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "DOCU",
       "symbol": "DOCU",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 1.81,
       "reference_price_usd": 88.76,
@@ -1497,12 +1496,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/DOCU/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "ZM",
       "symbol": "ZM",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 9.83,
       "reference_price_usd": 95.7,
@@ -1580,12 +1579,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ZM/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "JKHY",
       "symbol": "JKHY",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 7.28,
       "reference_price_usd": 162.39,
@@ -1663,12 +1662,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/JKHY/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "AMAT",
       "symbol": "AMAT",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 12.79,
       "reference_price_usd": 316.38,
@@ -1746,12 +1745,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/AMAT/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "LRCX",
       "symbol": "LRCX",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 6.71,
       "reference_price_usd": 188.965,
@@ -1829,12 +1828,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/LRCX/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "KLAC",
       "symbol": "KLAC",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.99,
       "reference_price_usd": 139.71,
@@ -1912,12 +1911,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/KLAC/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "ASML",
       "symbol": "ASML",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 40.64,
       "reference_price_usd": 1329.57,
@@ -2000,12 +1999,12 @@
           "title": "固定研究汇率 2026-12-04",
           "url": "https://finance.yahoo.com/quote/EURUSD=X/history/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "TSM",
       "symbol": "TSM",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 15.29,
       "reference_price_usd": 337.64,
@@ -2088,12 +2087,12 @@
           "title": "固定研究汇率 2026-12-04",
           "url": "https://finance.yahoo.com/quote/TWDUSD=X/history/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "QCOM",
       "symbol": "QCOM",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 12.7,
       "reference_price_usd": 156.7,
@@ -2171,12 +2170,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/QCOM/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "TXN",
       "symbol": "TXN",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 7.76,
       "reference_price_usd": 276.17,
@@ -2254,12 +2253,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/TXN/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "ADI",
       "symbol": "ADI",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 10.18,
       "reference_price_usd": 338.2,
@@ -2337,12 +2336,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ADI/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "TER",
       "symbol": "TER",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 8.7,
       "reference_price_usd": 221.44,
@@ -2420,12 +2419,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/TER/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "CRUS",
       "symbol": "CRUS",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 7.93,
       "reference_price_usd": 104.49,
@@ -2503,12 +2502,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CRUS/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "AAPL",
       "symbol": "AAPL",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 9.1,
       "reference_price_usd": 354.05,
@@ -2586,12 +2585,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/AAPL/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "ANET",
       "symbol": "ANET",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.73,
       "reference_price_usd": 193.62,
@@ -2669,12 +2668,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ANET/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "GRMN",
       "symbol": "GRMN",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 10.42,
       "reference_price_usd": 287.05,
@@ -2752,12 +2751,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/GRMN/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "LOGI",
       "symbol": "LOGI",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.55,
       "reference_price_usd": 100.86,
@@ -2835,12 +2834,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/LOGI/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "FN",
       "symbol": "FN",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 13.25,
       "reference_price_usd": 311.5,
@@ -2918,12 +2917,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/FN/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "KEYS",
       "symbol": "KEYS",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 8.75,
       "reference_price_usd": 295.17,
@@ -3001,12 +3000,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/KEYS/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "CSCO",
       "symbol": "CSCO",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.76,
       "reference_price_usd": 117.01,
@@ -3084,12 +3083,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CSCO/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "NTAP",
       "symbol": "NTAP",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 8.01,
       "reference_price_usd": 176.27,
@@ -3167,12 +3166,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/NTAP/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "TEL",
       "symbol": "TEL",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 11.07,
       "reference_price_usd": 210.82,
@@ -3250,96 +3249,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/TEL/key-statistics/"
         }
-      ]
-    },
-    {
-      "code": "SANM",
-      "symbol": "SANM",
-      "classification": "C",
-      "reviewed_at": "2026-12-08",
-      "eps_usd": 7.0,
-      "reference_price_usd": 154.09,
-      "reference_market_cap_usd": 8133286912,
-      "annual_pe": [
-        {
-          "year": 2026,
-          "value": 32.47,
-          "period_end": "2026-10-03"
-        },
-        {
-          "year": 2025,
-          "value": 24.73,
-          "period_end": "2025-09-27"
-        },
-        {
-          "year": 2024,
-          "value": 16.91,
-          "period_end": "2024-09-28"
-        },
-        {
-          "year": 2023,
-          "value": 10.02,
-          "period_end": "2023-09-30"
-        },
-        {
-          "year": 2022,
-          "value": 11.08,
-          "period_end": "2022-10-01"
-        }
       ],
-      "annual_cashflow": [
-        {
-          "year": 2026,
-          "fcf_m": 540.4,
-          "period_end": "2026-10-03"
-        },
-        {
-          "year": 2025,
-          "fcf_m": 473.3,
-          "period_end": "2025-09-27"
-        },
-        {
-          "year": 2024,
-          "fcf_m": 228.99,
-          "period_end": "2024-09-28"
-        },
-        {
-          "year": 2023,
-          "fcf_m": 43.8,
-          "period_end": "2023-09-30"
-        },
-        {
-          "year": 2022,
-          "fcf_m": 192.22,
-          "period_end": "2022-10-01"
-        }
-      ],
-      "cashflow_currency": "USD",
-      "usd_per_local": 1,
-      "cashflow_method": "median_reported_fcf",
-      "notes": [
-        "ZT Systems并购改变业务和债务结构；历史中位数并非并购后盈利能力，须结合新增资本开支和整合成本。",
-        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；五年历史中位数仅作初筛，不是可分配FCFE或未来指引。"
-      ],
-      "sources": [
-        {
-          "title": "StockAnalysis 公开年度财报比率",
-          "url": "https://stockanalysis.com/stocks/sanm/financials/ratios/"
-        },
-        {
-          "title": "StockAnalysis 公开年度现金流表",
-          "url": "https://stockanalysis.com/stocks/sanm/financials/cash-flow-statement/"
-        },
-        {
-          "title": "Yahoo TTM EPS与上市股权市值快照",
-          "url": "https://finance.yahoo.com/quote/SANM/key-statistics/"
-        }
-      ]
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "NKE",
       "symbol": "NKE",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 2.08,
       "reference_price_usd": 34.38,
@@ -3417,12 +3332,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/NKE/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "LULU",
       "symbol": "LULU",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 12.05,
       "reference_price_usd": 96.12,
@@ -3500,12 +3415,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/LULU/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "DECK",
       "symbol": "DECK",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 7.55,
       "reference_price_usd": 75.75,
@@ -3583,12 +3498,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/DECK/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "ULTA",
       "symbol": "ULTA",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 28.22,
       "reference_price_usd": 662.44,
@@ -3666,12 +3581,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ULTA/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "CMG",
       "symbol": "CMG",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 1.07,
       "reference_price_usd": 38.15,
@@ -3749,12 +3664,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CMG/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "WSM",
       "symbol": "WSM",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 10.11,
       "reference_price_usd": 187.8,
@@ -3832,12 +3747,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/WSM/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "RL",
       "symbol": "RL",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 17.42,
       "reference_price_usd": 392.07,
@@ -3915,100 +3830,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/RL/key-statistics/"
         }
-      ]
-    },
-    {
-      "code": "ONON",
-      "symbol": "ONON",
-      "classification": "C",
-      "reviewed_at": "2026-12-08",
-      "eps_usd": 1.65,
-      "reference_price_usd": 30.93,
-      "reference_market_cap_usd": 10346848256,
-      "annual_pe": [
-        {
-          "year": 2025,
-          "value": 60.34,
-          "period_end": "2025-12-31"
-        },
-        {
-          "year": 2024,
-          "value": 65.57,
-          "period_end": "2024-12-31"
-        },
-        {
-          "year": 2023,
-          "value": 90.72,
-          "period_end": "2023-12-31"
-        },
-        {
-          "year": 2022,
-          "value": 87.32,
-          "period_end": "2022-12-31"
-        },
-        {
-          "year": 2021,
-          "value": null,
-          "period_end": "2021-12-31"
-        }
       ],
-      "annual_cashflow": [
-        {
-          "year": 2025,
-          "fcf_m": 286.6,
-          "period_end": "2025-12-31"
-        },
-        {
-          "year": 2024,
-          "fcf_m": 450.1,
-          "period_end": "2024-12-31"
-        },
-        {
-          "year": 2023,
-          "fcf_m": 189.3,
-          "period_end": "2023-12-31"
-        },
-        {
-          "year": 2022,
-          "fcf_m": -287.3,
-          "period_end": "2022-12-31"
-        },
-        {
-          "year": 2021,
-          "fcf_m": -7.7,
-          "period_end": "2021-12-31"
-        }
-      ],
-      "cashflow_currency": "CHF",
-      "usd_per_local": 1.172525405883789,
-      "cashflow_method": "median_reported_fcf",
-      "notes": [
-        "财报CHF按2026-12-04汇率1.172525405883789USD/CHF转换；汇率为固定研究假设。",
-        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；五年历史中位数仅作初筛，不是可分配FCFE或未来指引。"
-      ],
-      "sources": [
-        {
-          "title": "StockAnalysis 公开年度财报比率",
-          "url": "https://stockanalysis.com/stocks/onon/financials/ratios/"
-        },
-        {
-          "title": "StockAnalysis 公开年度现金流表",
-          "url": "https://stockanalysis.com/stocks/onon/financials/cash-flow-statement/"
-        },
-        {
-          "title": "Yahoo TTM EPS与上市股权市值快照",
-          "url": "https://finance.yahoo.com/quote/ONON/key-statistics/"
-        },
-        {
-          "title": "固定研究汇率 2026-12-04",
-          "url": "https://finance.yahoo.com/quote/CHFUSD=X/history/"
-        }
-      ]
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "TJX",
       "symbol": "TJX",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.51,
       "reference_price_usd": 136.87,
@@ -4086,12 +3913,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/TJX/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "ROST",
       "symbol": "ROST",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 8.59,
       "reference_price_usd": 194.67,
@@ -4169,12 +3996,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ROST/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "COST",
       "symbol": "COST",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 20.97,
       "reference_price_usd": 1085.86,
@@ -4252,12 +4079,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/COST/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "WMT",
       "symbol": "WMT",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 2.64,
       "reference_price_usd": 126.31,
@@ -4335,12 +4162,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/WMT/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "MNST",
       "symbol": "MNST",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 1.1,
       "reference_price_usd": 43.91,
@@ -4418,12 +4245,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/MNST/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "PG",
       "symbol": "PG",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 6.64,
       "reference_price_usd": 177.08,
@@ -4501,95 +4328,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/PG/key-statistics/"
         }
-      ]
-    },
-    {
-      "code": "CL",
-      "symbol": "CL",
-      "classification": "C",
-      "reviewed_at": "2026-12-08",
-      "eps_usd": 2.58,
-      "reference_price_usd": 99.05,
-      "reference_market_cap_usd": 78736875520,
-      "annual_pe": [
-        {
-          "year": 2025,
-          "value": 29.88,
-          "period_end": "2025-12-31"
-        },
-        {
-          "year": 2024,
-          "value": 25.71,
-          "period_end": "2024-12-31"
-        },
-        {
-          "year": 2023,
-          "value": 28.54,
-          "period_end": "2023-12-31"
-        },
-        {
-          "year": 2022,
-          "value": 36.87,
-          "period_end": "2022-12-31"
-        },
-        {
-          "year": 2021,
-          "value": 33.21,
-          "period_end": "2021-12-31"
-        }
       ],
-      "annual_cashflow": [
-        {
-          "year": 2025,
-          "fcf_m": 3634.0,
-          "period_end": "2025-12-31"
-        },
-        {
-          "year": 2024,
-          "fcf_m": 3546.0,
-          "period_end": "2024-12-31"
-        },
-        {
-          "year": 2023,
-          "fcf_m": 3040.0,
-          "period_end": "2023-12-31"
-        },
-        {
-          "year": 2022,
-          "fcf_m": 1860.0,
-          "period_end": "2022-12-31"
-        },
-        {
-          "year": 2021,
-          "fcf_m": 2758.0,
-          "period_end": "2021-12-31"
-        }
-      ],
-      "cashflow_currency": "USD",
-      "usd_per_local": 1,
-      "cashflow_method": "median_reported_fcf",
-      "notes": [
-        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；五年历史中位数仅作初筛，不是可分配FCFE或未来指引。"
-      ],
-      "sources": [
-        {
-          "title": "StockAnalysis 公开年度财报比率",
-          "url": "https://stockanalysis.com/stocks/cl/financials/ratios/"
-        },
-        {
-          "title": "StockAnalysis 公开年度现金流表",
-          "url": "https://stockanalysis.com/stocks/cl/financials/cash-flow-statement/"
-        },
-        {
-          "title": "Yahoo TTM EPS与上市股权市值快照",
-          "url": "https://finance.yahoo.com/quote/CL/key-statistics/"
-        }
-      ]
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "CHD",
       "symbol": "CHD",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.24,
       "reference_price_usd": 112.83,
@@ -4667,12 +4411,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CHD/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "SFM",
       "symbol": "SFM",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.23,
       "reference_price_usd": 51.21,
@@ -4750,12 +4494,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/SFM/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "TXRH",
       "symbol": "TXRH",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 6.36,
       "reference_price_usd": 190.62,
@@ -4833,12 +4577,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/TXRH/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "NVR",
       "symbol": "NVR",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 354.19,
       "reference_price_usd": 5452.5,
@@ -4917,12 +4661,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/NVR/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "PHM",
       "symbol": "PHM",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 9.36,
       "reference_price_usd": 123.12,
@@ -5001,12 +4745,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/PHM/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "VRTX",
       "symbol": "VRTX",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 15.54,
       "reference_price_usd": 540.0,
@@ -5084,12 +4828,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/VRTX/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "REGN",
       "symbol": "REGN",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 45.24,
       "reference_price_usd": 1060.48,
@@ -5167,12 +4911,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/REGN/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "NVO",
       "symbol": "NVO",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.97,
       "reference_price_usd": 40.74,
@@ -5255,12 +4999,12 @@
           "title": "固定研究汇率 2026-12-04",
           "url": "https://finance.yahoo.com/quote/DKKUSD=X/history/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "EW",
       "symbol": "EW",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 1.72,
       "reference_price_usd": 107.05,
@@ -5338,95 +5082,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/EW/key-statistics/"
         }
-      ]
-    },
-    {
-      "code": "ZTS",
-      "symbol": "ZTS",
-      "classification": "C",
-      "reviewed_at": "2026-12-08",
-      "eps_usd": 5.88,
-      "reference_price_usd": 83.98,
-      "reference_market_cap_usd": 34122432512,
-      "annual_pe": [
-        {
-          "year": 2025,
-          "value": 20.74,
-          "period_end": "2025-12-31"
-        },
-        {
-          "year": 2024,
-          "value": 29.57,
-          "period_end": "2024-12-31"
-        },
-        {
-          "year": 2023,
-          "value": 38.66,
-          "period_end": "2023-12-31"
-        },
-        {
-          "year": 2022,
-          "value": 32.31,
-          "period_end": "2022-12-31"
-        },
-        {
-          "year": 2021,
-          "value": 56.68,
-          "period_end": "2021-12-31"
-        }
       ],
-      "annual_cashflow": [
-        {
-          "year": 2025,
-          "fcf_m": 2283.0,
-          "period_end": "2025-12-31"
-        },
-        {
-          "year": 2024,
-          "fcf_m": 2298.0,
-          "period_end": "2024-12-31"
-        },
-        {
-          "year": 2023,
-          "fcf_m": 1621.0,
-          "period_end": "2023-12-31"
-        },
-        {
-          "year": 2022,
-          "fcf_m": 1326.0,
-          "period_end": "2022-12-31"
-        },
-        {
-          "year": 2021,
-          "fcf_m": 1736.0,
-          "period_end": "2021-12-31"
-        }
-      ],
-      "cashflow_currency": "USD",
-      "usd_per_local": 1,
-      "cashflow_method": "median_reported_fcf",
-      "notes": [
-        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；五年历史中位数仅作初筛，不是可分配FCFE或未来指引。"
-      ],
-      "sources": [
-        {
-          "title": "StockAnalysis 公开年度财报比率",
-          "url": "https://stockanalysis.com/stocks/zts/financials/ratios/"
-        },
-        {
-          "title": "StockAnalysis 公开年度现金流表",
-          "url": "https://stockanalysis.com/stocks/zts/financials/cash-flow-statement/"
-        },
-        {
-          "title": "Yahoo TTM EPS与上市股权市值快照",
-          "url": "https://finance.yahoo.com/quote/ZTS/key-statistics/"
-        }
-      ]
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "RMD",
       "symbol": "RMD",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 11.0,
       "reference_price_usd": 239.31,
@@ -5504,12 +5165,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/RMD/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "ISRG",
       "symbol": "ISRG",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 8.11,
       "reference_price_usd": 423.17,
@@ -5587,12 +5248,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ISRG/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "IDXX",
       "symbol": "IDXX",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 14.84,
       "reference_price_usd": 722.32,
@@ -5670,12 +5331,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/IDXX/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "MEDP",
       "symbol": "MEDP",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 17.93,
       "reference_price_usd": 631.04,
@@ -5753,12 +5414,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/MEDP/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "A",
       "symbol": "A",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.12,
       "reference_price_usd": 184.04,
@@ -5836,12 +5497,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/A/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "FAST",
       "symbol": "FAST",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 1.23,
       "reference_price_usd": 52.89,
@@ -5919,12 +5580,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/FAST/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "GGG",
       "symbol": "GGG",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.1,
       "reference_price_usd": 71.54,
@@ -6002,12 +5663,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/GGG/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "WTS",
       "symbol": "WTS",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 13.33,
       "reference_price_usd": 362.38,
@@ -6085,12 +5746,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/WTS/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "AIT",
       "symbol": "AIT",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 11.29,
       "reference_price_usd": 294.82,
@@ -6168,12 +5829,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/AIT/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "EME",
       "symbol": "EME",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 34.59,
       "reference_price_usd": 648.67,
@@ -6251,12 +5912,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/EME/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "ODFL",
       "symbol": "ODFL",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.51,
       "reference_price_usd": 174.49,
@@ -6334,12 +5995,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/ODFL/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "EXPD",
       "symbol": "EXPD",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 7.87,
       "reference_price_usd": 205.71,
@@ -6417,12 +6078,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/EXPD/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "TT",
       "symbol": "TT",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 14.5,
       "reference_price_usd": 408.69,
@@ -6500,12 +6161,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/TT/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "CMI",
       "symbol": "CMI",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 24.3,
       "reference_price_usd": 437.0,
@@ -6583,12 +6244,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CMI/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "AOS",
       "symbol": "AOS",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 3.58,
       "reference_price_usd": 65.19,
@@ -6666,12 +6327,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/AOS/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "GD",
       "symbol": "GD",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 16.99,
       "reference_price_usd": 376.93,
@@ -6749,12 +6410,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/GD/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "CW",
       "symbol": "CW",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 15.23,
       "reference_price_usd": 470.11,
@@ -6832,12 +6493,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CW/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "HWM",
       "symbol": "HWM",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.1,
       "reference_price_usd": 229.01,
@@ -6915,12 +6576,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/HWM/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "WWD",
       "symbol": "WWD",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 9.62,
       "reference_price_usd": 358.96,
@@ -6998,95 +6659,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/WWD/key-statistics/"
         }
-      ]
-    },
-    {
-      "code": "GE",
-      "symbol": "GE",
-      "classification": "C",
-      "reviewed_at": "2026-12-08",
-      "eps_usd": 8.81,
-      "reference_price_usd": 334.71,
-      "reference_market_cap_usd": 345873219584,
-      "annual_pe": [
-        {
-          "year": 2025,
-          "value": 37.33,
-          "period_end": "2025-12-31"
-        },
-        {
-          "year": 2024,
-          "value": 27.53,
-          "period_end": "2024-12-31"
-        },
-        {
-          "year": 2023,
-          "value": 15.12,
-          "period_end": "2023-12-31"
-        },
-        {
-          "year": 2022,
-          "value": 1795.19,
-          "period_end": "2022-12-31"
-        },
-        {
-          "year": 2021,
-          "value": null,
-          "period_end": "2021-12-31"
-        }
       ],
-      "annual_cashflow": [
-        {
-          "year": 2025,
-          "fcf_m": 7264.0,
-          "period_end": "2025-12-31"
-        },
-        {
-          "year": 2024,
-          "fcf_m": 3678.0,
-          "period_end": "2024-12-31"
-        },
-        {
-          "year": 2023,
-          "fcf_m": 4327.0,
-          "period_end": "2023-12-31"
-        },
-        {
-          "year": 2022,
-          "fcf_m": 5255.0,
-          "period_end": "2022-12-31"
-        },
-        {
-          "year": 2021,
-          "fcf_m": 2368.0,
-          "period_end": "2021-12-31"
-        }
-      ],
-      "cashflow_currency": "USD",
-      "usd_per_local": 1,
-      "cashflow_method": "median_reported_fcf",
-      "notes": [
-        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；五年历史中位数仅作初筛，不是可分配FCFE或未来指引。"
-      ],
-      "sources": [
-        {
-          "title": "StockAnalysis 公开年度财报比率",
-          "url": "https://stockanalysis.com/stocks/ge/financials/ratios/"
-        },
-        {
-          "title": "StockAnalysis 公开年度现金流表",
-          "url": "https://stockanalysis.com/stocks/ge/financials/cash-flow-statement/"
-        },
-        {
-          "title": "Yahoo TTM EPS与上市股权市值快照",
-          "url": "https://finance.yahoo.com/quote/GE/key-statistics/"
-        }
-      ]
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "SAIA",
       "symbol": "SAIA",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 10.56,
       "reference_price_usd": 323.29,
@@ -7164,12 +6742,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/SAIA/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "EOG",
       "symbol": "EOG",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 15.49,
       "reference_price_usd": 149.72,
@@ -7247,12 +6825,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/EOG/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "XOM",
       "symbol": "XOM",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 9.72,
       "reference_price_usd": 162.74,
@@ -7330,12 +6908,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/XOM/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "CVX",
       "symbol": "CVX",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 13.62,
       "reference_price_usd": 212.45,
@@ -7413,12 +6991,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CVX/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "COP",
       "symbol": "COP",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 9.49,
       "reference_price_usd": 136.75,
@@ -7496,12 +7074,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/COP/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "V",
       "symbol": "V",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 12.32,
       "reference_price_usd": 437.47,
@@ -7579,12 +7157,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/V/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "MA",
       "symbol": "MA",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 19.04,
       "reference_price_usd": 677.43,
@@ -7662,12 +7240,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/MA/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
       "code": "CME",
       "symbol": "CME",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 12.2,
       "reference_price_usd": 322.59,
@@ -7745,12 +7323,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CME/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "IBKR",
       "symbol": "IBKR",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 2.74,
       "reference_price_usd": 77.98,
@@ -7829,12 +7407,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/IBKR/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "TROW",
       "symbol": "TROW",
-      "classification": "R",
       "reviewed_at": "2026-12-08",
       "eps_usd": 9.74,
       "reference_price_usd": 101.325,
@@ -7912,12 +7490,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/TROW/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "R"
     },
     {
       "code": "SEIC",
       "symbol": "SEIC",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 5.75,
       "reference_price_usd": 107.52,
@@ -7995,12 +7573,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/SEIC/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "PGR",
       "symbol": "PGR",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 20.05,
       "reference_price_usd": 231.57,
@@ -8079,12 +7657,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/PGR/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "CB",
       "symbol": "CB",
-      "classification": "Q",
       "reviewed_at": "2026-12-08",
       "eps_usd": 28.62,
       "reference_price_usd": 378.93,
@@ -8137,12 +7715,12 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/CB/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "Q"
     },
     {
       "code": "SPGI",
       "symbol": "SPGI",
-      "classification": "C",
       "reviewed_at": "2026-12-08",
       "eps_usd": 16.74,
       "reference_price_usd": 478.61,
@@ -8220,67 +7798,154 @@
           "title": "Yahoo TTM EPS与上市股权市值快照",
           "url": "https://finance.yahoo.com/quote/SPGI/key-statistics/"
         }
-      ]
+      ],
+      "legacy_classification_at_review": "C"
     },
     {
-      "code": "MCO",
-      "symbol": "MCO",
-      "classification": "C",
-      "reviewed_at": "2026-12-08",
-      "eps_usd": 16.39,
-      "reference_price_usd": 503.53,
-      "reference_market_cap_usd": 86820700160,
+      "code": "BRK.B",
+      "symbol": "BRK-B",
+      "reviewed_at": "2026-12-09",
+      "eps_usd": 35.8,
+      "reference_price_usd": 569.155,
+      "reference_market_cap_usd": 1209180880896,
       "annual_pe": [
         {
           "year": 2025,
-          "value": 37.06,
+          "value": 16.2,
           "period_end": "2025-12-31"
         },
         {
           "year": 2024,
-          "value": 41.69,
+          "value": 10.99,
           "period_end": "2024-12-31"
         },
         {
           "year": 2023,
-          "value": 44.48,
+          "value": 8.07,
           "period_end": "2023-12-31"
         },
         {
           "year": 2022,
-          "value": 37.14,
+          "value": null,
           "period_end": "2022-12-31"
         },
         {
           "year": 2021,
-          "value": 32.8,
+          "value": 7.44,
           "period_end": "2021-12-31"
         }
       ],
       "annual_cashflow": [
         {
           "year": 2025,
-          "fcf_m": 2575.0,
+          "fcf_m": 25042.0,
           "period_end": "2025-12-31"
         },
         {
           "year": 2024,
-          "fcf_m": 2521.0,
+          "fcf_m": 11616.0,
           "period_end": "2024-12-31"
         },
         {
           "year": 2023,
-          "fcf_m": 1880.0,
+          "fcf_m": 29787.0,
           "period_end": "2023-12-31"
         },
         {
           "year": 2022,
-          "fcf_m": 1191.0,
+          "fcf_m": 21886.0,
           "period_end": "2022-12-31"
         },
         {
           "year": 2021,
-          "fcf_m": 1866.0,
+          "fcf_m": 26151.0,
+          "period_end": "2021-12-31"
+        }
+      ],
+      "cashflow_currency": "USD",
+      "usd_per_local": 1,
+      "cashflow_method": "not_applicable_financial",
+      "notes": [
+        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。",
+        "伯克希尔B类使用BRK-B查询；A类1股具有1500股B类经济权益，票权不同。GAAP净利润包含投资未实现盈亏，PE不是经营利润倍数。保险/综合企业资金不可套工业FCF收益率。"
+      ],
+      "sources": [
+        {
+          "title": "StockAnalysis年度PE表",
+          "url": "https://stockanalysis.com/stocks/brk-b/financials/ratios/"
+        },
+        {
+          "title": "StockAnalysis年度现金流表",
+          "url": "https://stockanalysis.com/stocks/brk-b/financials/cash-flow-statement/"
+        },
+        {
+          "title": "Yahoo EPS及上市经济股权市值快照",
+          "url": "https://finance.yahoo.com/quote/BRK-B/key-statistics/"
+        },
+        {
+          "title": "伯克希尔官方A/B股经济权益说明",
+          "url": "https://www.berkshirehathaway.com/compab.pdf"
+        }
+      ]
+    },
+    {
+      "code": "GWW",
+      "symbol": "GWW",
+      "reviewed_at": "2026-12-09",
+      "eps_usd": 45.51,
+      "reference_price_usd": 1449.2125,
+      "reference_market_cap_usd": 67843649536,
+      "annual_pe": [
+        {
+          "year": 2025,
+          "value": 28.12,
+          "period_end": "2025-12-31"
+        },
+        {
+          "year": 2024,
+          "value": 26.89,
+          "period_end": "2024-12-31"
+        },
+        {
+          "year": 2023,
+          "value": 22.49,
+          "period_end": "2023-12-31"
+        },
+        {
+          "year": 2022,
+          "value": 18.17,
+          "period_end": "2022-12-31"
+        },
+        {
+          "year": 2021,
+          "value": 25.6,
+          "period_end": "2021-12-31"
+        }
+      ],
+      "annual_cashflow": [
+        {
+          "year": 2025,
+          "fcf_m": 1331.0,
+          "period_end": "2025-12-31"
+        },
+        {
+          "year": 2024,
+          "fcf_m": 1570.0,
+          "period_end": "2024-12-31"
+        },
+        {
+          "year": 2023,
+          "fcf_m": 1586.0,
+          "period_end": "2023-12-31"
+        },
+        {
+          "year": 2022,
+          "fcf_m": 1077.0,
+          "period_end": "2022-12-31"
+        },
+        {
+          "year": 2021,
+          "fcf_m": 682.0,
           "period_end": "2021-12-31"
         }
       ],
@@ -8288,20 +7953,349 @@
       "usd_per_local": 1,
       "cashflow_method": "median_reported_fcf",
       "notes": [
-        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；五年历史中位数仅作初筛，不是可分配FCFE或未来指引。"
+        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。"
       ],
       "sources": [
         {
-          "title": "StockAnalysis 公开年度财报比率",
-          "url": "https://stockanalysis.com/stocks/mco/financials/ratios/"
+          "title": "StockAnalysis年度PE表",
+          "url": "https://stockanalysis.com/stocks/gww/financials/ratios/"
         },
         {
-          "title": "StockAnalysis 公开年度现金流表",
-          "url": "https://stockanalysis.com/stocks/mco/financials/cash-flow-statement/"
+          "title": "StockAnalysis年度现金流表",
+          "url": "https://stockanalysis.com/stocks/gww/financials/cash-flow-statement/"
         },
         {
-          "title": "Yahoo TTM EPS与上市股权市值快照",
-          "url": "https://finance.yahoo.com/quote/MCO/key-statistics/"
+          "title": "Yahoo EPS及上市经济股权市值快照",
+          "url": "https://finance.yahoo.com/quote/GWW/key-statistics/"
+        }
+      ]
+    },
+    {
+      "code": "HOOD",
+      "symbol": "HOOD",
+      "reviewed_at": "2026-12-09",
+      "eps_usd": 2.18,
+      "reference_price_usd": 72.4,
+      "reference_market_cap_usd": 65195569152,
+      "annual_pe": [
+        {
+          "year": 2025,
+          "value": 54.01,
+          "period_end": "2025-12-31"
+        },
+        {
+          "year": 2024,
+          "value": 23.34,
+          "period_end": "2024-12-31"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "period_end": "2023-12-31"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "period_end": "2022-12-31"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "period_end": "2021-12-31"
+        }
+      ],
+      "annual_cashflow": [
+        {
+          "year": 2025,
+          "fcf_m": 1623.0,
+          "period_end": "2025-12-31"
+        },
+        {
+          "year": 2024,
+          "fcf_m": -170.0,
+          "period_end": "2024-12-31"
+        },
+        {
+          "year": 2023,
+          "fcf_m": 1179.0,
+          "period_end": "2023-12-31"
+        },
+        {
+          "year": 2022,
+          "fcf_m": -880.0,
+          "period_end": "2022-12-31"
+        },
+        {
+          "year": 2021,
+          "fcf_m": -948.0,
+          "period_end": "2021-12-31"
+        }
+      ],
+      "cashflow_currency": "USD",
+      "usd_per_local": 1,
+      "cashflow_method": "not_applicable_financial",
+      "notes": [
+        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。",
+        "券商客户现金、结算及监管资本不能视为普通股可分配现金，工业FCF收益率不适用。"
+      ],
+      "sources": [
+        {
+          "title": "StockAnalysis年度PE表",
+          "url": "https://stockanalysis.com/stocks/hood/financials/ratios/"
+        },
+        {
+          "title": "StockAnalysis年度现金流表",
+          "url": "https://stockanalysis.com/stocks/hood/financials/cash-flow-statement/"
+        },
+        {
+          "title": "Yahoo EPS及上市经济股权市值快照",
+          "url": "https://finance.yahoo.com/quote/HOOD/key-statistics/"
+        }
+      ]
+    },
+    {
+      "code": "MU",
+      "symbol": "MU",
+      "reviewed_at": "2026-12-09",
+      "eps_usd": 72.91,
+      "reference_price_usd": 714.46,
+      "reference_market_cap_usd": 810865197056,
+      "annual_pe": [
+        {
+          "year": 2026,
+          "value": 12.74,
+          "period_end": "2026-09-03"
+        },
+        {
+          "year": 2025,
+          "value": 15.99,
+          "period_end": "2025-08-28"
+        },
+        {
+          "year": 2024,
+          "value": 136.21,
+          "period_end": "2024-08-29"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "period_end": "2023-08-31"
+        },
+        {
+          "year": 2022,
+          "value": 7.28,
+          "period_end": "2022-09-01"
+        }
+      ],
+      "annual_cashflow": [
+        {
+          "year": 2026,
+          "fcf_m": 58963.0,
+          "period_end": "2026-09-03"
+        },
+        {
+          "year": 2025,
+          "fcf_m": 1668.0,
+          "period_end": "2025-08-28"
+        },
+        {
+          "year": 2024,
+          "fcf_m": 121.0,
+          "period_end": "2024-08-29"
+        },
+        {
+          "year": 2023,
+          "fcf_m": -6117.0,
+          "period_end": "2023-08-31"
+        },
+        {
+          "year": 2022,
+          "fcf_m": 3114.0,
+          "period_end": "2022-09-01"
+        }
+      ],
+      "cashflow_currency": "USD",
+      "usd_per_local": 1,
+      "cashflow_method": "median_reported_fcf",
+      "notes": [
+        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。"
+      ],
+      "sources": [
+        {
+          "title": "StockAnalysis年度PE表",
+          "url": "https://stockanalysis.com/stocks/mu/financials/ratios/"
+        },
+        {
+          "title": "StockAnalysis年度现金流表",
+          "url": "https://stockanalysis.com/stocks/mu/financials/cash-flow-statement/"
+        },
+        {
+          "title": "Yahoo EPS及上市经济股权市值快照",
+          "url": "https://finance.yahoo.com/quote/MU/key-statistics/"
+        }
+      ]
+    },
+    {
+      "code": "NVDA",
+      "symbol": "NVDA",
+      "reviewed_at": "2026-12-09",
+      "eps_usd": 9.24,
+      "reference_price_usd": 129.8001,
+      "reference_market_cap_usd": 3134282792960,
+      "annual_pe": [
+        {
+          "year": 2026,
+          "value": 37.98,
+          "period_end": "2026-01-25"
+        },
+        {
+          "year": 2025,
+          "value": 47.93,
+          "period_end": "2025-01-26"
+        },
+        {
+          "year": 2024,
+          "value": 50.65,
+          "period_end": "2024-01-28"
+        },
+        {
+          "year": 2023,
+          "value": 114.74,
+          "period_end": "2023-01-29"
+        },
+        {
+          "year": 2022,
+          "value": 58.55,
+          "period_end": "2022-01-30"
+        }
+      ],
+      "annual_cashflow": [
+        {
+          "year": 2026,
+          "fcf_m": 96676.0,
+          "period_end": "2026-01-25"
+        },
+        {
+          "year": 2025,
+          "fcf_m": 60853.0,
+          "period_end": "2025-01-26"
+        },
+        {
+          "year": 2024,
+          "fcf_m": 27021.0,
+          "period_end": "2024-01-28"
+        },
+        {
+          "year": 2023,
+          "fcf_m": 3808.0,
+          "period_end": "2023-01-29"
+        },
+        {
+          "year": 2022,
+          "fcf_m": 8132.0,
+          "period_end": "2022-01-30"
+        }
+      ],
+      "cashflow_currency": "USD",
+      "usd_per_local": 1,
+      "cashflow_method": "median_reported_fcf",
+      "notes": [
+        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。"
+      ],
+      "sources": [
+        {
+          "title": "StockAnalysis年度PE表",
+          "url": "https://stockanalysis.com/stocks/nvda/financials/ratios/"
+        },
+        {
+          "title": "StockAnalysis年度现金流表",
+          "url": "https://stockanalysis.com/stocks/nvda/financials/cash-flow-statement/"
+        },
+        {
+          "title": "Yahoo EPS及上市经济股权市值快照",
+          "url": "https://finance.yahoo.com/quote/NVDA/key-statistics/"
+        }
+      ]
+    },
+    {
+      "code": "TSLA",
+      "symbol": "TSLA",
+      "reviewed_at": "2026-12-09",
+      "eps_usd": 0.9,
+      "reference_price_usd": 349.1439,
+      "reference_market_cap_usd": 1380081336320,
+      "annual_pe": [
+        {
+          "year": 2025,
+          "value": 394.22,
+          "period_end": "2025-12-31"
+        },
+        {
+          "year": 2024,
+          "value": 181.82,
+          "period_end": "2024-12-31"
+        },
+        {
+          "year": 2023,
+          "value": 52.66,
+          "period_end": "2023-12-31"
+        },
+        {
+          "year": 2022,
+          "value": 30.91,
+          "period_end": "2022-12-31"
+        },
+        {
+          "year": 2021,
+          "value": 192.54,
+          "period_end": "2021-12-31"
+        }
+      ],
+      "annual_cashflow": [
+        {
+          "year": 2025,
+          "fcf_m": 6220.0,
+          "period_end": "2025-12-31"
+        },
+        {
+          "year": 2024,
+          "fcf_m": 3581.0,
+          "period_end": "2024-12-31"
+        },
+        {
+          "year": 2023,
+          "fcf_m": 4357.0,
+          "period_end": "2023-12-31"
+        },
+        {
+          "year": 2022,
+          "fcf_m": 7561.0,
+          "period_end": "2022-12-31"
+        },
+        {
+          "year": 2021,
+          "fcf_m": 4983.0,
+          "period_end": "2021-12-31"
+        }
+      ],
+      "cashflow_currency": "USD",
+      "usd_per_local": 1,
+      "cashflow_method": "median_reported_fcf",
+      "notes": [
+        "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。"
+      ],
+      "sources": [
+        {
+          "title": "StockAnalysis年度PE表",
+          "url": "https://stockanalysis.com/stocks/tsla/financials/ratios/"
+        },
+        {
+          "title": "StockAnalysis年度现金流表",
+          "url": "https://stockanalysis.com/stocks/tsla/financials/cash-flow-statement/"
+        },
+        {
+          "title": "Yahoo EPS及上市经济股权市值快照",
+          "url": "https://finance.yahoo.com/quote/TSLA/key-statistics/"
         }
       ]
     }

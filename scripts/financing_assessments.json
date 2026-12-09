@@ -28551,91 +28551,6 @@
       }
     },
     {
-      "code": "ZTS",
-      "symbol": "ZTS",
-      "level": "unknown",
-      "completeness": "partial",
-      "reviewed_at": "2026-12-05",
-      "reason": "动物药品产品组合较广，持续盈利且现金流可覆盖利息；宠物医疗支出、产品安全及竞争。本轮已补股本、股权薪酬及资金事实来源；未完成各工具净余额和完整未来偿债/可动用资金核验，保留部分核实。待核不等于已经高风险，未列红旗也不等于安全。",
-      "actual": {
-        "summary": "已核股本 406.32百万股",
-        "detail": "SEC封面实发股本406,316,147股，截至2026-10-30。SEC封面同股份类别与同经济权利口径；比较不使用EPS加权股数。多类别仅在已披露同经济权利范围求和，类别交换不等于外部新增融资。 可比前值419,228,118股，截至2026-05-01。",
-        "as_of": "2026-10-30",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-11-05",
-            "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm"
-          },
-          {
-            "title": "SEC 10-Q 2026-05-07",
-            "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000024/zts-20260331.htm"
-          }
-        ],
-        "comparison": {
-          "current_shares": 406316147.0,
-          "previous_shares": 419228118.0,
-          "current_date": "2026-10-30",
-          "previous_date": "2026-05-01",
-          "period": "6月",
-          "scope": "SEC封面同股份类别与同经济权利口径；比较不使用EPS加权股数。多类别仅在已披露同经济权利范围求和，类别交换不等于外部新增融资。"
-        }
-      },
-      "potential": {
-        "summary": "股权薪酬 27.0百万USD",
-        "detail": "已核SEC标准化股权薪酬标签us-gaap:AllocatedShareBasedCompensationExpense，期间2026-07-01至2026-09-30，金额27.000百万USD。这是该期费用，不是未来还会发行的精确股数。已取得最新股权/融资报告，但存量奖励、可转债、权证及并购对价等的净未发行余额没有逐工具完整重建；本维度只部分核实，不能把未见ATM或授权上限当作余额为零。",
-        "as_of": "2026-09-30",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-11-05",
-            "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm"
-          },
-          {
-            "title": "SEC 10-Q 2026-05-07",
-            "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000024/zts-20260331.htm"
-          },
-          {
-            "title": "SEC 10-Q 2025-11-04",
-            "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528025000274/zts-20250930.htm"
-          },
-          {
-            "title": "SEC Company Facts · 标准化标签及历史期间",
-            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001555280.json"
-          }
-        ]
-      },
-      "funding": {
-        "summary": "FCF 2,278.0百万USD",
-        "detail": "标准化财务：截至2026-09-30现金及短期投资1,531.000百万USD，含租赁总债务9,237.000百万USD；Yahoo列示当期一年内债务及融资租赁750.000百万USD（字段缺失不等于零）。截至2026-09-30最近可得四季/全年经营现金2,773.000、FCF 2,278.000百万USD，期间和回退见入选研究快照。对应SEC财报已取得用于交叉核查，但尚未完整重建受限资金、各主体可动用余额、未来12/24月偿债及授信提款条件，故不出具完整跑道或低风险结论。公司特定风险：宠物医疗支出、产品安全及竞争。",
-        "as_of": "2026-09-30",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-11-05",
-            "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm"
-          },
-          {
-            "title": "SEC 10-Q 2026-05-07",
-            "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000024/zts-20260331.htm"
-          },
-          {
-            "title": "SEC 10-Q 2025-11-04",
-            "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528025000274/zts-20250930.htm"
-          },
-          {
-            "title": "Yahoo标准化利润表",
-            "url": "https://finance.yahoo.com/quote/ZTS/financials/"
-          },
-          {
-            "title": "Yahoo标准化现金流表",
-            "url": "https://finance.yahoo.com/quote/ZTS/cash-flow/"
-          },
-          {
-            "title": "Yahoo标准化资产负债表",
-            "url": "https://finance.yahoo.com/quote/ZTS/balance-sheet/"
-          }
-        ]
-      }
-    },
-    {
       "code": "A",
       "symbol": "A",
       "level": "unknown",
@@ -28886,91 +28801,6 @@
           {
             "title": "Yahoo标准化资产负债表",
             "url": "https://finance.yahoo.com/quote/TT/balance-sheet/"
-          }
-        ]
-      }
-    },
-    {
-      "code": "GE",
-      "symbol": "GE",
-      "level": "unknown",
-      "completeness": "partial",
-      "reviewed_at": "2026-12-05",
-      "reason": "航空发动机装机及维护服务有盈利支撑；发动机交付、供应链与合同执行。本轮已补股本、股权薪酬及资金事实来源；未完成各工具净余额和完整未来偿债/可动用资金核验，保留部分核实。待核不等于已经高风险，未列红旗也不等于安全。",
-      "actual": {
-        "summary": "已核股本 1,033.35百万股",
-        "detail": "SEC封面实发股本1,033,351,921股，截至2026-09-30。SEC封面同股份类别与同经济权利口径；比较不使用EPS加权股数。多类别仅在已披露同经济权利范围求和，类别交换不等于外部新增融资。 可比前值1,048,813,612股，截至2026-01-15。",
-        "as_of": "2026-09-30",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-10-20",
-            "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm"
-          },
-          {
-            "title": "SEC 10-K 2026-01-29",
-            "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm"
-          }
-        ],
-        "comparison": {
-          "current_shares": 1033351921.0,
-          "previous_shares": 1048813612.0,
-          "current_date": "2026-09-30",
-          "previous_date": "2026-01-15",
-          "period": "9月",
-          "scope": "SEC封面同股份类别与同经济权利口径；比较不使用EPS加权股数。多类别仅在已披露同经济权利范围求和，类别交换不等于外部新增融资。"
-        }
-      },
-      "potential": {
-        "summary": "股权薪酬 325.0百万USD",
-        "detail": "已核SEC标准化股权薪酬标签us-gaap:AllocatedShareBasedCompensationExpense，期间2025-01-01至2025-12-31，金额325.000百万USD。这是该期费用，不是未来还会发行的精确股数。已取得最新股权/融资报告，但存量奖励、可转债、权证及并购对价等的净未发行余额没有逐工具完整重建；本维度只部分核实，不能把未见ATM或授权上限当作余额为零。",
-        "as_of": "2025-12-31",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-10-20",
-            "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm"
-          },
-          {
-            "title": "SEC 10-K 2026-01-29",
-            "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm"
-          },
-          {
-            "title": "SEC 10-Q 2025-07-21",
-            "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000111/ge-20250630.htm"
-          },
-          {
-            "title": "SEC Company Facts · 标准化标签及历史期间",
-            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000040545.json"
-          }
-        ]
-      },
-      "funding": {
-        "summary": "FCF 8,018.0百万USD",
-        "detail": "标准化财务：截至2026-09-30现金及短期投资8,764.000百万USD，含租赁总债务19,325.000百万USD；Yahoo列示当期一年内债务及融资租赁2,335.000百万USD（字段缺失不等于零）。截至2026-09-30最近可得四季/全年经营现金9,451.000、FCF 8,018.000百万USD，期间和回退见入选研究快照。对应SEC财报已取得用于交叉核查，但尚未完整重建受限资金、各主体可动用余额、未来12/24月偿债及授信提款条件，故不出具完整跑道或低风险结论。公司特定风险：发动机交付、供应链与合同执行。",
-        "as_of": "2026-09-30",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-10-20",
-            "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm"
-          },
-          {
-            "title": "SEC 10-K 2026-01-29",
-            "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm"
-          },
-          {
-            "title": "SEC 10-Q 2025-07-21",
-            "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000111/ge-20250630.htm"
-          },
-          {
-            "title": "Yahoo标准化利润表",
-            "url": "https://finance.yahoo.com/quote/GE/financials/"
-          },
-          {
-            "title": "Yahoo标准化现金流表",
-            "url": "https://finance.yahoo.com/quote/GE/cash-flow/"
-          },
-          {
-            "title": "Yahoo标准化资产负债表",
-            "url": "https://finance.yahoo.com/quote/GE/balance-sheet/"
           }
         ]
       }
@@ -29938,91 +29768,6 @@
       }
     },
     {
-      "code": "MCO",
-      "symbol": "MCO",
-      "level": "unknown",
-      "completeness": "partial",
-      "reviewed_at": "2026-12-05",
-      "reason": "信用评级和分析订阅双业务支撑盈利，债务成本可覆盖；债券发行周期、模型与监管责任。本轮已补股本、股权薪酬及资金事实来源；未完成各工具净余额和完整未来偿债/可动用资金核验，保留部分核实。待核不等于已经高风险，未列红旗也不等于安全。",
-      "actual": {
-        "summary": "已核股本 172.40百万股",
-        "detail": "SEC封面实发股本172,400,000股，截至2026-09-30。SEC封面同股份类别与同经济权利口径；比较不使用EPS加权股数。多类别仅在已披露同经济权利范围求和，类别交换不等于外部新增融资。 可比前值173,200,000股，截至2026-06-30。",
-        "as_of": "2026-09-30",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-10-21",
-            "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026066731/mco-20260930.htm"
-          },
-          {
-            "title": "SEC 10-Q 2026-07-23",
-            "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026049398/mco-20260630.htm"
-          }
-        ],
-        "comparison": {
-          "current_shares": 172400000.0,
-          "previous_shares": 173200000.0,
-          "current_date": "2026-09-30",
-          "previous_date": "2026-06-30",
-          "period": "3月",
-          "scope": "SEC封面同股份类别与同经济权利口径；比较不使用EPS加权股数。多类别仅在已披露同经济权利范围求和，类别交换不等于外部新增融资。"
-        }
-      },
-      "potential": {
-        "summary": "股权薪酬 58.0百万USD",
-        "detail": "已核SEC标准化股权薪酬标签us-gaap:AllocatedShareBasedCompensationExpense，期间2026-07-01至2026-09-30，金额58.000百万USD。这是该期费用，不是未来还会发行的精确股数。已取得最新股权/融资报告，但存量奖励、可转债、权证及并购对价等的净未发行余额没有逐工具完整重建；本维度只部分核实，不能把未见ATM或授权上限当作余额为零。",
-        "as_of": "2026-09-30",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-10-21",
-            "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026066731/mco-20260930.htm"
-          },
-          {
-            "title": "SEC 10-Q 2026-07-23",
-            "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026049398/mco-20260630.htm"
-          },
-          {
-            "title": "SEC 10-Q 2026-04-23",
-            "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026026848/mco-20260331.htm"
-          },
-          {
-            "title": "SEC Company Facts · 标准化标签及历史期间",
-            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001059556.json"
-          }
-        ]
-      },
-      "funding": {
-        "summary": "FCF 2,977.0百万USD",
-        "detail": "标准化财务：截至2026-09-30现金及短期投资1,621.000百万USD，含租赁总债务7,492.000百万USD；Yahoo列示当期一年内债务及融资租赁661.000百万USD（字段缺失不等于零）。截至2026-09-30最近可得四季/全年经营现金3,329.000、FCF 2,977.000百万USD，期间和回退见入选研究快照。对应SEC财报已取得用于交叉核查，但尚未完整重建受限资金、各主体可动用余额、未来12/24月偿债及授信提款条件，故不出具完整跑道或低风险结论。公司特定风险：债券发行周期、模型与监管责任。",
-        "as_of": "2026-09-30",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-10-21",
-            "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026066731/mco-20260930.htm"
-          },
-          {
-            "title": "SEC 10-Q 2026-07-23",
-            "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026049398/mco-20260630.htm"
-          },
-          {
-            "title": "SEC 10-Q 2026-04-23",
-            "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026026848/mco-20260331.htm"
-          },
-          {
-            "title": "Yahoo标准化利润表",
-            "url": "https://finance.yahoo.com/quote/MCO/financials/"
-          },
-          {
-            "title": "Yahoo标准化现金流表",
-            "url": "https://finance.yahoo.com/quote/MCO/cash-flow/"
-          },
-          {
-            "title": "Yahoo标准化资产负债表",
-            "url": "https://finance.yahoo.com/quote/MCO/balance-sheet/"
-          }
-        ]
-      }
-    },
-    {
       "code": "ACN",
       "symbol": "ACN",
       "level": "unknown",
@@ -30213,45 +29958,6 @@
           {
             "title": "Yahoo TTM EPS与上市股权市值快照",
             "url": "https://finance.yahoo.com/quote/CHD/key-statistics/"
-          }
-        ]
-      }
-    },
-    {
-      "code": "CL",
-      "symbol": "CL",
-      "level": "unknown",
-      "completeness": "partial",
-      "reviewed_at": "2026-12-08",
-      "reason": "已取得公司原文，补充已完成财年现金流事实；融资三维核查仍有缺口，入选不等于融资安全。",
-      "actual": {
-        "summary": "待核实",
-        "detail": "尚未完成此维度专项原文核查；不能用缺失数据判断低风险。",
-        "as_of": null,
-        "sources": []
-      },
-      "potential": {
-        "summary": "待核实",
-        "detail": "尚未完成此维度专项原文核查；不能用缺失数据判断低风险。",
-        "as_of": null,
-        "sources": []
-      },
-      "funding": {
-        "summary": "全年FCF 3,634.0百万USD",
-        "detail": "原始财报已取得并初筛。完整FY2025的标准FCF（经营现金流减资本开支）为3,634.00百万USD。历史现金流不等于可用现金；受限资金、未来12/24月偿债及各融资工具净余额尚未完整重建，不出具资金跑道或低风险结论。",
-        "as_of": "2025-12-31",
-        "sources": [
-          {
-            "title": "SEC 10-Q 2026-10-30，报告期2026-09-30",
-            "url": "https://www.sec.gov/Archives/edgar/data/21665/000002166526000048/cl-20260930.htm"
-          },
-          {
-            "title": "StockAnalysis 公开年度现金流表",
-            "url": "https://stockanalysis.com/stocks/cl/financials/cash-flow-statement/"
-          },
-          {
-            "title": "Yahoo TTM EPS与上市股权市值快照",
-            "url": "https://finance.yahoo.com/quote/CL/key-statistics/"
           }
         ]
       }
@@ -31037,45 +30743,6 @@
       }
     },
     {
-      "code": "SANM",
-      "symbol": "SANM",
-      "level": "unknown",
-      "completeness": "partial",
-      "reviewed_at": "2026-12-08",
-      "reason": "已取得公司原文，补充已完成财年现金流事实；融资三维核查仍有缺口，入选不等于融资安全。ZT并购后债务和整合风险须单独跟踪。",
-      "actual": {
-        "summary": "待核实",
-        "detail": "尚未完成此维度专项原文核查；不能用缺失数据判断低风险。",
-        "as_of": null,
-        "sources": []
-      },
-      "potential": {
-        "summary": "待核实",
-        "detail": "尚未完成此维度专项原文核查；不能用缺失数据判断低风险。",
-        "as_of": null,
-        "sources": []
-      },
-      "funding": {
-        "summary": "全年FCF 540.4百万USD",
-        "detail": "原始财报已取得并初筛。完整FY2026的标准FCF（经营现金流减资本开支）为540.40百万USD。历史现金流不等于可用现金；受限资金、未来12/24月偿债及各融资工具净余额尚未完整重建，不出具资金跑道或低风险结论。",
-        "as_of": "2026-10-03",
-        "sources": [
-          {
-            "title": "SEC 10-K 2026-11-17，报告期2026-10-03",
-            "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm"
-          },
-          {
-            "title": "StockAnalysis 公开年度现金流表",
-            "url": "https://stockanalysis.com/stocks/sanm/financials/cash-flow-statement/"
-          },
-          {
-            "title": "Yahoo TTM EPS与上市股权市值快照",
-            "url": "https://finance.yahoo.com/quote/SANM/key-statistics/"
-          }
-        ]
-      }
-    },
-    {
       "code": "SEIC",
       "symbol": "SEIC",
       "level": "unknown",
@@ -31422,6 +31089,113 @@
           {
             "title": "Yahoo TTM EPS与上市股权市值快照",
             "url": "https://finance.yahoo.com/quote/WWD/key-statistics/"
+          }
+        ]
+      }
+    },
+    {
+      "code": "BRK.B",
+      "symbol": "BRK-B",
+      "level": "unknown",
+      "completeness": "partial",
+      "reviewed_at": "2026-12-09",
+      "reason": "已取得定期报告并核实封面股数与A/B经济权益。本轮不把S/A/B评级当融资安全或全面尽调结论。",
+      "actual": {
+        "summary": "实发经济股数 2,124.52百万",
+        "detail": "A类按1:1500转换为B类经济权益后加B类；不是只用B类法定股数；截至2026-10-28为2,124,519,594股。未取得同类别可比的3/6/9/12月前值，不补算股数增长。",
+        "as_of": "2026-10-28",
+        "sources": [
+          {
+            "title": "SEC 10-Q 2026-11-09，报告期2026-09-30",
+            "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm"
+          },
+          {
+            "title": "公司A/B股权益说明",
+            "url": "https://www.berkshirehathaway.com/compab.pdf"
+          }
+        ]
+      },
+      "potential": {
+        "summary": "待核实",
+        "detail": "尚未完成此维度专项原文核查；不能用缺失数据判断低风险。",
+        "as_of": null,
+        "sources": []
+      },
+      "funding": {
+        "summary": "待核实",
+        "detail": "尚未完成此维度专项原文核查；不能用缺失数据判断低风险。",
+        "as_of": null,
+        "sources": []
+      }
+    },
+    {
+      "code": "GWW",
+      "symbol": "GWW",
+      "level": "unknown",
+      "completeness": "partial",
+      "reviewed_at": "2026-12-09",
+      "reason": "已取得定期报告并核实封面股数及历史现金流。本轮不把S/A/B评级当融资安全或全面尽调结论。",
+      "actual": {
+        "summary": "实发经济股数 46.81百万",
+        "detail": "同一普通股类别的封面实发股数；截至2026-10-28为46,814,148股。未取得同类别可比的3/6/9/12月前值，不补算股数增长。",
+        "as_of": "2026-10-28",
+        "sources": [
+          {
+            "title": "SEC 10-Q 2026-11-04，报告期2026-09-30",
+            "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm"
+          }
+        ]
+      },
+      "potential": {
+        "summary": "待核实",
+        "detail": "尚未完成此维度专项原文核查；不能用缺失数据判断低风险。",
+        "as_of": null,
+        "sources": []
+      },
+      "funding": {
+        "summary": "9月累计FCF 1,448百万USD",
+        "detail": "2026-01-01至2026-09-30经营现金流1,844百万USD、资本开支396百万USD；这里是历史差额，不是未来可分配FCFE。受限资金、承诺和12/24月偿债尚未完整重建。",
+        "as_of": "2026-09-30",
+        "sources": [
+          {
+            "title": "SEC 10-Q 2026-11-04，报告期2026-09-30",
+            "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm"
+          }
+        ]
+      }
+    },
+    {
+      "code": "TSLA",
+      "symbol": "TSLA",
+      "level": "unknown",
+      "completeness": "partial",
+      "reviewed_at": "2026-12-09",
+      "reason": "已取得定期报告并核实封面股数及历史现金流。本轮不把S/A/B评级当融资安全或全面尽调结论。",
+      "actual": {
+        "summary": "实发经济股数 3,952.76百万",
+        "detail": "同一普通股类别的封面实发股数；截至2026-10-15为3,952,757,946股。未取得同类别可比的3/6/9/12月前值，不补算股数增长。",
+        "as_of": "2026-10-15",
+        "sources": [
+          {
+            "title": "SEC 10-Q 2026-10-22，报告期2026-09-30",
+            "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+          }
+        ]
+      },
+      "potential": {
+        "summary": "待核实",
+        "detail": "尚未完成此维度专项原文核查；不能用缺失数据判断低风险。",
+        "as_of": null,
+        "sources": []
+      },
+      "funding": {
+        "summary": "9月累计FCF 1,883百万USD",
+        "detail": "2026-01-01至2026-09-30经营现金流14,897百万USD、资本开支13,014百万USD；这里是历史差额，不是未来可分配FCFE。受限资金、承诺和12/24月偿债尚未完整重建。",
+        "as_of": "2026-09-30",
+        "sources": [
+          {
+            "title": "SEC 10-Q 2026-10-22，报告期2026-09-30",
+            "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
           }
         ]
       }

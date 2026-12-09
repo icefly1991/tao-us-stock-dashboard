@@ -35,7 +35,10 @@ def _load_review(path: Path) -> dict:
     reviewed_on = date.fromisoformat(data['reviewed_on'])
     if reviewed_on > date.today():
         raise ValueError('ETF research date cannot be in the future')
-    for fund in data['funds'].values():
+    snapshots = data.get('fund_snapshots', {})
+    if not isinstance(snapshots, dict):
+        raise ValueError('Invalid issuer fund snapshot registry')
+    for fund in [*data['funds'].values(), *snapshots.values()]:
         if not re.fullmatch(r'[a-f0-9]{64}', fund.get('sha256', '')):
             raise ValueError('Missing original issuer document hash')
     seen = set()
@@ -48,10 +51,14 @@ def _load_review(path: Path) -> dict:
             valid_holding(h, row['symbol'], row['etf'])
             if h['etf'] not in data['funds']:
                 raise ValueError('ETF absent from reviewed funds')
-            fund = data['funds'][h['etf']]
-            if h['verified_on'] != data['reviewed_on'] or any(h[key] != fund[field] for key, field in [('etf_name', 'name'), ('theme', 'theme'), ('source', 'source'), ('as_of', 'as_of')]):
+            snapshot_key = row.get('fund_snapshot')
+            if snapshot_key is not None and (snapshot_key not in snapshots or snapshots[snapshot_key].get('etf') != h['etf']):
+                raise ValueError('ETF row references the wrong issuer fund snapshot')
+            fund = snapshots[snapshot_key] if snapshot_key is not None else data['funds'][h['etf']]
+            verified_on = date.fromisoformat(h['verified_on'])
+            if verified_on > reviewed_on or any(h[key] != fund[field] for key, field in [('etf_name', 'name'), ('theme', 'theme'), ('source', 'source'), ('as_of', 'as_of')]):
                 raise ValueError('ETF holding differs from issuer fund evidence')
-            if (reviewed_on - date.fromisoformat(h['as_of'])).days > 30:
+            if (verified_on - date.fromisoformat(h['as_of'])).days > 30:
                 raise ValueError('ETF holding was stale at research time')
         elif row['status'] != 'unverified' or row.get('etf') or row.get('holding') is not None:
             raise ValueError('Unverified company cannot have an ETF assignment')

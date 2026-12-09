@@ -16,6 +16,8 @@ export type VolatilityData = { value: number | null; window_start: string; windo
 
 export type Row = {
   quality_class?: 'Q' | 'R' | 'C'
+  quality_rating?: 'S' | 'A' | 'B'
+  quality_rating_reviewed_at?: string
   pe_vs_5y_median_pct?: number | null
   normalized_fcf_yield_pct?: number | null
   pessimistic_gap_pct?: number | null

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-12-08",
+  "reviewed_at": "2026-12-09",
   "rows": [
     {
       "code": "SMR",
@@ -4645,31 +4645,6 @@
       }
     },
     {
-      "code": "GE",
-      "coverage": "screened",
-      "filing_date": "2026-10-20",
-      "reviewed_at": "2026-12-05",
-      "sources": [
-        {
-          "title": "SEC 10-Q · 2026-10-20",
-          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm"
-        },
-        {
-          "title": "SEC 10-K · 2026-01-29",
-          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm"
-        },
-        {
-          "title": "SEC 10-Q · 2025-07-21",
-          "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000111/ge-20250630.htm"
-        }
-      ],
-      "events": [],
-      "distress": {
-        "level": "not_flagged",
-        "reasons": []
-      }
-    },
-    {
       "code": "HWM",
       "coverage": "screened",
       "filing_date": "2026-10-29",
@@ -4911,31 +4886,6 @@
         {
           "title": "SEC 10-K · 2026-02-04",
           "url": "https://www.sec.gov/Archives/edgar/data/1056696/000119312526037138/manh-20251231.htm"
-        }
-      ],
-      "events": [],
-      "distress": {
-        "level": "not_flagged",
-        "reasons": []
-      }
-    },
-    {
-      "code": "MCO",
-      "coverage": "screened",
-      "filing_date": "2026-10-21",
-      "reviewed_at": "2026-12-05",
-      "sources": [
-        {
-          "title": "SEC 10-Q · 2026-10-21",
-          "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026066731/mco-20260930.htm"
-        },
-        {
-          "title": "SEC 10-Q · 2026-07-23",
-          "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026049398/mco-20260630.htm"
-        },
-        {
-          "title": "SEC 10-Q · 2026-04-23",
-          "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026026848/mco-20260331.htm"
         }
       ],
       "events": [],
@@ -5483,31 +5433,6 @@
       }
     },
     {
-      "code": "ZTS",
-      "coverage": "screened",
-      "filing_date": "2026-11-05",
-      "reviewed_at": "2026-12-05",
-      "sources": [
-        {
-          "title": "SEC 10-Q · 2026-11-05",
-          "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm"
-        },
-        {
-          "title": "SEC 10-Q · 2026-05-07",
-          "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000024/zts-20260331.htm"
-        },
-        {
-          "title": "SEC 10-Q · 2025-11-04",
-          "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528025000274/zts-20250930.htm"
-        }
-      ],
-      "events": [],
-      "distress": {
-        "level": "not_flagged",
-        "reasons": []
-      }
-    },
-    {
       "code": "ACN",
       "coverage": "screened",
       "reviewed_at": "2026-12-08",
@@ -5584,23 +5509,6 @@
         {
           "title": "SEC 10-Q 2026-10-30，报告期2026-09-30",
           "url": "https://www.sec.gov/Archives/edgar/data/313927/000119312526441040/chd-20260930.htm"
-        }
-      ],
-      "events": [],
-      "distress": {
-        "level": "not_flagged",
-        "reasons": []
-      }
-    },
-    {
-      "code": "CL",
-      "coverage": "screened",
-      "reviewed_at": "2026-12-08",
-      "filing_date": "2026-10-30",
-      "sources": [
-        {
-          "title": "SEC 10-Q 2026-10-30，报告期2026-09-30",
-          "url": "https://www.sec.gov/Archives/edgar/data/21665/000002166526000048/cl-20260930.htm"
         }
       ],
       "events": [],
@@ -5950,23 +5858,6 @@
       }
     },
     {
-      "code": "SANM",
-      "coverage": "screened",
-      "reviewed_at": "2026-12-08",
-      "filing_date": "2026-11-17",
-      "sources": [
-        {
-          "title": "SEC 10-K 2026-11-17，报告期2026-10-03",
-          "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm"
-        }
-      ],
-      "events": [],
-      "distress": {
-        "level": "not_flagged",
-        "reasons": []
-      }
-    },
-    {
       "code": "SEIC",
       "coverage": "screened",
       "reviewed_at": "2026-12-08",
@@ -6128,6 +6019,57 @@
         {
           "title": "SEC 10-Q 2026-10-27",
           "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm"
+        }
+      ],
+      "events": [],
+      "distress": {
+        "level": "not_flagged",
+        "reasons": []
+      }
+    },
+    {
+      "code": "BRK.B",
+      "coverage": "screened",
+      "reviewed_at": "2026-12-09",
+      "filing_date": "2026-11-09",
+      "sources": [
+        {
+          "title": "SEC 10-Q 2026-11-09，报告期2026-09-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm"
+        }
+      ],
+      "events": [],
+      "distress": {
+        "level": "not_flagged",
+        "reasons": []
+      }
+    },
+    {
+      "code": "GWW",
+      "coverage": "screened",
+      "reviewed_at": "2026-12-09",
+      "filing_date": "2026-11-04",
+      "sources": [
+        {
+          "title": "SEC 10-Q 2026-11-04，报告期2026-09-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm"
+        }
+      ],
+      "events": [],
+      "distress": {
+        "level": "not_flagged",
+        "reasons": []
+      }
+    },
+    {
+      "code": "TSLA",
+      "coverage": "screened",
+      "reviewed_at": "2026-12-09",
+      "filing_date": "2026-10-22",
+      "sources": [
+        {
+          "title": "SEC 10-Q 2026-10-22，报告期2026-09-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
         }
       ],
       "events": [],

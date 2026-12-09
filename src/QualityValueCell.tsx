@@ -7,7 +7,8 @@ export default function QualityValueCell({ row, metric }: { row: Row; metric: Me
   const value = row.quality_value
   const metricValue = row[metric]
   const notApplicable = metric === 'normalized_fcf_yield_pct' && value?.cashflow_method === 'not_applicable_financial'
-  const text = notApplicable ? '不适用' : typeof metricValue === 'number' ? `${metricValue > 0 ? '+' : ''}${metricValue.toFixed(1)}%` : value?.status === 'expired' ? '已过期' : '待核实'
+  const insufficientPe = metric === 'pe_vs_5y_median_pct' && value?.status === 'available' && value.pe_sample_count < 3
+  const text = notApplicable ? '不适用' : typeof metricValue === 'number' ? `${metricValue > 0 ? '+' : ''}${metricValue.toFixed(1)}%` : value?.status === 'expired' ? '已过期' : insufficientPe ? '样本不足' : '待核实'
   return <>
     <button className="w-full text-sky-700" aria-label={`${row.code}价值指标详情`} onClick={() => setOpen(true)}>
       <MetricLine>{text}</MetricLine>

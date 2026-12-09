@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
     if (!['AAA', 'DDD'].includes(row.code)) continue
     const financial = row.code === 'DDD'
     Object.assign(row, {
-      quality_class: financial ? 'C' : 'Q',
+      quality_rating: financial ? 'B' : 'S', quality_rating_reviewed_at: '2026-12-08',
       pe_vs_5y_median_pct: financial ? 50 : 25,
       normalized_fcf_yield_pct: financial ? null : 4,
       pessimistic_gap_pct: financial ? 50 : -40,
@@ -43,7 +43,7 @@ test('价值三视图、两口径一致、数字排序、金融不适用及分�
     await expect(page.locator('[data-code="AAA"] [data-label="悲观合理价差"]')).toContainText('$60.00')
     await expect(page.locator('[data-code="AAA"] [data-label="悲观合理价差"]')).toContainText('-40.0%')
   }
-  await page.getByRole('combobox', { name: '质量分类' }).selectOption('Q')
+  await page.getByRole('combobox', { name: '企业质量评级' }).selectOption('S')
   await expect(page.locator('[data-code]')).toHaveCount(1)
   await expect(page.locator('[data-code]')).toHaveAttribute('data-code', 'AAA')
   await page.getByRole('link', { name: '活跃股观察列表', exact: true }).click()

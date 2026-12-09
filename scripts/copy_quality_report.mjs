@@ -1,5 +1,6 @@
 import { readFile, mkdir, copyFile, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import './copy_quality_policy.mjs'
 
 const root = new URL('../', import.meta.url)
 const metadata = JSON.parse(await readFile(new URL('public/data/quality-review.json', root), 'utf8'))

@@ -144,7 +144,7 @@ function App() {
   const targets = useAnalystTargets()
   const targetRows = useMemo(() => new Map(targets.snapshot?.rows.map(row => [row.code, row])), [targets.snapshot])
   const [riskFilter, setRiskFilter] = useState('all')
-  const [qualityClass, setQualityClass] = useState('all')
+  const [qualityRating, setQualityRating] = useState('all')
   const [grade, setGrade] = useState('all')
   const [category, setCategory] = useState('all')
   const researchPage = collectionId !== 'original'
@@ -209,11 +209,11 @@ function App() {
   const rows = useMemo(
     () =>
       current
-        ? current.rows.filter((row) => (!qualityPage || qualityClass === 'all' || row.quality_class === qualityClass) && matchesGovernance(governance.data?.rows.find(item => item.code === row.code), riskFilter) && matchesFinancing(!financing.error && financingRows.get(row.code)?.symbol === row.symbol && financingRows.get(row.code)?.asset_type === row.asset_type ? financingRows.get(row.code) : undefined, row.asset_type, financingFilter) && (!collection || collection.codes.includes(row.code)) && (!poolPage || matchesPoolReview(poolReview.data?.rows.find(item => item.code === row.code), grade, category))).sort((a, b) => {
+        ? current.rows.filter((row) => (!qualityPage || qualityRating === 'all' || row.quality_rating === qualityRating) && matchesGovernance(governance.data?.rows.find(item => item.code === row.code), riskFilter) && matchesFinancing(!financing.error && financingRows.get(row.code)?.symbol === row.symbol && financingRows.get(row.code)?.asset_type === row.asset_type ? financingRows.get(row.code) : undefined, row.asset_type, financingFilter) && (!collection || collection.codes.includes(row.code)) && (!poolPage || matchesPoolReview(poolReview.data?.rows.find(item => item.code === row.code), grade, category))).sort((a, b) => {
           return compareRows(a, b, sort)
         })
         : [],
-    [current, collection, poolPage, qualityPage, qualityClass, grade, category, poolReview.data, sort, governance.data, riskFilter, financingRows, financing.error, financingFilter],
+    [current, collection, poolPage, qualityPage, qualityRating, grade, category, poolReview.data, sort, governance.data, riskFilter, financingRows, financing.error, financingFilter],
   )
   const maxMetric = useMemo(
     () => Math.max(...rows.map((row) => Math.abs(row[tab] ?? 0)), 1),
@@ -247,7 +247,7 @@ function App() {
             <PageNavigation page={qualityPage ? 'quality' : poolPage ? 'pool' : researchPage ? 'research' : 'watchlist'} />
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
-                <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{qualityPage ? 'Quality Value 100 · 高质量股观察列表' : poolPage ? '高风险公司股票池' : researchPage ? '活跃股观察列表' : '持仓股'}</h1>
+                <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{qualityPage ? 'Quality 100 V4 · 高质量股观察列表' : poolPage ? '高风险公司股票池' : researchPage ? '活跃股观察列表' : '持仓股'}</h1>
                 {qualityPage && <QualityListInfo />}
                 <p className="mt-2 text-xs text-slate-500">{poolPage ? '经营困境与潜在反转跟踪 · yfinance 日线' : 'yfinance 日线 · 仅供研究'}</p>
               </div>
@@ -314,8 +314,8 @@ function App() {
           </details>
           <details className="page-help mb-2"><summary>价格研究 · 情景 {valuationCoverage ? `已建模 ${valuationCoverage.available}/${valuationCoverage.available + valuationCoverage.pending} · 待估值 ${valuationCoverage.pending} · 跳过 ${valuationCoverage.not_applicable}` : valuations.error ? '资料读取失败' : '读取中'}</summary><p>乐观／保守／极端保守是按估值日信息折现到今天的情景价值。比较使用未复权收盘价；压力情景可能为零，不是保证底价。</p><p>待估值表示情景模型尚未完成，不是没有找到行情或机构报价。</p><a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/VALUATION_SCENARIOS.md" target="_blank" rel="noreferrer">情景估值规则</a></details>
           <FinancingFilter value={financingFilter} onChange={setFinancingFilter} error={financing.error} retry={financing.retry} counts={financingCounts} />
-          {qualityPage && <label className="mb-3 block text-sm">质量分类 <select aria-label="质量分类" value={qualityClass} onChange={event => setQualityClass(event.target.value)}>
-            <option value="all">全部 Q / R / C</option><option value="Q">Q · 优质候选，等待价格</option><option value="R">R · 承压与修复观察</option><option value="C">C · 附条件观察</option>
+          {qualityPage && <label className="mb-3 block text-sm">企业质量评级 <select aria-label="企业质量评级" value={qualityRating} onChange={event => setQualityRating(event.target.value)}>
+            <option value="all">全部 S / A / B</option><option value="S">S · 核心优质</option><option value="A">A · 成熟优质</option><option value="B">B · 重点复核</option>
           </select></label>}
           <div className="ranking-sticky" data-testid="ranking-sticky">
             <div className="py-2" aria-label="指标选项">
@@ -359,7 +359,7 @@ function App() {
                   <div className="text-xs text-slate-400">{index + 1}</div>
                   <div className="stock-identity min-w-0 text-left">
                     <span title={row.name} className="block truncate font-medium text-slate-900">{row.name}</span>
-                    {qualityPage && <span className="text-[10px] text-sky-700" title={row.quality_class === 'Q' ? '优质候选，等待价格' : row.quality_class === 'R' ? '承压与修复观察，不代表底部' : '周期、杠杆、资本开支或监管等附条件观察'}>{row.quality_class ? `${row.quality_class} 类` : '分类待更新'}</span>}
+                    {qualityPage && <span className="text-[10px] text-sky-700" title={`${row.quality_rating === 'S' ? '多年验证的商业模式、强现金创造能力和财务缓冲' : row.quality_rating === 'A' ? '成熟优质、财务总体健康，存在正常经营风险' : row.quality_rating === 'B' ? '真实成熟业务，但财务、竞争或经营不确定性需要重点复核' : '旧快照缺少V4评级；不将旧Q/R/C映射为S/A/B'} · 评级记录 ${row.quality_rating_reviewed_at ?? '待更新'}；不代表当前价格吸引力或已完成全量财务审计`}>{row.quality_rating ? `${row.quality_rating} 级` : '评级待更新'}</span>}
                     <StockHistoryCode code={row.code} name={row.name} updatedAt={data.updated_at} adjustment={adjustment} available={row.history_available}>
                       <CopyStockButton value={row.code} label="代码" target={`${row.code}-code`} secondary />
                     </StockHistoryCode>

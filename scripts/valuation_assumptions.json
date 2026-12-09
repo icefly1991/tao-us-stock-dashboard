@@ -47622,164 +47622,6 @@
       }
     },
     {
-      "code": "ZTS",
-      "symbol": "ZTS",
-      "currency": "USD",
-      "valued_at": "2026-12-05",
-      "evidence_date": "2026-11-05",
-      "reason": "动物药品产品组合较广，持续盈利且现金流可覆盖利息。动物药和疫苗组合增长；保守扣除产品投入与偿债，压力为医疗开支下降及产品安全事件。历史参照为截至2026-09-30的标准化FCF 2278.000百万USD（4 reported quarters），不是下列预测或公司指引。 三档为独立现金预算与折现假设，未以分析师价或现价打折；并非买入承诺。",
-      "scenarios": {
-        "optimistic": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              2400,
-              2700,
-              3050,
-              3350,
-              3600
-            ],
-            "discount_rate": 0.105,
-            "terminal_growth": 0.025,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 425
-          },
-          "assumptions": {
-            "business": "研究者条件：较顺利兑现；动物药和疫苗组合增长；保守扣除产品投入与偿债，压力为医疗开支下降及产品安全事件。未来五个完整年度FCFE明确为[2400, 2700, 3050, 3350, 3600]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率10.5%、五年后永续增长2.5%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母425百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-11-05",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-05-07",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000024/zts-20260331.htm"
-            },
-            {
-              "title": "SEC 10-Q 2025-11-04",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528025000274/zts-20250930.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/ZTS/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/ZTS/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/ZTS/balance-sheet/"
-            }
-          ]
-        },
-        "conservative": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              1600,
-              1800,
-              2000,
-              2150,
-              2250
-            ],
-            "discount_rate": 0.13,
-            "terminal_growth": 0.015,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 425
-          },
-          "assumptions": {
-            "business": "研究者条件：经营放缓并预留现金；动物药和疫苗组合增长；保守扣除产品投入与偿债，压力为医疗开支下降及产品安全事件。未来五个完整年度FCFE明确为[1600, 1800, 2000, 2150, 2250]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率13%、五年后永续增长1.5%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母425百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-11-05",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-05-07",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000024/zts-20260331.htm"
-            },
-            {
-              "title": "SEC 10-Q 2025-11-04",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528025000274/zts-20250930.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/ZTS/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/ZTS/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/ZTS/balance-sheet/"
-            }
-          ]
-        },
-        "stress": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              450,
-              300,
-              400,
-              520,
-              620
-            ],
-            "discount_rate": 0.18,
-            "terminal_growth": 0,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 425
-          },
-          "assumptions": {
-            "business": "研究者条件：严重承压但仍持续经营；动物药和疫苗组合增长；保守扣除产品投入与偿债，压力为医疗开支下降及产品安全事件。未来五个完整年度FCFE明确为[450, 300, 400, 520, 620]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率18%、五年后永续增长0%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母425百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。",
-            "failure_case": "严重不利条件：宠物医疗支出、产品安全及竞争。本档FCFE为[450, 300, 400, 520, 620]百万USD，依赖公司仍能持续经营和按预算服务债务，不是假设普通股必然有回收底价。若发生融资中断、清偿优先权超过资产或经营终止，现有普通股可能归零；不得把本档当保证底。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-11-05",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000050/zts-20260930.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-05-07",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528026000024/zts-20260331.htm"
-            },
-            {
-              "title": "SEC 10-Q 2025-11-04",
-              "url": "https://www.sec.gov/Archives/edgar/data/1555280/000155528025000274/zts-20250930.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/ZTS/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/ZTS/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/ZTS/balance-sheet/"
-            }
-          ]
-        }
-      }
-    },
-    {
       "code": "A",
       "symbol": "A",
       "currency": "USD",
@@ -48248,164 +48090,6 @@
             {
               "title": "Yahoo标准化资产负债表",
               "url": "https://finance.yahoo.com/quote/TT/balance-sheet/"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "code": "GE",
-      "symbol": "GE",
-      "currency": "USD",
-      "valued_at": "2026-12-05",
-      "evidence_date": "2026-10-20",
-      "reason": "航空发动机装机及维护服务有盈利支撑。航空发动机交付与售后服务；保守计入供应链和合同投入，压力为交付减少与保修成本。历史参照为截至2026-09-30的标准化FCF 8018.000百万USD（4 reported quarters），不是下列预测或公司指引。 三档为独立现金预算与折现假设，未以分析师价或现价打折；并非买入承诺。",
-      "scenarios": {
-        "optimistic": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              8500,
-              10000,
-              11500,
-              13000,
-              14200
-            ],
-            "discount_rate": 0.11,
-            "terminal_growth": 0.025,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 1080
-          },
-          "assumptions": {
-            "business": "研究者条件：较顺利兑现；航空发动机交付与售后服务；保守计入供应链和合同投入，压力为交付减少与保修成本。未来五个完整年度FCFE明确为[8500, 10000, 11500, 13000, 14200]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率11%、五年后永续增长2.5%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母1080百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-20",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm"
-            },
-            {
-              "title": "SEC 10-K 2026-01-29",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm"
-            },
-            {
-              "title": "SEC 10-Q 2025-07-21",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000111/ge-20250630.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/GE/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/GE/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/GE/balance-sheet/"
-            }
-          ]
-        },
-        "conservative": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              5800,
-              6600,
-              7400,
-              8100,
-              8700
-            ],
-            "discount_rate": 0.135,
-            "terminal_growth": 0.015,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 1080
-          },
-          "assumptions": {
-            "business": "研究者条件：经营放缓并预留现金；航空发动机交付与售后服务；保守计入供应链和合同投入，压力为交付减少与保修成本。未来五个完整年度FCFE明确为[5800, 6600, 7400, 8100, 8700]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率13.5%、五年后永续增长1.5%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母1080百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-20",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm"
-            },
-            {
-              "title": "SEC 10-K 2026-01-29",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm"
-            },
-            {
-              "title": "SEC 10-Q 2025-07-21",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000111/ge-20250630.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/GE/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/GE/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/GE/balance-sheet/"
-            }
-          ]
-        },
-        "stress": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              1700,
-              1000,
-              1600,
-              2300,
-              2900
-            ],
-            "discount_rate": 0.19,
-            "terminal_growth": 0,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 1080
-          },
-          "assumptions": {
-            "business": "研究者条件：严重承压但仍持续经营；航空发动机交付与售后服务；保守计入供应链和合同投入，压力为交付减少与保修成本。未来五个完整年度FCFE明确为[1700, 1000, 1600, 2300, 2900]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率19%、五年后永续增长0%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母1080百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。",
-            "failure_case": "严重不利条件：发动机交付、供应链与合同执行。本档FCFE为[1700, 1000, 1600, 2300, 2900]百万USD，依赖公司仍能持续经营和按预算服务债务，不是假设普通股必然有回收底价。若发生融资中断、清偿优先权超过资产或经营终止，现有普通股可能归零；不得把本档当保证底。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-20",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm"
-            },
-            {
-              "title": "SEC 10-K 2026-01-29",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm"
-            },
-            {
-              "title": "SEC 10-Q 2025-07-21",
-              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000111/ge-20250630.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/GE/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/GE/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/GE/balance-sheet/"
             }
           ]
         }
@@ -50308,164 +49992,6 @@
       }
     },
     {
-      "code": "MCO",
-      "symbol": "MCO",
-      "currency": "USD",
-      "valued_at": "2026-12-05",
-      "evidence_date": "2026-10-21",
-      "reason": "信用评级和分析订阅双业务支撑盈利，债务成本可覆盖。评级和风险分析业务；保守降低发行量恢复速度，压力为信用发行周期与监管诉讼成本。历史参照为截至2026-09-30的标准化FCF 2977.000百万USD（4 reported quarters），不是下列预测或公司指引。 三档为独立现金预算与折现假设，未以分析师价或现价打折；并非买入承诺。",
-      "scenarios": {
-        "optimistic": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              3200,
-              3700,
-              4300,
-              4800,
-              5200
-            ],
-            "discount_rate": 0.11,
-            "terminal_growth": 0.025,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 183
-          },
-          "assumptions": {
-            "business": "研究者条件：较顺利兑现；评级和风险分析业务；保守降低发行量恢复速度，压力为信用发行周期与监管诉讼成本。未来五个完整年度FCFE明确为[3200, 3700, 4300, 4800, 5200]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率11%、五年后永续增长2.5%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母183百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-21",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026066731/mco-20260930.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-07-23",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026049398/mco-20260630.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-04-23",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026026848/mco-20260331.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/MCO/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/MCO/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/MCO/balance-sheet/"
-            }
-          ]
-        },
-        "conservative": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              2000,
-              2350,
-              2700,
-              2950,
-              3150
-            ],
-            "discount_rate": 0.135,
-            "terminal_growth": 0.015,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 183
-          },
-          "assumptions": {
-            "business": "研究者条件：经营放缓并预留现金；评级和风险分析业务；保守降低发行量恢复速度，压力为信用发行周期与监管诉讼成本。未来五个完整年度FCFE明确为[2000, 2350, 2700, 2950, 3150]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率13.5%、五年后永续增长1.5%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母183百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-21",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026066731/mco-20260930.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-07-23",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026049398/mco-20260630.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-04-23",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026026848/mco-20260331.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/MCO/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/MCO/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/MCO/balance-sheet/"
-            }
-          ]
-        },
-        "stress": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              450,
-              260,
-              420,
-              650,
-              850
-            ],
-            "discount_rate": 0.19,
-            "terminal_growth": 0,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 183
-          },
-          "assumptions": {
-            "business": "研究者条件：严重承压但仍持续经营；评级和风险分析业务；保守降低发行量恢复速度，压力为信用发行周期与监管诉讼成本。未来五个完整年度FCFE明确为[450, 260, 420, 650, 850]百万USD，不是已披露财务事实、分析师预测或按历史统一倍数生成。",
-            "valuation": "股权DCF，股权折现率19%、五年后永续增长0%；输入百万美元，股数百万。未另加账面现金、客户资金或受限资金；未证明可自由分配的资产一律留在经营体。",
-            "financing": "上述FCFE是研究者在利息、资本支出、营运资金、租赁现金付款和到期本金净偿付预算之后留给普通股的净现金，不把会计利润、折旧加回或营业现金全额当FCFE。正常存续情景以能按预算偿还或续接经营性融资为条件，不声称授信无条件可得；预测已包含债务现金服务，不再把全额负债本金从股权DCF重复扣除。工具净余额或授信条件超预算时须重做模型，不能据本值判断无融资风险。",
-            "dilution": "稀释后分母183百万为估值研究预算，结合本轮股本披露及存量奖励/经济权益口径，非精确未来已发行数；不依靠未来回购缩分母。新奖励的等价薪酬开支留在现金预算，存量权利纳入本分母；潜在工具超过预算或新增融资时模型失效、须再研究。",
-            "failure_case": "严重不利条件：债券发行周期、模型与监管责任。本档FCFE为[450, 260, 420, 650, 850]百万USD，依赖公司仍能持续经营和按预算服务债务，不是假设普通股必然有回收底价。若发生融资中断、清偿优先权超过资产或经营终止，现有普通股可能归零；不得把本档当保证底。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-21",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026066731/mco-20260930.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-07-23",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026049398/mco-20260630.htm"
-            },
-            {
-              "title": "SEC 10-Q 2026-04-23",
-              "url": "https://www.sec.gov/Archives/edgar/data/1059556/000162828026026848/mco-20260331.htm"
-            },
-            {
-              "title": "Yahoo标准化利润表",
-              "url": "https://finance.yahoo.com/quote/MCO/financials/"
-            },
-            {
-              "title": "Yahoo标准化现金流表",
-              "url": "https://finance.yahoo.com/quote/MCO/cash-flow/"
-            },
-            {
-              "title": "Yahoo标准化资产负债表",
-              "url": "https://finance.yahoo.com/quote/MCO/balance-sheet/"
-            }
-          ]
-        }
-      }
-    },
-    {
       "code": "PYPL",
       "symbol": "PYPL",
       "currency": "USD",
@@ -52342,140 +51868,6 @@
       }
     },
     {
-      "code": "SANM",
-      "symbol": "SANM",
-      "currency": "USD",
-      "valued_at": "2026-12-08",
-      "evidence_date": "2026-11-17",
-      "reason": "ZT并购后整合和债务增加，历史小规模业务现金流不可机械外推。新模型为附条件的未来现金预算，不是公司指引或已完成的偿债/稀释尽调。历史标准FCF中位数为229.0百万USD。",
-      "scenarios": {
-        "optimistic": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              110.0,
-              154.0,
-              198.0,
-              242.0,
-              286.0
-            ],
-            "discount_rate": 0.135,
-            "terminal_growth": 0.02,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 55.42184
-          },
-          "assumptions": {
-            "business": "ZT并购后整合和债务增加，历史小规模业务现金流不可机械外推",
-            "valuation": "以研究日起完整未来五年USD百万净股东现金预算[110.0, 154.0, 198.0, 242.0, 286.0]，折现率13.5%、终值增长2.0%；不从现价或机构价格打折。预算同时含经营压力与再投资，历史标准FCF未扣SBC，不能直接当FCFE。",
-            "financing": "假设公司持续经营，已在每年预算保留资本开支、债务服务、租赁、营运资金和监管资本；未证明可自由分配的现有现金不额外加回。尚未逐项重建12/24月偿债及受限资金，若实际必须偿债/资本要求超过预算则此情景失效。",
-            "dilution": "上市经济股权当前市值除以同币种股价得到约52.783百万等价股的分母锚；预算期内扩大至105%，用于股权薪酬/外部增发缓冲，不是已获证实的实际未来稀释。公司回购不预先增加估值。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-K 2026-11-17，报告期2026-10-03",
-              "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm"
-            },
-            {
-              "title": "StockAnalysis 公开年度财报比率",
-              "url": "https://stockanalysis.com/stocks/sanm/financials/ratios/"
-            },
-            {
-              "title": "StockAnalysis 公开年度现金流表",
-              "url": "https://stockanalysis.com/stocks/sanm/financials/cash-flow-statement/"
-            },
-            {
-              "title": "Yahoo TTM EPS与上市股权市值快照",
-              "url": "https://finance.yahoo.com/quote/SANM/key-statistics/"
-            }
-          ]
-        },
-        "conservative": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              75.0,
-              105.0,
-              135.0,
-              165.0,
-              195.0
-            ],
-            "discount_rate": 0.155,
-            "terminal_growth": 0.01,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 58.060975
-          },
-          "assumptions": {
-            "business": "ZT并购后整合和债务增加，历史小规模业务现金流不可机械外推",
-            "valuation": "以研究日起完整未来五年USD百万净股东现金预算[75.0, 105.0, 135.0, 165.0, 195.0]，折现率15.5%、终值增长1.0%；不从现价或机构价格打折。预算同时含经营压力与再投资，历史标准FCF未扣SBC，不能直接当FCFE。",
-            "financing": "假设公司持续经营，已在每年预算保留资本开支、债务服务、租赁、营运资金和监管资本；未证明可自由分配的现有现金不额外加回。尚未逐项重建12/24月偿债及受限资金，若实际必须偿债/资本要求超过预算则此情景失效。",
-            "dilution": "上市经济股权当前市值除以同币种股价得到约52.783百万等价股的分母锚；预算期内扩大至110%，用于股权薪酬/外部增发缓冲，不是已获证实的实际未来稀释。公司回购不预先增加估值。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-K 2026-11-17，报告期2026-10-03",
-              "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm"
-            },
-            {
-              "title": "StockAnalysis 公开年度财报比率",
-              "url": "https://stockanalysis.com/stocks/sanm/financials/ratios/"
-            },
-            {
-              "title": "StockAnalysis 公开年度现金流表",
-              "url": "https://stockanalysis.com/stocks/sanm/financials/cash-flow-statement/"
-            },
-            {
-              "title": "Yahoo TTM EPS与上市股权市值快照",
-              "url": "https://finance.yahoo.com/quote/SANM/key-statistics/"
-            }
-          ]
-        },
-        "stress": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              50,
-              70,
-              90,
-              110,
-              130
-            ],
-            "discount_rate": 0.17,
-            "terminal_growth": 0,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 63.339245
-          },
-          "assumptions": {
-            "business": "ZT并购后整合和债务增加，历史小规模业务现金流不可机械外推",
-            "valuation": "以研究日起完整未来五年USD百万净股东现金预算[50, 70, 90, 110, 130]，折现率17.0%、终值增长0.0%；不从现价或机构价格打折。预算同时含经营压力与再投资，历史标准FCF未扣SBC，不能直接当FCFE。",
-            "financing": "假设公司持续经营，已在每年预算保留资本开支、债务服务、租赁、营运资金和监管资本；未证明可自由分配的现有现金不额外加回。尚未逐项重建12/24月偿债及受限资金，若实际必须偿债/资本要求超过预算则此情景失效。",
-            "dilution": "上市经济股权当前市值除以同币种股价得到约52.783百万等价股的分母锚；预算期内扩大至120%，用于股权薪酬/外部增发缓冲，不是已获证实的实际未来稀释。公司回购不预先增加估值。",
-            "failure_case": "这是持续经营的悲观合理价，不是清算底价。债务再融资失败、主要业务永久受损或监管资本不足可能导致更低乃至零；不能用本情景证明安全。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-K 2026-11-17，报告期2026-10-03",
-              "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm"
-            },
-            {
-              "title": "StockAnalysis 公开年度财报比率",
-              "url": "https://stockanalysis.com/stocks/sanm/financials/ratios/"
-            },
-            {
-              "title": "StockAnalysis 公开年度现金流表",
-              "url": "https://stockanalysis.com/stocks/sanm/financials/cash-flow-statement/"
-            },
-            {
-              "title": "Yahoo TTM EPS与上市股权市值快照",
-              "url": "https://finance.yahoo.com/quote/SANM/key-statistics/"
-            }
-          ]
-        }
-      }
-    },
-    {
       "code": "COST",
       "symbol": "COST",
       "currency": "USD",
@@ -52872,140 +52264,6 @@
             {
               "title": "Yahoo TTM EPS与上市股权市值快照",
               "url": "https://finance.yahoo.com/quote/MNST/key-statistics/"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "code": "CL",
-      "symbol": "CL",
-      "currency": "USD",
-      "valued_at": "2026-12-08",
-      "evidence_date": "2026-10-30",
-      "reason": "原材料及汇率压力，债务和品牌投入限制可分配现金。新模型为附条件的未来现金预算，不是公司指引或已完成的偿债/稀释尽调。历史标准FCF中位数为3,040.0百万USD。",
-      "scenarios": {
-        "optimistic": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              2200.0,
-              2200.0,
-              2310.0,
-              2420.0,
-              2530.0
-            ],
-            "discount_rate": 0.105,
-            "terminal_growth": 0.02,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 834.666525
-          },
-          "assumptions": {
-            "business": "原材料及汇率压力，债务和品牌投入限制可分配现金",
-            "valuation": "以研究日起完整未来五年USD百万净股东现金预算[2200.0, 2200.0, 2310.0, 2420.0, 2530.0]，折现率10.5%、终值增长2.0%；不从现价或机构价格打折。预算同时含经营压力与再投资，历史标准FCF未扣SBC，不能直接当FCFE。",
-            "financing": "假设公司持续经营，已在每年预算保留资本开支、债务服务、租赁、营运资金和监管资本；未证明可自由分配的现有现金不额外加回。尚未逐项重建12/24月偿债及受限资金，若实际必须偿债/资本要求超过预算则此情景失效。",
-            "dilution": "上市经济股权当前市值除以同币种股价得到约794.920百万等价股的分母锚；预算期内扩大至105%，用于股权薪酬/外部增发缓冲，不是已获证实的实际未来稀释。公司回购不预先增加估值。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-30，报告期2026-09-30",
-              "url": "https://www.sec.gov/Archives/edgar/data/21665/000002166526000048/cl-20260930.htm"
-            },
-            {
-              "title": "StockAnalysis 公开年度财报比率",
-              "url": "https://stockanalysis.com/stocks/cl/financials/ratios/"
-            },
-            {
-              "title": "StockAnalysis 公开年度现金流表",
-              "url": "https://stockanalysis.com/stocks/cl/financials/cash-flow-statement/"
-            },
-            {
-              "title": "Yahoo TTM EPS与上市股权市值快照",
-              "url": "https://finance.yahoo.com/quote/CL/key-statistics/"
-            }
-          ]
-        },
-        "conservative": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              1500.0,
-              1500.0,
-              1575.0,
-              1650.0,
-              1725.0
-            ],
-            "discount_rate": 0.125,
-            "terminal_growth": 0.01,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 874.41255
-          },
-          "assumptions": {
-            "business": "原材料及汇率压力，债务和品牌投入限制可分配现金",
-            "valuation": "以研究日起完整未来五年USD百万净股东现金预算[1500.0, 1500.0, 1575.0, 1650.0, 1725.0]，折现率12.5%、终值增长1.0%；不从现价或机构价格打折。预算同时含经营压力与再投资，历史标准FCF未扣SBC，不能直接当FCFE。",
-            "financing": "假设公司持续经营，已在每年预算保留资本开支、债务服务、租赁、营运资金和监管资本；未证明可自由分配的现有现金不额外加回。尚未逐项重建12/24月偿债及受限资金，若实际必须偿债/资本要求超过预算则此情景失效。",
-            "dilution": "上市经济股权当前市值除以同币种股价得到约794.920百万等价股的分母锚；预算期内扩大至110%，用于股权薪酬/外部增发缓冲，不是已获证实的实际未来稀释。公司回购不预先增加估值。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-30，报告期2026-09-30",
-              "url": "https://www.sec.gov/Archives/edgar/data/21665/000002166526000048/cl-20260930.htm"
-            },
-            {
-              "title": "StockAnalysis 公开年度财报比率",
-              "url": "https://stockanalysis.com/stocks/cl/financials/ratios/"
-            },
-            {
-              "title": "StockAnalysis 公开年度现金流表",
-              "url": "https://stockanalysis.com/stocks/cl/financials/cash-flow-statement/"
-            },
-            {
-              "title": "Yahoo TTM EPS与上市股权市值快照",
-              "url": "https://finance.yahoo.com/quote/CL/key-statistics/"
-            }
-          ]
-        },
-        "stress": {
-          "model": "equity_dcf",
-          "inputs": {
-            "fcfe": [
-              1000,
-              1000,
-              1050,
-              1100,
-              1150
-            ],
-            "discount_rate": 0.14,
-            "terminal_growth": 0,
-            "excess_equity_assets": 0,
-            "additional_common_claims": 0,
-            "diluted_shares": 953.9046
-          },
-          "assumptions": {
-            "business": "原材料及汇率压力，债务和品牌投入限制可分配现金",
-            "valuation": "以研究日起完整未来五年USD百万净股东现金预算[1000, 1000, 1050, 1100, 1150]，折现率14.0%、终值增长0.0%；不从现价或机构价格打折。预算同时含经营压力与再投资，历史标准FCF未扣SBC，不能直接当FCFE。",
-            "financing": "假设公司持续经营，已在每年预算保留资本开支、债务服务、租赁、营运资金和监管资本；未证明可自由分配的现有现金不额外加回。尚未逐项重建12/24月偿债及受限资金，若实际必须偿债/资本要求超过预算则此情景失效。",
-            "dilution": "上市经济股权当前市值除以同币种股价得到约794.920百万等价股的分母锚；预算期内扩大至120%，用于股权薪酬/外部增发缓冲，不是已获证实的实际未来稀释。公司回购不预先增加估值。",
-            "failure_case": "这是持续经营的悲观合理价，不是清算底价。债务再融资失败、主要业务永久受损或监管资本不足可能导致更低乃至零；不能用本情景证明安全。"
-          },
-          "sources": [
-            {
-              "title": "SEC 10-Q 2026-10-30，报告期2026-09-30",
-              "url": "https://www.sec.gov/Archives/edgar/data/21665/000002166526000048/cl-20260930.htm"
-            },
-            {
-              "title": "StockAnalysis 公开年度财报比率",
-              "url": "https://stockanalysis.com/stocks/cl/financials/ratios/"
-            },
-            {
-              "title": "StockAnalysis 公开年度现金流表",
-              "url": "https://stockanalysis.com/stocks/cl/financials/cash-flow-statement/"
-            },
-            {
-              "title": "Yahoo TTM EPS与上市股权市值快照",
-              "url": "https://finance.yahoo.com/quote/CL/key-statistics/"
             }
           ]
         }
@@ -55418,6 +54676,297 @@
             {
               "title": "Yahoo TTM EPS与上市股权市值快照",
               "url": "https://finance.yahoo.com/quote/CB/key-statistics/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "BRK.B",
+      "symbol": "BRK-B",
+      "currency": "USD",
+      "valued_at": "2026-12-09",
+      "evidence_date": "2026-11-09",
+      "reason": "本次新增质量池成员的附条件独立研究模型；评级与估值分离，不代表全面财务尽调或公司预测。",
+      "scenarios": {
+        "optimistic": {
+          "model": "asset_recovery",
+          "inputs": {
+            "recoverable_assets": 1142052.0,
+            "senior_claims": 0,
+            "recovery_costs": 3000,
+            "current_common_shares": 2124.519594,
+            "existing_common_entitlement": 0.99,
+            "years_to_recovery": 1,
+            "discount_rate": 0.09
+          },
+          "assumptions": {
+            "business": "成熟保险、铁路、公用事业及其他经营与投资组合。账面普通股权益不是流动资产或可无约束分配现金，盈利受投资估值波动影响。",
+            "valuation": "2026-09-30母公司股东权益761,368百万USD（不含非控股权益）为检查锚；本情景取其150%作为经济权益价值预算，再留3,000百万压力/重组储备，按1年、9%折现。乐观的账面溢价是经营特许权研究假设；压力折价是投资、保险赔付及经营损失假设，不是已确认NAV或清算报价。账面权益已扣负债，因此不再次扣同一债务与浮存金。",
+            "financing": "保险浮存金、客户资金及受监管资本不额外计可分配现金；未逐子公司完整重建资本上划和极端赔付。仅为母公司普通股权益预算；若损失/赔付超出储备，须重估。",
+            "dilution": "2026-10-28的480,476股A类×1500加1,403,805,594股B类，共2,124,519,594股B类经济权益等价；两类投票权不同。本情景保留旧普通股99%经济权益为条件稀释缓冲，并非实际已发行股数增长。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-11-09，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm"
+            },
+            {
+              "title": "公司A/B股经济权益及转换关系",
+              "url": "https://www.berkshirehathaway.com/compab.pdf"
+            }
+          ]
+        },
+        "conservative": {
+          "model": "asset_recovery",
+          "inputs": {
+            "recoverable_assets": 685231.2,
+            "senior_claims": 0,
+            "recovery_costs": 10000,
+            "current_common_shares": 2124.519594,
+            "existing_common_entitlement": 0.97,
+            "years_to_recovery": 1,
+            "discount_rate": 0.11
+          },
+          "assumptions": {
+            "business": "成熟保险、铁路、公用事业及其他经营与投资组合。账面普通股权益不是流动资产或可无约束分配现金，盈利受投资估值波动影响。",
+            "valuation": "2026-09-30母公司股东权益761,368百万USD（不含非控股权益）为检查锚；本情景取其90%作为经济权益价值预算，再留10,000百万压力/重组储备，按1年、11%折现。乐观的账面溢价是经营特许权研究假设；压力折价是投资、保险赔付及经营损失假设，不是已确认NAV或清算报价。账面权益已扣负债，因此不再次扣同一债务与浮存金。",
+            "financing": "保险浮存金、客户资金及受监管资本不额外计可分配现金；未逐子公司完整重建资本上划和极端赔付。仅为母公司普通股权益预算；若损失/赔付超出储备，须重估。",
+            "dilution": "2026-10-28的480,476股A类×1500加1,403,805,594股B类，共2,124,519,594股B类经济权益等价；两类投票权不同。本情景保留旧普通股97%经济权益为条件稀释缓冲，并非实际已发行股数增长。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-11-09，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm"
+            },
+            {
+              "title": "公司A/B股经济权益及转换关系",
+              "url": "https://www.berkshirehathaway.com/compab.pdf"
+            }
+          ]
+        },
+        "stress": {
+          "model": "asset_recovery",
+          "inputs": {
+            "recoverable_assets": 456820.8,
+            "senior_claims": 0,
+            "recovery_costs": 25000,
+            "current_common_shares": 2124.519594,
+            "existing_common_entitlement": 0.95,
+            "years_to_recovery": 2,
+            "discount_rate": 0.14
+          },
+          "assumptions": {
+            "business": "成熟保险、铁路、公用事业及其他经营与投资组合。账面普通股权益不是流动资产或可无约束分配现金，盈利受投资估值波动影响。",
+            "valuation": "2026-09-30母公司股东权益761,368百万USD（不含非控股权益）为检查锚；本情景取其60%作为经济权益价值预算，再留25,000百万压力/重组储备，按2年、14%折现。乐观的账面溢价是经营特许权研究假设；压力折价是投资、保险赔付及经营损失假设，不是已确认NAV或清算报价。账面权益已扣负债，因此不再次扣同一债务与浮存金。",
+            "financing": "保险浮存金、客户资金及受监管资本不额外计可分配现金；未逐子公司完整重建资本上划和极端赔付。仅为母公司普通股权益预算；若损失/赔付超出储备，须重估。",
+            "dilution": "2026-10-28的480,476股A类×1500加1,403,805,594股B类，共2,124,519,594股B类经济权益等价；两类投票权不同。本情景保留旧普通股95%经济权益为条件稀释缓冲，并非实际已发行股数增长。",
+            "failure_case": "持续经营压力价，不是保证底价。重大资本损失、偿债/再融资失败或核心业务永久损伤可能使普通股价值更低乃至归零。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-11-09，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm"
+            },
+            {
+              "title": "公司A/B股经济权益及转换关系",
+              "url": "https://www.berkshirehathaway.com/compab.pdf"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "GWW",
+      "symbol": "GWW",
+      "currency": "USD",
+      "valued_at": "2026-12-09",
+      "evidence_date": "2026-11-04",
+      "reason": "本次新增质量池成员的附条件独立研究模型；评级与估值分离，不代表全面财务尽调或公司预测。",
+      "scenarios": {
+        "optimistic": {
+          "model": "equity_dcf",
+          "inputs": {
+            "fcfe": [
+              1550,
+              1700,
+              1850,
+              2000,
+              2150
+            ],
+            "discount_rate": 0.09,
+            "terminal_growth": 0.02,
+            "excess_equity_assets": 0,
+            "additional_common_claims": 0,
+            "diluted_shares": 47.750431
+          },
+          "assumptions": {
+            "business": "工业维护维修分销具有成熟订单与服务基础；工业下行、存货和价格竞争可压低现金转化。",
+            "valuation": "2026年前三季度经营现金1,844、资本开支396百万USD，标准差额1,448；历史全年FCF中位数只是检查锚，不是未来指引。未来五个完整年度的净股东现金研究预算为[1550, 1700, 1850, 2000, 2150]百万USD，折现率9.0%、终值增长2.0%；各情景为独立现金预算，不从现价或机构目标价打折。",
+            "financing": "预算应在持续经营、资本开支、营运资金、债务/租赁服务、股权薪酬及必要监管资金之后实现；未证实可自由分配的现有现金不额外加回。12/24月全部承诺与受限资金尚未完整重建，实际要求超出本预算时模型失效。",
+            "dilution": "封面实发普通股46.814148百万股，optimistic分母预算为其102%以留股权激励和外部发行缓冲；不是已核实未来稀释，也不提前假设回购提高价值。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-11-04，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm"
+            }
+          ]
+        },
+        "conservative": {
+          "model": "equity_dcf",
+          "inputs": {
+            "fcfe": [
+              1100,
+              1150,
+              1200,
+              1250,
+              1300
+            ],
+            "discount_rate": 0.115,
+            "terminal_growth": 0.01,
+            "excess_equity_assets": 0,
+            "additional_common_claims": 0,
+            "diluted_shares": 49.154855
+          },
+          "assumptions": {
+            "business": "工业维护维修分销具有成熟订单与服务基础；工业下行、存货和价格竞争可压低现金转化。",
+            "valuation": "2026年前三季度经营现金1,844、资本开支396百万USD，标准差额1,448；历史全年FCF中位数只是检查锚，不是未来指引。未来五个完整年度的净股东现金研究预算为[1100, 1150, 1200, 1250, 1300]百万USD，折现率11.5%、终值增长1.0%；各情景为独立现金预算，不从现价或机构目标价打折。",
+            "financing": "预算应在持续经营、资本开支、营运资金、债务/租赁服务、股权薪酬及必要监管资金之后实现；未证实可自由分配的现有现金不额外加回。12/24月全部承诺与受限资金尚未完整重建，实际要求超出本预算时模型失效。",
+            "dilution": "封面实发普通股46.814148百万股，conservative分母预算为其105%以留股权激励和外部发行缓冲；不是已核实未来稀释，也不提前假设回购提高价值。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-11-04，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm"
+            }
+          ]
+        },
+        "stress": {
+          "model": "equity_dcf",
+          "inputs": {
+            "fcfe": [
+              500,
+              525,
+              550,
+              575,
+              600
+            ],
+            "discount_rate": 0.14,
+            "terminal_growth": 0,
+            "excess_equity_assets": 0,
+            "additional_common_claims": 0,
+            "diluted_shares": 51.495563
+          },
+          "assumptions": {
+            "business": "工业维护维修分销具有成熟订单与服务基础；工业下行、存货和价格竞争可压低现金转化。",
+            "valuation": "2026年前三季度经营现金1,844、资本开支396百万USD，标准差额1,448；历史全年FCF中位数只是检查锚，不是未来指引。未来五个完整年度的净股东现金研究预算为[500, 525, 550, 575, 600]百万USD，折现率14.0%、终值增长0.0%；各情景为独立现金预算，不从现价或机构目标价打折。",
+            "financing": "预算应在持续经营、资本开支、营运资金、债务/租赁服务、股权薪酬及必要监管资金之后实现；未证实可自由分配的现有现金不额外加回。12/24月全部承诺与受限资金尚未完整重建，实际要求超出本预算时模型失效。",
+            "dilution": "封面实发普通股46.814148百万股，stress分母预算为其110%以留股权激励和外部发行缓冲；不是已核实未来稀释，也不提前假设回购提高价值。",
+            "failure_case": "持续经营压力价，不是保证底价。重大资本损失、偿债/再融资失败或核心业务永久损伤可能使普通股价值更低乃至归零。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-11-04，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "TSLA",
+      "symbol": "TSLA",
+      "currency": "USD",
+      "valued_at": "2026-12-09",
+      "evidence_date": "2026-10-22",
+      "reason": "本次新增质量池成员的附条件独立研究模型；评级与估值分离，不代表全面财务尽调或公司预测。",
+      "scenarios": {
+        "optimistic": {
+          "model": "equity_dcf",
+          "inputs": {
+            "fcfe": [
+              8000,
+              12000,
+              18000,
+              24000,
+              30000
+            ],
+            "discount_rate": 0.1,
+            "terminal_growth": 0.025,
+            "excess_equity_assets": 0,
+            "additional_common_claims": 0,
+            "diluted_shares": 4150.395843
+          },
+          "assumptions": {
+            "business": "仅以汽车、储能及已运营能源业务作为现金回收基础；尚未充分商业化的机器人/无人驾驶业务不直接资本化成确定价值。",
+            "valuation": "2026年前三季度经营现金14,897、资本开支13,014百万USD，标准差额1,883；不把该差额直接外推成未来股东现金。未来五个完整年度的净股东现金研究预算为[8000, 12000, 18000, 24000, 30000]百万USD，折现率10.0%、终值增长2.5%；各情景为独立现金预算，不从现价或机构目标价打折。",
+            "financing": "预算应在持续经营、资本开支、营运资金、债务/租赁服务、股权薪酬及必要监管资金之后实现；未证实可自由分配的现有现金不额外加回。12/24月全部承诺与受限资金尚未完整重建，实际要求超出本预算时模型失效。",
+            "dilution": "封面实发普通股3,952.757946百万股，optimistic分母预算为其105%以留股权激励和外部发行缓冲；不是已核实未来稀释，也不提前假设回购提高价值。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-10-22，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+            }
+          ]
+        },
+        "conservative": {
+          "model": "equity_dcf",
+          "inputs": {
+            "fcfe": [
+              4000,
+              5000,
+              6000,
+              7000,
+              8000
+            ],
+            "discount_rate": 0.13,
+            "terminal_growth": 0.015,
+            "excess_equity_assets": 0,
+            "additional_common_claims": 0,
+            "diluted_shares": 4427.0889
+          },
+          "assumptions": {
+            "business": "仅以汽车、储能及已运营能源业务作为现金回收基础；尚未充分商业化的机器人/无人驾驶业务不直接资本化成确定价值。",
+            "valuation": "2026年前三季度经营现金14,897、资本开支13,014百万USD，标准差额1,883；不把该差额直接外推成未来股东现金。未来五个完整年度的净股东现金研究预算为[4000, 5000, 6000, 7000, 8000]百万USD，折现率13.0%、终值增长1.5%；各情景为独立现金预算，不从现价或机构目标价打折。",
+            "financing": "预算应在持续经营、资本开支、营运资金、债务/租赁服务、股权薪酬及必要监管资金之后实现；未证实可自由分配的现有现金不额外加回。12/24月全部承诺与受限资金尚未完整重建，实际要求超出本预算时模型失效。",
+            "dilution": "封面实发普通股3,952.757946百万股，conservative分母预算为其112%以留股权激励和外部发行缓冲；不是已核实未来稀释，也不提前假设回购提高价值。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-10-22，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+            }
+          ]
+        },
+        "stress": {
+          "model": "equity_dcf",
+          "inputs": {
+            "fcfe": [
+              1000,
+              1000,
+              1500,
+              2000,
+              2500
+            ],
+            "discount_rate": 0.17,
+            "terminal_growth": 0,
+            "excess_equity_assets": 0,
+            "additional_common_claims": 0,
+            "diluted_shares": 4940.947433
+          },
+          "assumptions": {
+            "business": "仅以汽车、储能及已运营能源业务作为现金回收基础；尚未充分商业化的机器人/无人驾驶业务不直接资本化成确定价值。",
+            "valuation": "2026年前三季度经营现金14,897、资本开支13,014百万USD，标准差额1,883；不把该差额直接外推成未来股东现金。未来五个完整年度的净股东现金研究预算为[1000, 1000, 1500, 2000, 2500]百万USD，折现率17.0%、终值增长0.0%；各情景为独立现金预算，不从现价或机构目标价打折。",
+            "financing": "预算应在持续经营、资本开支、营运资金、债务/租赁服务、股权薪酬及必要监管资金之后实现；未证实可自由分配的现有现金不额外加回。12/24月全部承诺与受限资金尚未完整重建，实际要求超出本预算时模型失效。",
+            "dilution": "封面实发普通股3,952.757946百万股，stress分母预算为其125%以留股权激励和外部发行缓冲；不是已核实未来稀释，也不提前假设回购提高价值。",
+            "failure_case": "持续经营压力价，不是保证底价。重大资本损失、偿债/再融资失败或核心业务永久损伤可能使普通股价值更低乃至归零。"
+          },
+          "sources": [
+            {
+              "title": "SEC 10-Q 2026-10-22，报告期2026-09-30",
+              "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
             }
           ]
         }

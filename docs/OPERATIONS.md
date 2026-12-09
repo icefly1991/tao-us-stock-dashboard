@@ -1,3 +1,19 @@
+## CR-059 / RES-023 / DATA-045 / UI-053 本地验证（2026-12-09，待发布）
+
+用户新V4文案完整表格和末尾代码一致，100只S39/A54/B7；相对上一版6进6出，完整名单优先于文中历史“仅换ONON/EXPE”。CSV441唯一标的，持仓46、活跃101（30/36/35）、高风险234逐项保持。新增BRK.B/GWW/HOOD/MU/NVDA/TSLA，其中仅BRK.B/GWW/TSLA为新CSV；移出CL/GE/MCO/ONON/SANM/ZTS，ONON其他归属保留，5只专属退出研究归档。
+
+稳定标准以scripts/quality_pool_policy.json为唯一内容入口，生成docs/QUALITY_POOL_POLICY.md及reports/quality-pool-policy.html/.json；执行流程docs/QUALITY_POOL_UPDATE.md，AGENTS与MONTHLY_REVIEW均指向它。两质量页标题区有独立“选股标准与更新规则”链接，保留本期报告、历史报告及半年用户确认更新。新名单2026-12-09/2027-06-09；不注册自动换股。标准明确成熟业务、自我造血、正常逆风容忍及重大财务风险门禁，稳定优先、价格不改质量评级，未知阈值不生成自动交易吸引力等级。
+
+评级新增quality_rating/quality_rating_reviewed_at；旧quality_class只兼容读取，页面不把Q/R/C映射为S/A/B。S/A/B是用户明确给出的定性选择，不代表全量审计；融资和治理完整性独立。原94金融输入的日期/数值不续期，新6只真实获取财报整理表和Yahoo信息，3个新CSV公司取得原文、封面实发股数、部分资金事实和独立模型；全部原公司模型日期保持。质量池当前PE100、五年年度PE比较99（HOOD正PE年度样本不足）、FCF95（BRK.B/HOOD/IBKR/PGR/CB不适用）、压力情景100、分析师100。融资6完整/94部分，不把新增S评级改成clear。
+
+ETF99，LOGI待核；新增6只核对新发行商文件，其余94原记录/日期不变。兼容fund_snapshots/row.fund_snapshot支持同基金分批真实来源，严格检验基金/身份/份额/日期/哈希；旧129历史证据原样保留。BRK.B显示、BRK-B查询、发行商BRK.B和B类标识084670702及公司1:1500经济权益说明已核对；不混A类。可见222公司212已核/10未核，治理228资产，旧研究日期保留。
+
+回归201 Python、4 Node、149 Chromium、lint/build通过；真实行情data_date20261208、纽约2026-12-09 15:44，440成功/1失败（隐藏WEAV），880历史文件/0图表错误；活跃101与质量100扫描均0错误，隐藏池233/1。七尺寸两口径八视图112组逐行数值/单行/边界及MetricLine字号>=10px、S39/A54/B7筛选、箱体100结果、报告100条及稳定标准页通过，浏览器错误0。since 11/20精确两口径公式未变，旧快照/坏评级/混合字段/错基金引用及稳定链接白名单有回归；DST测试使用固定研究无关名单，保留实际评级未来日期门禁。
+
+主要变更：CSV/评级输入与源快照、quality_pool_policy.json/标准生成器、QUALITY_POOL_POLICY/UPDATE、QualityListInfo/App/dataValidation、数据层配置/质量财务接入/ETF快照、各人工研究入口及本期docs/reviews。JSON兼容可选评级、日期、标准元数据及基金快照引用；不提升行情schema、不更改金融比较/箱体公式或复权口径；当前PE在历史不足时独立保留，比较仍null。真实行情不写回安全占位。
+
+发布授权：用户本轮明确要求改后部署。实际发布、版本及线上验证以随后发布记录为准；当前研究限制如上，文案未核实的具体金额/增长率未冒称已核实事实。
+
 ## CR-057 / CR-058 已发布并线上验证（2026-12-09）
 
 功能提交ff1be36bd06950d1a746ee55e6078075761e9360已push；[Actions48378639597](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/48378639597) prepare、checks/regression、build和deploy全部成功。195 Python、4 Node、145 Chromium及lint/build通过。本段覆盖此前“未部署”本地记录。

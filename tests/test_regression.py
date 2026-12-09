@@ -61,7 +61,7 @@ class FormulaBoundaryTests(unittest.TestCase):
     def test_new_york_dst_and_exclusive_end(self):
         for month, offset in ((1, "-05:00"), (9, "-04:00")):
             now = datetime(2026, month, 26, 22, 30, tzinfo=ZoneInfo("America/New_York"))
-            with patch("data_pipeline.config.get_new_york_now", return_value=now):
+            with patch("data_pipeline.config.get_new_york_now", return_value=now), patch("data_pipeline.config.load_watchlist", return_value=[WatchlistItem('X', 'Test', 'X', 'stock')]):
                 config = build_runtime_config()
             self.assertTrue(config.updated_at.endswith(offset))
             self.assertEqual(config.end_date, f"2026-{month:02d}-27")

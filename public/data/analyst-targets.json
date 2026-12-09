@@ -3944,17 +3944,6 @@
       "fetched_at": "2026-12-06T02:10-05:00"
     },
     {
-      "code": "ZTS",
-      "symbol": "ZTS",
-      "status": "available",
-      "low": 73.0,
-      "mean": 89.6923,
-      "high": 115.0,
-      "source_url": "https://finance.yahoo.com/quote/ZTS/analysis/",
-      "quoted_at": null,
-      "fetched_at": "2026-12-06T02:14-05:00"
-    },
-    {
       "code": "A",
       "symbol": "A",
       "status": "available",
@@ -3984,17 +3973,6 @@
       "mean": 514.34,
       "high": 599.0,
       "source_url": "https://finance.yahoo.com/quote/TT/analysis/",
-      "quoted_at": null,
-      "fetched_at": "2026-12-06T02:14-05:00"
-    },
-    {
-      "code": "GE",
-      "symbol": "GE",
-      "status": "available",
-      "low": 280.0,
-      "mean": 378.4286,
-      "high": 431.0,
-      "source_url": "https://finance.yahoo.com/quote/GE/analysis/",
       "quoted_at": null,
       "fetched_at": "2026-12-06T02:14-05:00"
     },
@@ -4131,17 +4109,6 @@
       "fetched_at": "2026-12-06T02:14-05:00"
     },
     {
-      "code": "MCO",
-      "symbol": "MCO",
-      "status": "available",
-      "low": 505.0,
-      "mean": 557.1363,
-      "high": 600.0,
-      "source_url": "https://finance.yahoo.com/quote/MCO/analysis/",
-      "quoted_at": null,
-      "fetched_at": "2026-12-06T02:10-05:00"
-    },
-    {
       "code": "ACN",
       "symbol": "ACN",
       "source_url": "https://finance.yahoo.com/quote/ACN/analysis/",
@@ -4195,17 +4162,6 @@
       "low": 78.0,
       "mean": 112.16667,
       "high": 125.0
-    },
-    {
-      "code": "CL",
-      "symbol": "CL",
-      "source_url": "https://finance.yahoo.com/quote/CL/analysis/",
-      "quoted_at": null,
-      "fetched_at": "2026-12-09T00:45-05:00",
-      "status": "available",
-      "low": 88.0,
-      "mean": 102.05,
-      "high": 112.0
     },
     {
       "code": "COST",
@@ -4428,17 +4384,6 @@
       "high": 320.0
     },
     {
-      "code": "SANM",
-      "symbol": "SANM",
-      "source_url": "https://finance.yahoo.com/quote/SANM/analysis/",
-      "quoted_at": null,
-      "fetched_at": "2026-12-09T00:45-05:00",
-      "status": "available",
-      "low": 210.0,
-      "mean": 250.0,
-      "high": 340.0
-    },
-    {
       "code": "SEIC",
       "symbol": "SEIC",
       "source_url": "https://finance.yahoo.com/quote/SEIC/analysis/",
@@ -4536,6 +4481,39 @@
       "low": 380.0,
       "mean": 423.72726,
       "high": 487.0
+    },
+    {
+      "code": "BRK.B",
+      "symbol": "BRK-B",
+      "low": 510.0,
+      "mean": 564.6667,
+      "high": 628.0,
+      "status": "available",
+      "quoted_at": null,
+      "source_url": "https://finance.yahoo.com/quote/BRK-B/analysis/",
+      "fetched_at": "2026-12-09T15:28-05:00"
+    },
+    {
+      "code": "GWW",
+      "symbol": "GWW",
+      "low": 1180.0,
+      "mean": 1473.4286,
+      "high": 1800.0,
+      "status": "available",
+      "quoted_at": null,
+      "source_url": "https://finance.yahoo.com/quote/GWW/analysis/",
+      "fetched_at": "2026-12-09T15:28-05:00"
+    },
+    {
+      "code": "TSLA",
+      "symbol": "TSLA",
+      "low": 128.11,
+      "mean": 409.7393,
+      "high": 600.0,
+      "status": "available",
+      "quoted_at": null,
+      "source_url": "https://finance.yahoo.com/quote/TSLA/analysis/",
+      "fetched_at": "2026-12-09T15:28-05:00"
     }
   ]
 }

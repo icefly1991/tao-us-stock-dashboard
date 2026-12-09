@@ -1,0 +1,648 @@
+{
+  "research_date": "2026-12-09",
+  "note": "新增6只实际抓取；原94只金融输入日期与数值保留，评级更新不续期金融研究。",
+  "rows": [
+    {
+      "code": "BRK.B",
+      "symbol": "BRK-B",
+      "inputs": {
+        "code": "BRK.B",
+        "symbol": "BRK-B",
+        "reviewed_at": "2026-12-09",
+        "eps_usd": 35.8,
+        "reference_price_usd": 569.155,
+        "reference_market_cap_usd": 1209180880896,
+        "annual_pe": [
+          {
+            "year": 2025,
+            "value": 16.2,
+            "period_end": "2025-12-31"
+          },
+          {
+            "year": 2024,
+            "value": 10.99,
+            "period_end": "2024-12-31"
+          },
+          {
+            "year": 2023,
+            "value": 8.07,
+            "period_end": "2023-12-31"
+          },
+          {
+            "year": 2022,
+            "value": null,
+            "period_end": "2022-12-31"
+          },
+          {
+            "year": 2021,
+            "value": 7.44,
+            "period_end": "2021-12-31"
+          }
+        ],
+        "annual_cashflow": [
+          {
+            "year": 2025,
+            "fcf_m": 25042.0,
+            "period_end": "2025-12-31"
+          },
+          {
+            "year": 2024,
+            "fcf_m": 11616.0,
+            "period_end": "2024-12-31"
+          },
+          {
+            "year": 2023,
+            "fcf_m": 29787.0,
+            "period_end": "2023-12-31"
+          },
+          {
+            "year": 2022,
+            "fcf_m": 21886.0,
+            "period_end": "2022-12-31"
+          },
+          {
+            "year": 2021,
+            "fcf_m": 26151.0,
+            "period_end": "2021-12-31"
+          }
+        ],
+        "cashflow_currency": "USD",
+        "usd_per_local": 1,
+        "cashflow_method": "not_applicable_financial",
+        "notes": [
+          "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。",
+          "伯克希尔B类使用BRK-B查询；A类1股具有1500股B类经济权益，票权不同。GAAP净利润包含投资未实现盈亏，PE不是经营利润倍数。保险/综合企业资金不可套工业FCF收益率。"
+        ],
+        "sources": [
+          {
+            "title": "StockAnalysis年度PE表",
+            "url": "https://stockanalysis.com/stocks/brk-b/financials/ratios/"
+          },
+          {
+            "title": "StockAnalysis年度现金流表",
+            "url": "https://stockanalysis.com/stocks/brk-b/financials/cash-flow-statement/"
+          },
+          {
+            "title": "Yahoo EPS及上市经济股权市值快照",
+            "url": "https://finance.yahoo.com/quote/BRK-B/key-statistics/"
+          },
+          {
+            "title": "伯克希尔官方A/B股经济权益说明",
+            "url": "https://www.berkshirehathaway.com/compab.pdf"
+          }
+        ]
+      },
+      "source_sha256": {
+        "ratios": "c1d1c06d6782c6df4d9c1d908458d0bd2baf4253021212685489c0f8fbf7815a",
+        "cashflow": "b6721f4475790632a17a6c3d82ec432099933668f43035d435f9c04471d36834"
+      },
+      "info_fields": {
+        "longName": "Berkshire Hathaway Inc.",
+        "currency": "USD",
+        "financialCurrency": "USD",
+        "country": "United States",
+        "industry": "Insurance - Diversified",
+        "sector": "Financial Services",
+        "trailingPE": 15.898186,
+        "trailingEps": 35.8,
+        "regularMarketPrice": 569.155,
+        "marketCap": 1209180880896,
+        "sharesOutstanding": 1403805594,
+        "totalDebt": 130783002624,
+        "totalCash": 377434996736
+      },
+      "fetched_at": "2026-12-09T15:28-05:00"
+    },
+    {
+      "code": "GWW",
+      "symbol": "GWW",
+      "inputs": {
+        "code": "GWW",
+        "symbol": "GWW",
+        "reviewed_at": "2026-12-09",
+        "eps_usd": 45.51,
+        "reference_price_usd": 1449.2125,
+        "reference_market_cap_usd": 67843649536,
+        "annual_pe": [
+          {
+            "year": 2025,
+            "value": 28.12,
+            "period_end": "2025-12-31"
+          },
+          {
+            "year": 2024,
+            "value": 26.89,
+            "period_end": "2024-12-31"
+          },
+          {
+            "year": 2023,
+            "value": 22.49,
+            "period_end": "2023-12-31"
+          },
+          {
+            "year": 2022,
+            "value": 18.17,
+            "period_end": "2022-12-31"
+          },
+          {
+            "year": 2021,
+            "value": 25.6,
+            "period_end": "2021-12-31"
+          }
+        ],
+        "annual_cashflow": [
+          {
+            "year": 2025,
+            "fcf_m": 1331.0,
+            "period_end": "2025-12-31"
+          },
+          {
+            "year": 2024,
+            "fcf_m": 1570.0,
+            "period_end": "2024-12-31"
+          },
+          {
+            "year": 2023,
+            "fcf_m": 1586.0,
+            "period_end": "2023-12-31"
+          },
+          {
+            "year": 2022,
+            "fcf_m": 1077.0,
+            "period_end": "2022-12-31"
+          },
+          {
+            "year": 2021,
+            "fcf_m": 682.0,
+            "period_end": "2021-12-31"
+          }
+        ],
+        "cashflow_currency": "USD",
+        "usd_per_local": 1,
+        "cashflow_method": "median_reported_fcf",
+        "notes": [
+          "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。"
+        ],
+        "sources": [
+          {
+            "title": "StockAnalysis年度PE表",
+            "url": "https://stockanalysis.com/stocks/gww/financials/ratios/"
+          },
+          {
+            "title": "StockAnalysis年度现金流表",
+            "url": "https://stockanalysis.com/stocks/gww/financials/cash-flow-statement/"
+          },
+          {
+            "title": "Yahoo EPS及上市经济股权市值快照",
+            "url": "https://finance.yahoo.com/quote/GWW/key-statistics/"
+          }
+        ]
+      },
+      "source_sha256": {
+        "ratios": "bdfd22dc8a0d3139c79f994de4f2965e51a65d658b9b710580b1431320f9dc40",
+        "cashflow": "f7f3dca62973a80417f9aead3651b3b3fc331eb93afa305013add5ae35971e61"
+      },
+      "info_fields": {
+        "longName": "W.W. Grainger, Inc.",
+        "currency": "USD",
+        "financialCurrency": "USD",
+        "country": "United States",
+        "industry": "Industrial Distribution",
+        "sector": "Industrials",
+        "trailingPE": 31.843826,
+        "trailingEps": 45.51,
+        "regularMarketPrice": 1449.2125,
+        "marketCap": 67843649536,
+        "sharesOutstanding": 46814148,
+        "totalDebt": 3068000000,
+        "totalCash": 768000000
+      },
+      "fetched_at": "2026-12-09T15:28-05:00"
+    },
+    {
+      "code": "HOOD",
+      "symbol": "HOOD",
+      "inputs": {
+        "code": "HOOD",
+        "symbol": "HOOD",
+        "reviewed_at": "2026-12-09",
+        "eps_usd": 2.18,
+        "reference_price_usd": 72.4,
+        "reference_market_cap_usd": 65195569152,
+        "annual_pe": [
+          {
+            "year": 2025,
+            "value": 54.01,
+            "period_end": "2025-12-31"
+          },
+          {
+            "year": 2024,
+            "value": 23.34,
+            "period_end": "2024-12-31"
+          },
+          {
+            "year": 2023,
+            "value": null,
+            "period_end": "2023-12-31"
+          },
+          {
+            "year": 2022,
+            "value": null,
+            "period_end": "2022-12-31"
+          },
+          {
+            "year": 2021,
+            "value": null,
+            "period_end": "2021-12-31"
+          }
+        ],
+        "annual_cashflow": [
+          {
+            "year": 2025,
+            "fcf_m": 1623.0,
+            "period_end": "2025-12-31"
+          },
+          {
+            "year": 2024,
+            "fcf_m": -170.0,
+            "period_end": "2024-12-31"
+          },
+          {
+            "year": 2023,
+            "fcf_m": 1179.0,
+            "period_end": "2023-12-31"
+          },
+          {
+            "year": 2022,
+            "fcf_m": -880.0,
+            "period_end": "2022-12-31"
+          },
+          {
+            "year": 2021,
+            "fcf_m": -948.0,
+            "period_end": "2021-12-31"
+          }
+        ],
+        "cashflow_currency": "USD",
+        "usd_per_local": 1,
+        "cashflow_method": "not_applicable_financial",
+        "notes": [
+          "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。",
+          "券商客户现金、结算及监管资本不能视为普通股可分配现金，工业FCF收益率不适用。"
+        ],
+        "sources": [
+          {
+            "title": "StockAnalysis年度PE表",
+            "url": "https://stockanalysis.com/stocks/hood/financials/ratios/"
+          },
+          {
+            "title": "StockAnalysis年度现金流表",
+            "url": "https://stockanalysis.com/stocks/hood/financials/cash-flow-statement/"
+          },
+          {
+            "title": "Yahoo EPS及上市经济股权市值快照",
+            "url": "https://finance.yahoo.com/quote/HOOD/key-statistics/"
+          }
+        ]
+      },
+      "source_sha256": {
+        "ratios": "07c88e344013f1678b7ff8fe6332e3425651b42ef14b8335ef1b78f3b26a42d4",
+        "cashflow": "ede634c2d3589e93e22e53c4cdf755cdf967919658e825c63052c8954c893ea8"
+      },
+      "info_fields": {
+        "longName": "Robinhood Markets, Inc.",
+        "currency": "USD",
+        "financialCurrency": "USD",
+        "country": "United States",
+        "industry": "Capital Markets",
+        "sector": "Financial Services",
+        "trailingPE": 33.21101,
+        "trailingEps": 2.18,
+        "regularMarketPrice": 72.4,
+        "marketCap": 65195569152,
+        "sharesOutstanding": 793425151,
+        "totalDebt": 22552000512,
+        "totalCash": 24828999680
+      },
+      "fetched_at": "2026-12-09T15:28-05:00"
+    },
+    {
+      "code": "MU",
+      "symbol": "MU",
+      "inputs": {
+        "code": "MU",
+        "symbol": "MU",
+        "reviewed_at": "2026-12-09",
+        "eps_usd": 72.91,
+        "reference_price_usd": 714.46,
+        "reference_market_cap_usd": 810865197056,
+        "annual_pe": [
+          {
+            "year": 2026,
+            "value": 12.74,
+            "period_end": "2026-09-03"
+          },
+          {
+            "year": 2025,
+            "value": 15.99,
+            "period_end": "2025-08-28"
+          },
+          {
+            "year": 2024,
+            "value": 136.21,
+            "period_end": "2024-08-29"
+          },
+          {
+            "year": 2023,
+            "value": null,
+            "period_end": "2023-08-31"
+          },
+          {
+            "year": 2022,
+            "value": 7.28,
+            "period_end": "2022-09-01"
+          }
+        ],
+        "annual_cashflow": [
+          {
+            "year": 2026,
+            "fcf_m": 58963.0,
+            "period_end": "2026-09-03"
+          },
+          {
+            "year": 2025,
+            "fcf_m": 1668.0,
+            "period_end": "2025-08-28"
+          },
+          {
+            "year": 2024,
+            "fcf_m": 121.0,
+            "period_end": "2024-08-29"
+          },
+          {
+            "year": 2023,
+            "fcf_m": -6117.0,
+            "period_end": "2023-08-31"
+          },
+          {
+            "year": 2022,
+            "fcf_m": 3114.0,
+            "period_end": "2022-09-01"
+          }
+        ],
+        "cashflow_currency": "USD",
+        "usd_per_local": 1,
+        "cashflow_method": "median_reported_fcf",
+        "notes": [
+          "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。"
+        ],
+        "sources": [
+          {
+            "title": "StockAnalysis年度PE表",
+            "url": "https://stockanalysis.com/stocks/mu/financials/ratios/"
+          },
+          {
+            "title": "StockAnalysis年度现金流表",
+            "url": "https://stockanalysis.com/stocks/mu/financials/cash-flow-statement/"
+          },
+          {
+            "title": "Yahoo EPS及上市经济股权市值快照",
+            "url": "https://finance.yahoo.com/quote/MU/key-statistics/"
+          }
+        ]
+      },
+      "source_sha256": {
+        "ratios": "1479aea059c1e5e63a83b3d6baa5dfcf8183fdbb741eb8b8078515599b1376e0",
+        "cashflow": "373b22d3c1abd857542c4a57db847e1997f6f7f3dbd9005d1a1c2abec51df792"
+      },
+      "info_fields": {
+        "longName": "Micron Technology, Inc.",
+        "currency": "USD",
+        "financialCurrency": "USD",
+        "country": "United States",
+        "industry": "Semiconductors",
+        "sector": "Technology",
+        "trailingPE": 9.799204,
+        "trailingEps": 72.91,
+        "regularMarketPrice": 714.46,
+        "marketCap": 810865197056,
+        "sharesOutstanding": 1134934313,
+        "totalDebt": 5178999808,
+        "totalCash": 43434000384
+      },
+      "fetched_at": "2026-12-09T15:28-05:00"
+    },
+    {
+      "code": "NVDA",
+      "symbol": "NVDA",
+      "inputs": {
+        "code": "NVDA",
+        "symbol": "NVDA",
+        "reviewed_at": "2026-12-09",
+        "eps_usd": 9.24,
+        "reference_price_usd": 129.8001,
+        "reference_market_cap_usd": 3134282792960,
+        "annual_pe": [
+          {
+            "year": 2026,
+            "value": 37.98,
+            "period_end": "2026-01-25"
+          },
+          {
+            "year": 2025,
+            "value": 47.93,
+            "period_end": "2025-01-26"
+          },
+          {
+            "year": 2024,
+            "value": 50.65,
+            "period_end": "2024-01-28"
+          },
+          {
+            "year": 2023,
+            "value": 114.74,
+            "period_end": "2023-01-29"
+          },
+          {
+            "year": 2022,
+            "value": 58.55,
+            "period_end": "2022-01-30"
+          }
+        ],
+        "annual_cashflow": [
+          {
+            "year": 2026,
+            "fcf_m": 96676.0,
+            "period_end": "2026-01-25"
+          },
+          {
+            "year": 2025,
+            "fcf_m": 60853.0,
+            "period_end": "2025-01-26"
+          },
+          {
+            "year": 2024,
+            "fcf_m": 27021.0,
+            "period_end": "2024-01-28"
+          },
+          {
+            "year": 2023,
+            "fcf_m": 3808.0,
+            "period_end": "2023-01-29"
+          },
+          {
+            "year": 2022,
+            "fcf_m": 8132.0,
+            "period_end": "2022-01-30"
+          }
+        ],
+        "cashflow_currency": "USD",
+        "usd_per_local": 1,
+        "cashflow_method": "median_reported_fcf",
+        "notes": [
+          "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。"
+        ],
+        "sources": [
+          {
+            "title": "StockAnalysis年度PE表",
+            "url": "https://stockanalysis.com/stocks/nvda/financials/ratios/"
+          },
+          {
+            "title": "StockAnalysis年度现金流表",
+            "url": "https://stockanalysis.com/stocks/nvda/financials/cash-flow-statement/"
+          },
+          {
+            "title": "Yahoo EPS及上市经济股权市值快照",
+            "url": "https://finance.yahoo.com/quote/NVDA/key-statistics/"
+          }
+        ]
+      },
+      "source_sha256": {
+        "ratios": "fb0464cad1528c95a3b132cd219b418b87eaa5a86242dba58e300497a5bc94e2",
+        "cashflow": "ee5ac1f3d73a4ecfa63635d2ef914e1a46a48e4da32a9824d8a47902b74917b1"
+      },
+      "info_fields": {
+        "longName": "NVIDIA Corporation",
+        "currency": "USD",
+        "financialCurrency": "USD",
+        "country": "United States",
+        "industry": "Semiconductors",
+        "sector": "Technology",
+        "trailingPE": 14.047629,
+        "trailingEps": 9.24,
+        "regularMarketPrice": 129.8001,
+        "marketCap": 3134282792960,
+        "sharesOutstanding": 24147000000,
+        "totalDebt": 38148001792,
+        "totalCash": 97731002368
+      },
+      "fetched_at": "2026-12-09T15:28-05:00"
+    },
+    {
+      "code": "TSLA",
+      "symbol": "TSLA",
+      "inputs": {
+        "code": "TSLA",
+        "symbol": "TSLA",
+        "reviewed_at": "2026-12-09",
+        "eps_usd": 0.9,
+        "reference_price_usd": 349.1439,
+        "reference_market_cap_usd": 1380081336320,
+        "annual_pe": [
+          {
+            "year": 2025,
+            "value": 394.22,
+            "period_end": "2025-12-31"
+          },
+          {
+            "year": 2024,
+            "value": 181.82,
+            "period_end": "2024-12-31"
+          },
+          {
+            "year": 2023,
+            "value": 52.66,
+            "period_end": "2023-12-31"
+          },
+          {
+            "year": 2022,
+            "value": 30.91,
+            "period_end": "2022-12-31"
+          },
+          {
+            "year": 2021,
+            "value": 192.54,
+            "period_end": "2021-12-31"
+          }
+        ],
+        "annual_cashflow": [
+          {
+            "year": 2025,
+            "fcf_m": 6220.0,
+            "period_end": "2025-12-31"
+          },
+          {
+            "year": 2024,
+            "fcf_m": 3581.0,
+            "period_end": "2024-12-31"
+          },
+          {
+            "year": 2023,
+            "fcf_m": 4357.0,
+            "period_end": "2023-12-31"
+          },
+          {
+            "year": 2022,
+            "fcf_m": 7561.0,
+            "period_end": "2022-12-31"
+          },
+          {
+            "year": 2021,
+            "fcf_m": 4983.0,
+            "period_end": "2021-12-31"
+          }
+        ],
+        "cashflow_currency": "USD",
+        "usd_per_local": 1,
+        "cashflow_method": "median_reported_fcf",
+        "notes": [
+          "标准FCF为经营现金流减资本开支，未扣股权薪酬和并购款；历史中位数是初筛近似，不是可分配FCFE或未来指引。"
+        ],
+        "sources": [
+          {
+            "title": "StockAnalysis年度PE表",
+            "url": "https://stockanalysis.com/stocks/tsla/financials/ratios/"
+          },
+          {
+            "title": "StockAnalysis年度现金流表",
+            "url": "https://stockanalysis.com/stocks/tsla/financials/cash-flow-statement/"
+          },
+          {
+            "title": "Yahoo EPS及上市经济股权市值快照",
+            "url": "https://finance.yahoo.com/quote/TSLA/key-statistics/"
+          }
+        ]
+      },
+      "source_sha256": {
+        "ratios": "890f93f097da229d4bc88900ce698ec5bb41e23b52afd257937285bf0a0d4eb2",
+        "cashflow": "2a5b4fd1f66eb1bec11e8973e58fee081823f1a9e95b398d5bcf4ffbfd519eec"
+      },
+      "info_fields": {
+        "longName": "Tesla, Inc.",
+        "currency": "USD",
+        "financialCurrency": "USD",
+        "country": "United States",
+        "industry": "Auto Manufacturers",
+        "sector": "Consumer Cyclical",
+        "trailingPE": 387.93765,
+        "trailingEps": 0.9,
+        "regularMarketPrice": 349.1439,
+        "marketCap": 1380081336320,
+        "sharesOutstanding": 3952757946,
+        "totalDebt": 16444999680,
+        "totalCash": 45447000064
+      },
+      "fetched_at": "2026-12-09T15:28-05:00"
+    }
+  ]
+}

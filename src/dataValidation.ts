@@ -27,6 +27,12 @@ export function validVolatility(value: unknown): boolean {
 
 function qualityValue(row: Record<string, unknown>): boolean {
   if (row.quality_class !== undefined && !['Q', 'R', 'C'].includes(String(row.quality_class))) return false
+  if (row.quality_rating !== undefined) {
+    if (!['S', 'A', 'B'].includes(String(row.quality_rating)) || row.quality_class !== undefined) return false
+    const day = row.quality_rating_reviewed_at
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+    if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0,10) !== day || day > today) return false
+  } else if (row.quality_rating_reviewed_at !== undefined) return false
   const keys = ['pe_vs_5y_median_pct', 'normalized_fcf_yield_pct', 'pessimistic_gap_pct']
   if (!keys.every(key => row[key] === undefined || nullable(row[key]))) return false
   const value = row.quality_value

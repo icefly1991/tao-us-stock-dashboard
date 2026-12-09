@@ -33,6 +33,8 @@ class WatchlistItem:
     sector_etf: str = ""
     quality: bool = False
     quality_class: str = ""
+    quality_rating: str = ""
+    quality_rating_reviewed_at: str = ""
 
 
 @dataclass(frozen=True)
@@ -89,6 +91,19 @@ def load_watchlist(path: Path) -> list[WatchlistItem]:
             status_note = (row.get("status_note") or "").strip()
             quality_value = (row.get("quality") or "").strip()
             quality_class = (row.get("quality_class") or "").strip()
+            quality_rating = (row.get("quality_rating") or "").strip()
+            rating_date = (row.get("quality_rating_reviewed_at") or "").strip()
+            if quality_rating not in {'', 'S', 'A', 'B'} or (quality_rating and quality_value != 'quality') or (quality_class and quality_rating):
+                raise RuntimeError(f"Invalid quality rating on row {row_number} in {path}")
+            if quality_rating:
+                try:
+                    valid_rating_date = date.fromisoformat(rating_date)
+                except ValueError as error:
+                    raise RuntimeError(f"Missing quality rating date on row {row_number} in {path}") from error
+                if valid_rating_date.isoformat() != rating_date or valid_rating_date > get_new_york_now().date():
+                    raise RuntimeError(f"Invalid quality rating date on row {row_number} in {path}")
+            elif rating_date:
+                raise RuntimeError(f"Unexpected quality rating date on row {row_number} in {path}")
             if quality_class not in {'', 'Q', 'R', 'C'} or (quality_class and quality_value != 'quality'):
                 raise RuntimeError(f"Invalid quality classification on row {row_number} in {path}")
             if quality_value not in {"", "quality"}:
@@ -122,6 +137,8 @@ def load_watchlist(path: Path) -> list[WatchlistItem]:
                     pool=pool_value == "tradingview",
                     quality=quality_value == "quality",
                     quality_class=quality_class,
+                    quality_rating=quality_rating,
+                    quality_rating_reviewed_at=rating_date,
                     sector_etf=(row.get("sector_etf") or "").strip(),
                 )
             )
