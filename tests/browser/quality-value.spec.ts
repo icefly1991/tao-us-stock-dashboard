@@ -27,18 +27,19 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/data/dashboard.json', route => route.fulfill({ json: data }))
 })
 
-test('价值三视图、两口径一致、数字排序、金融不适用及分类', async ({ page }) => {
+test('价值三列同时显示、两口径一致、数字排序、金融不适用及评级', async ({ page }) => {
   await page.goto('#/quality')
   for (const mode of ['复权价', '未复权价']) {
     await page.getByRole('button', { name: mode, exact: true }).click()
-    await page.getByRole('button', { name: 'PE相对5年中位数', exact: true }).click()
+    await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: 'PE相对5年中位数' })
     await expect(page.locator('[data-code]').first()).toHaveAttribute('data-code', 'AAA')
     await expect(page.locator('[data-code="AAA"] [data-label="PE相对5年中位数"]')).toContainText('+25.0%')
-    await page.getByRole('button', { name: '正常化FCF收益率', exact: true }).click()
+    await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: '正常化FCF收益率' })
     await expect(page.locator('[data-code="AAA"] [data-label="正常化FCF收益率"]')).toContainText('+4.0%')
     await expect(page.locator('[data-code="DDD"] [data-label="正常化FCF收益率"]')).toContainText('不适用')
     await expect(page.locator('[data-code]').first()).toHaveAttribute('data-code', 'AAA')
-    await page.getByRole('button', { name: '悲观合理价差', exact: true }).click()
+    await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: '悲观合理价差' })
+    await page.getByRole('button', { name: '切换排序方向' }).click()
     await expect(page.locator('[data-code]').first()).toHaveAttribute('data-code', 'DDD')
     await expect(page.locator('[data-code="AAA"] [data-label="悲观合理价差"]')).toContainText('$60.00')
     await expect(page.locator('[data-code="AAA"] [data-label="悲观合理价差"]')).toContainText('-40.0%')
@@ -52,8 +53,8 @@ test('价值三视图、两口径一致、数字排序、金融不适用及分�
 
 test('指标详情解释年度样本与假设，键盘关闭', async ({ page }) => {
   await page.goto('#/quality')
-  await page.getByRole('button', { name: 'PE相对5年中位数', exact: true }).click()
-  await page.getByRole('button', { name: 'AAA价值指标详情', exact: true }).click()
+  await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: 'PE相对5年中位数' })
+  await page.locator('[data-code="AAA"] [data-label="PE相对5年中位数"]').getByRole('button', { name: 'AAA价值指标详情', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'AAA价值指标详情' })
   await expect(dialog).toContainText('不是五年月度/每日中位数')
   await expect(dialog).toContainText('未扣股权薪酬与并购款')
@@ -68,7 +69,7 @@ for (const width of [320, 390, 768, 1024, 1279, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('#/quality')
     for (const metric of ['PE相对5年中位数', '正常化FCF收益率', '悲观合理价差']) {
-      await page.getByRole('button', { name: metric, exact: true }).click()
+      await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: metric })
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       const bounds = await page.locator('[data-code="AAA"]').evaluate(row => [...row.querySelectorAll('.metric-line-content')].map(cell => {
         const box = cell.getBoundingClientRect()
@@ -82,7 +83,7 @@ for (const width of [320, 390, 768, 1024, 1279, 1440, 1920]) {
 test('旧快照新指标不挪用其他值，坏数值不展示', async ({ page }) => {
   await page.route('**/data/dashboard.json', route => route.fulfill({ json: dashboard() }))
   await page.goto('#/quality')
-  await page.getByRole('button', { name: '正常化FCF收益率', exact: true }).click()
+  await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: '正常化FCF收益率' })
   await expect(page.locator('[data-code="AAA"] [data-label="正常化FCF收益率"]')).toContainText('待核实')
   const bad = dashboard()
   Object.assign(bad.adjustments.raw.rows[0], { quality_value: { current_pe: '10' } })
@@ -90,3 +91,37 @@ test('旧快照新指标不挪用其他值，坏数值不展示', async ({ page 
   await page.reload()
   await expect(page.getByRole('alert')).toContainText('行情暂不可用')
 })
+
+for (const width of [390, 1440]) {
+  test(`全部八项固定显示与逐项双向排序 ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto('#/quality')
+    await expect(page.locator('[aria-label="指标选项"]')).toHaveCount(0)
+    await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
+    const metrics = ['52周内进度', '距年线', '今年涨跌幅', '距52周高点', '距52周低点', 'PE相对5年中位数', '正常化FCF收益率', '悲观合理价差']
+    const row = page.locator('[data-code="AAA"]')
+    const labels = await row.locator(':scope > [data-label]').evaluateAll(cells => cells.map(cell => cell.getAttribute('data-label')))
+    for (const mode of ['复权价', '未复权价']) {
+      await page.getByRole('button', { name: mode, exact: true }).click()
+      for (const metric of metrics) {
+        await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: metric })
+        for (const direction of ['asc', 'desc']) {
+          const values = await page.locator('[data-code]').evaluateAll(rows => rows.map(row => row.getAttribute('data-sort-value')))
+          const numeric = values.filter(value => value !== 'missing').map(Number)
+          expect(numeric).toEqual([...numeric].sort((a, b) => direction === 'asc' ? a - b : b - a))
+          expect(values.slice(numeric.length).every(value => value === 'missing')).toBe(true)
+          for (const label of metrics) await expect(row.locator(`[data-label="${label}"]`)).toBeVisible()
+          expect(await row.locator(':scope > [data-label]').evaluateAll(cells => cells.map(cell => cell.getAttribute('data-label')))).toEqual(labels)
+          if (direction === 'asc') await page.getByRole('button', { name: '切换排序方向' }).click()
+        }
+      }
+    }
+    await row.getByRole('button', { name: '按52周内进度排序', exact: true }).click()
+    await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
+    await expect(page.getByRole('button', { name: '切换排序方向' })).toHaveText('升序 ↑')
+    await row.getByRole('button', { name: '按52周内进度排序', exact: true }).click()
+    await expect(page.getByRole('button', { name: '切换排序方向' })).toHaveText('降序 ↓')
+    await row.scrollIntoViewIfNeeded()
+    await page.screenshot({ path: `.cache/cr060-quality-${width}.png` })
+  })
+}

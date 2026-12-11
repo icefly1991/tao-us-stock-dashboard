@@ -1,3 +1,17 @@
+## CR-060 / UI-054 发布执行（2026-12-10）
+
+用户本轮明确授权“发布吧”。沿用2026-12-09已完成的本地验证，提交并推送main，由既有部署流程执行全回归、真实行情生成及Pages部署，完成后记录Actions及线上验收结果。没有改变部署门禁、数据口径或人工研究日期。
+
+## CR-060 / UI-054 本地实现与验证（2026-12-09，未发布）
+
+取消行情主表的指标切换选项；持仓/活跃五项趋势指标固定显示，质量页同时增加三项价值指标。排序仅影响行顺序，进入列表及分档仍默认52周内进度升序，缺失/停牌置后。质量页采用手机两栏、768px起四栏的带标签分组，字段名可双向排序，公共排序选择器覆盖全部排序字段。保留各项价值详情、52周高低价、since 11/20和两口径。
+
+变更文件：src/App.tsx、src/index.css、tests/browser相关回归，以及AGENTS、REQUIREMENTS、CHANGE_REQUESTS、COLUMN_RULES、CHANGELOG。本轮不改变金融计算、CSV成员/评级、研究日期或JSON契约；纯展示与交互修改，未刷新真实行情，线上数据日期与生产研究覆盖沿用CR-059记录。
+
+验证：Python 201项通过（Windows用 `.venv/Scripts/python.exe -X utf8 -m unittest discover -s tests -v`；未指定UTF-8时原有两项测试会按GBK误读中文JSON）；Node 4项通过；lint及build通过。Chrome全回归151项中148项首轮通过，3项箱体测试首次page.goto等待load超时，随后 `--last-failed --workers=1` 全部通过（3/3），最终失败清单为空。覆盖320/390/768/1024/1279/1440/1920px、双口径、五项/八项固定展示、每项双向排序、导航默认值、旧快照、缺值、金融不适用、停牌和单行数值边界。新增390/1440px八项同时可见、排序时字段集合恒定和字段名排序专项；桌面/手机截图人工检查通过，临时证据在.cache/cr060-quality-{390,1440}.png。
+
+环境说明：本机Playwright下载版Chromium不存在，使用已安装Chrome（PLAYWRIGHT_CHANNEL=chrome）验证。没有修改生产门禁或测试超时来规避加载问题。尚未commit/push/部署，线上仍为CR-059；质量页一次显示更多字段，单只标的纵向占用增加。
+
 ## CR-059 / RES-023 / DATA-045 / UI-053 已发布并线上验证（2026-12-09）
 
 功能提交83969f80a800ae88d729a1cd7d0e5df47242b0ca，Actions [48402518509](https://github.com/icefly1991/tao-us-stock-dashboard/actions/runs/48402518509) prepare、checks/regression、build及deploy全部成功；201 Python、4 Node、149 Chromium及lint/build通过。本段覆盖前述待部署记录。

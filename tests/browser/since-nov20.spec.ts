@@ -22,9 +22,9 @@ for (const route of ['watchlist', 'research', 'research/A', 'research/B', 'resea
     await expect(cell).toHaveText('+12.3%（$61.73）')
     await expect(page.locator('[data-code="ZZZ"] [data-label="since 11/20"]')).toHaveText('—')
     await expect(page.locator('[data-trading-status="suspended"] [data-label="since 11/20"]')).toHaveText('—')
-    await page.getByRole('button', { name: '按since 11/20排序', exact: true }).click()
+    await page.getByRole('combobox', { name: '排序字段' }).selectOption('since_20261120_pct')
     await expect(page.locator('.market-row[data-code]').first()).toHaveAttribute('data-code', 'BBB')
-    await page.getByRole('button', { name: '按since 11/20排序', exact: true }).click()
+    await page.getByRole('button', { name: '切换排序方向' }).click()
     await expect(page.locator('.market-row[data-code]').first()).toHaveAttribute('data-code', 'AAA')
     for (const width of [320, 390, 768, 1024, 1279, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 })
@@ -32,7 +32,7 @@ for (const route of ['watchlist', 'research', 'research/A', 'research/B', 'resea
         await page.getByRole('button', { name: mode, exact: true }).click()
         await expect(cell).toHaveText(mode === '复权价' ? '+12.3%（$61.73）' : '+12.3%（$123.45）')
         for (const tab of ['52周内进度', '距年线', '今年涨跌幅', '距52周高点', '距52周低点']) {
-          await page.getByRole('button', { name: tab, exact: true }).click()
+          await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: tab })
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
           const fits = await cell.evaluate(el => {
             const inner = el.querySelector('.metric-line-content')!.getBoundingClientRect()

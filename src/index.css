@@ -456,3 +456,23 @@ th, td { overflow-wrap:anywhere; }
  .ranking-section[data-since="true"] .market-row > [data-label]::before { content:attr(data-label); display:block; font-size:11px; color:#64748b; margin-bottom:8px; font-weight:500; }
  .ranking-section[data-since="true"] .financing-line { grid-template-columns:5.8em minmax(0,1fr); justify-items:stretch; }
 }
+
+/* UI-054 / CR-060: all applicable metrics remain visible while sorting. */
+.field-sort { display:none; }
+.ranking-section[data-quality="true"] .ranking-header-scroll { display:none; }
+.ranking-section[data-quality="true"] .market-row { grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px 24px; padding:24px 16px; text-align:center; font-size:13px; }
+.ranking-section[data-quality="true"] .market-row > :first-child { grid-column:1 / -1; text-align:left; }
+.ranking-section[data-quality="true"] .market-row > .stock-identity,
+.ranking-section[data-quality="true"] .market-row > .business-cell { grid-column:span 2; }
+.ranking-section[data-quality="true"] .market-row > .financing-cell,
+.ranking-section[data-quality="true"] .market-row > .price-research-cell { grid-column:span 2; }
+.ranking-section[data-quality="true"] .market-row > [data-label]::before { content:attr(data-label); display:block; font-size:11px; color:#64748b; margin-bottom:8px; font-weight:500; }
+.ranking-section[data-quality="true"] .field-sort { display:block; width:100%; color:#64748b; font-size:11px; margin-bottom:8px; cursor:pointer; }
+.ranking-section[data-quality="true"] .market-row > [data-label]:has(> .field-sort)::before { display:none; }
+@media(max-width:767px) {
+ .ranking-section[data-quality="true"] .market-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; padding:18px 10px; }
+ .ranking-section[data-quality="true"] .market-row > .stock-identity,
+ .ranking-section[data-quality="true"] .market-row > .business-cell,
+ .ranking-section[data-quality="true"] .market-row > .financing-cell,
+ .ranking-section[data-quality="true"] .market-row > .price-research-cell { grid-column:1 / -1; }
+}

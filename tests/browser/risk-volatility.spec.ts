@@ -28,11 +28,11 @@ test('日均波幅降序、缺失置后、切指标及导航恢复默认', async
   await expect(sort).toHaveAttribute('aria-pressed', 'true')
   expect(await page.locator('.market-row[data-code]').evaluateAll(rows => rows.map(row => row.getAttribute('data-code')))).toEqual(['BBB', 'CCC', 'AAA', 'DDD', 'ZZZ'])
   await expect(page.locator('[data-code="AAA"] .volatility-cell')).toHaveAttribute('title', /2026-06-25.*65/)
-  await page.getByRole('button', { name: '距年线', exact: true }).click()
+  await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: '距年线' })
   await expect(sort).toHaveAttribute('aria-pressed', 'false')
   await sort.click()
   await page.getByRole('link', { name: '活跃股观察列表', exact: true }).click()
-  await expect(page.getByRole('button', { name: '52周内进度', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
 })
 
 test('当前风险不混入已整改和历史记录，依据区分指控', async ({ page }) => {

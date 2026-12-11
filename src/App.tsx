@@ -27,16 +27,7 @@ import SectorEtf from './SectorEtf'
 import MetricLine from './MetricLine'
 import QualityValueCell from './QualityValueCell'
 
-const tabs: { id: MetricKey; label: string }[] = [
-  { id: 'position_52w_pct', label: '52周内进度' },
-  { id: 'distance_ma250_pct', label: '距年线' },
-  { id: 'ytd_return_pct', label: '今年涨跌幅' },
-  { id: 'distance_52w_high_pct', label: '距52周高点' },
-  { id: 'distance_52w_low_pct', label: '距52周低点' },
-  { id: 'pe_vs_5y_median_pct', label: 'PE相对5年中位数' },
-  { id: 'normalized_fcf_yield_pct', label: '正常化FCF收益率' },
-  { id: 'pessimistic_gap_pct', label: '悲观合理价差' },
-]
+const trendMetrics: MetricKey[] = ['distance_ma250_pct', 'ytd_return_pct', 'distance_52w_low_pct', 'distance_52w_high_pct']
 const qualityMetrics: MetricKey[] = ['pe_vs_5y_median_pct', 'normalized_fcf_yield_pct', 'pessimistic_gap_pct']
 
 const cards: { key: SummaryKey; label: string }[] = [
@@ -85,19 +76,6 @@ const formatMetric = (metric: MetricKey, value: MetricValue) =>
 const getMetricTextClass = (value: MetricValue) =>
   typeof value !== 'number' ? 'text-slate-400' : value > 0 ? 'text-emerald-700' : value < 0 ? 'text-rose-600' : 'text-slate-500'
 
-const getActiveMetricTextClass = (metric: MetricKey, value: MetricValue) =>
-  metric === 'position_52w_pct'
-    ? typeof value !== 'number'
-      ? 'text-slate-400'
-      : 'text-sky-700'
-    : getMetricTextClass(value)
-
-const getMetricBarWidth = (metric: MetricKey, value: MetricValue, maxMetric: number) => {
-  if (typeof value !== 'number') return 0
-  if (metric === 'position_52w_pct') return Math.min(Math.max(value, 0), 100)
-  return (Math.abs(value) / maxMetric) * 100
-}
-
 const formatPrice = (row: Row, value: MetricValue) => {
   if (typeof value !== 'number') return '—'
   const prefix = row.asset_type === 'stock' || row.asset_type === 'etf' ? '$' : ''
@@ -110,19 +88,13 @@ const rangePrice = (row: Row, metric: MetricKey) =>
     ? <small className="range-price">（{formatPrice(row, metric === 'distance_52w_high_pct' ? row.high_52w : row.low_52w)}）</small>
     : null
 
-const getActiveMetricCellClass = (metric: MetricKey, activeMetric: MetricKey) =>
-  metric === activeMetric
-    ? 'metric-bubble mx-auto w-[84%] rounded-[1.1rem] border border-sky-100/90 bg-[linear-gradient(180deg,rgba(249,252,255,0.98),rgba(242,248,252,0.94))] px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_8px_24px_rgba(15,23,42,0.06)]'
-    : 'w-full px-2 py-2'
-
 function App() {
   const [data, setData] = useState<DashboardData | null>(null)
   const [adjustment, setAdjustment] = useState<AdjustmentKey>('adjusted')
-  const [tab, setTab] = useState<MetricKey>('position_52w_pct')
   const [sort, setSort] = useState<SortOrder>({ key: 'position_52w_pct', direction: 'asc' })
   const volatilitySort = sort.key === 'volatility_3m'
   const toggleSort = (key: SortKey) => setSort(current => ({ key, direction: current.key === key && current.direction === 'asc' ? 'desc' : 'asc' }))
-  const toggleVolatilitySort = () => setSort(current => current.key === 'volatility_3m' ? { key: tab, direction: 'asc' } : { key: 'volatility_3m', direction: 'desc' })
+  const toggleVolatilitySort = () => setSort(current => current.key === 'volatility_3m' ? { key: 'position_52w_pct', direction: 'asc' } : { key: 'volatility_3m', direction: 'desc' })
   const sortHeading = (key: SortKey, label = sortLabels[key]) => <div className="sort-heading" role="columnheader" aria-sort={sort.key === key ? sort.direction === 'asc' ? 'ascending' : 'descending' : 'none'}>
     <button type="button" aria-label={`按${sortLabels[key]}排序`} onClick={() => toggleSort(key)}>{label}{sort.key === key ? sort.direction === 'asc' ? ' ↑' : ' ↓' : ' ↕'}</button>
   </div>
@@ -152,7 +124,6 @@ function App() {
   useEffect(() => {
     const navigate = () => {
       setCollectionId(getCollectionFromHash())
-      setTab('position_52w_pct')
       setSort({ key: 'position_52w_pct', direction: 'asc' })
       setGrade('all')
       setCategory('all')
@@ -215,17 +186,7 @@ function App() {
         : [],
     [current, collection, poolPage, qualityPage, qualityRating, grade, category, poolReview.data, sort, governance.data, riskFilter, financingRows, financing.error, financingFilter],
   )
-  const maxMetric = useMemo(
-    () => Math.max(...rows.map((row) => Math.abs(row[tab] ?? 0)), 1),
-    [rows, tab],
-  )
-  const contextMetrics: MetricKey[] = tab === 'distance_ma250_pct'
-    ? ['ytd_return_pct', 'distance_52w_high_pct']
-    : tab === 'ytd_return_pct'
-      ? ['distance_ma250_pct', 'distance_52w_high_pct']
-      : tab === 'position_52w_pct'
-        ? ['distance_ma250_pct', 'ytd_return_pct', 'distance_52w_low_pct', 'distance_52w_high_pct']
-        : ['distance_ma250_pct', 'ytd_return_pct']
+  const contextMetrics = [...trendMetrics, ...(qualityPage ? qualityMetrics : [])]
 
   if (pausedPool) return <StateView text="高风险研究暂时隐藏，名单及历史资料已保留。" />
   if (collectionId === 'quality-boxes') return <BoxScreener key="quality-boxes" quality financing={financing} />
@@ -284,7 +245,7 @@ function App() {
           </div>
         </motion.section>
 
-        <section data-holdings={!researchPage} data-since={!poolPage} data-pool={poolPage} data-position-view={tab === 'position_52w_pct'} data-range-active={tab === 'distance_52w_high_pct' || tab === 'distance_52w_low_pct'} data-range-context={contextMetrics.filter(metric => metric === 'distance_52w_high_pct' || metric === 'distance_52w_low_pct').length} className="ranking-section rounded-[2rem] border border-white/80 bg-white/80 p-3 shadow-[0_24px_60px_rgba(15,23,42,0.05)] sm:p-6">
+        <section data-all-metrics="true" data-quality={qualityPage} data-holdings={!researchPage} data-since={!poolPage} data-pool={poolPage} data-position-view="true" data-range-active={false} data-range-context={contextMetrics.filter(metric => metric === 'distance_52w_high_pct' || metric === 'distance_52w_low_pct').length} className="ranking-section rounded-[2rem] border border-white/80 bg-white/80 p-3 shadow-[0_24px_60px_rgba(15,23,42,0.05)] sm:p-6">
           {poolPage && <PoolFilter review={poolReview.data} error={poolReview.error} value={grade} onChange={setGrade} category={category} onCategoryChange={setCategory} />}
           {missingCodes.length > 0 && (
             <div role="status" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -308,7 +269,7 @@ function App() {
             <summary>使用说明与选股标准</summary>
             <p>点击代码复制；悬停代码或点图标看 K 线，点 RSI 看走势。窄屏按字段分组展示，无需左右滑动。</p>
             <p>业务下方仅显示发行商官方持仓中已核实含有该股的行业/主题ETF；点击代码查看官方来源，日期为持仓截至日。持仓会变化，超过30天提示待复核；未找到证据不推定归属，也不以宽基ETF替代。</p>
-            <p>点击表头可切换升降序，窄屏使用排序选项；缺失与停牌始终置后。本月涨跌以上月最后一个交易日收盘价为基准；52周内进度是价格在52周高低区间的位置。</p>
+            <p>全部指标同时显示，默认按52周内进度升序；点击表头或字段名可切换升降序，也可使用排序选项；缺失与停牌始终置后。本月涨跌以上月最后一个交易日收盘价为基准；52周内进度是价格在52周高低区间的位置。</p>
             {!qualityPage && <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/LIST_REVIEW.md" target="_blank" rel="noreferrer">选股标准</a>}
             <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/METRIC_DEFINITIONS.md" target="_blank" rel="noreferrer">指标定义</a>
           </details>
@@ -318,16 +279,6 @@ function App() {
             <option value="all">全部 S / A / B</option><option value="S">S · 核心优质</option><option value="A">A · 成熟优质</option><option value="B">B · 重点复核</option>
           </select></label>}
           <div className="ranking-sticky" data-testid="ranking-sticky">
-            <div className="py-2" aria-label="指标选项">
-              <div className="flex flex-wrap gap-2">
-                {tabs.filter(item => qualityPage || !qualityMetrics.includes(item.id)).map((item) => (
-                  <button key={item.id} type="button" onClick={() => { setTab(item.id); setSort({ key: item.id, direction: item.id === 'normalized_fcf_yield_pct' || item.id === 'pessimistic_gap_pct' ? 'desc' : 'asc' }) }} aria-pressed={tab === item.id && !volatilitySort}
-                    className={`rounded-full border px-4 py-2 text-sm font-medium ${tab === item.id && !volatilitySort ? 'border-slate-400 bg-slate-100 text-slate-950' : 'border-slate-200 bg-white text-slate-600'}`}>
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
             <div className="border-b border-slate-200 px-2 py-3">
               <h2 className="text-lg font-semibold text-slate-950">{collection?.label ?? '自选'} · {sortLabels[sort.key]}榜单</h2>
               <p className="mt-1 text-xs text-slate-600">{adjustmentText[adjustment]} · {sort.direction === 'asc' ? '数值从小到大' : '数值从大到小'} · 缺失与停牌置后</p>
@@ -348,14 +299,14 @@ function App() {
                 <div className="target-column-heading" title="前三档为情景建议价；分析师低位为目标价参考"><b>建议价</b><span>乐观</span><span>保守</span><span>极端保守</span><span>分析师低位</span></div>
                 <div><button className="volatility-sort" aria-pressed={volatilitySort} onClick={toggleVolatilitySort} title="近三个自然月日均真实波幅百分比，含跳空；点击按波动从大到小排序">近3月日均波幅{volatilitySort ? ' ↓' : ' ↕'}</button></div>
                 <div title="日线Wilder RSI(14)与该股票自身年内百分位">RSI(14) / 年内分位</div>
-                {sortHeading(tab)}
+                {sortHeading('position_52w_pct')}
               </div>
             </div>
           </div>
           <div className="ranking-body-scroll" data-testid="table-scroll">
             <div className="market-body">
               {rows.map((row, index) => (
-                <div key={row.code} data-code={row.code} data-metric={row[tab] ?? 'missing'} data-sort-value={sortValue(row, sort.key) ?? 'missing'} className="market-grid market-row">
+                <div key={row.code} data-code={row.code} data-metric={row.position_52w_pct ?? 'missing'} data-sort-value={sortValue(row, sort.key) ?? 'missing'} className="market-grid market-row">
                   <div className="text-xs text-slate-400">{index + 1}</div>
                   <div className="stock-identity min-w-0 text-left">
                     <span title={row.name} className="block truncate font-medium text-slate-900">{row.name}</span>
@@ -371,17 +322,20 @@ function App() {
                   <div data-label="收盘价" className="font-medium text-slate-900">{formatPrice(row, row.close)}</div>
                   <div data-label="今日" className={getMetricTextClass(row.today_return_pct)}>{formatPct(row.today_return_pct)}</div>
                   <div data-label="本月涨跌幅" className={getMetricTextClass(row.month_return_pct)}>{formatPct(row.month_return_pct)}</div>
-                  {contextMetrics.map((metric) => <div key={metric} data-label={metricText[metric]} className={getMetricTextClass(row[metric])}>{metric === 'distance_52w_high_pct' || metric === 'distance_52w_low_pct' ? <MetricLine>{formatMetric(metric, row[metric])}{rangePrice(row, metric)}</MetricLine> : formatMetric(metric, row[metric])}</div>)}
+                  {contextMetrics.map((metric) => <div key={metric} data-label={metricText[metric]} className={getMetricTextClass(row[metric])}>
+                    {qualityPage && <button className="field-sort" onClick={() => toggleSort(metric)} aria-label={`按${metricText[metric]}排序`}>{metricText[metric]}{sort.key === metric ? sort.direction === 'asc' ? ' ↑' : ' ↓' : ' ↕'}</button>}
+                    {qualityMetrics.includes(metric) ? <QualityValueCell row={row} metric={metric} /> : metric === 'distance_52w_high_pct' || metric === 'distance_52w_low_pct' ? <MetricLine>{formatMetric(metric, row[metric])}{rangePrice(row, metric)}</MetricLine> : formatMetric(metric, row[metric])}
+                  </div>)}
                   {!poolPage && <div data-label="since 11/20" title="基准：2026-11-20收盘价" className={getMetricTextClass(row.since_20261120_pct)}><MetricLine>{formatPct(row.since_20261120_pct)}{typeof row.since_20261120_pct === 'number' && <small className="range-price">（{formatPrice(row, row.close_20261120)}）</small>}</MetricLine></div>}
                   <PriceResearchCell code={row.code} assetType={row.asset_type} valuation={valuationRows.get(row.code)?.symbol === row.symbol ? valuationRows.get(row.code) : undefined} valuationAvailable={!!valuations.data} rawClose={rawRows.get(row.code)?.close} comparison={rawRows.get(row.code)?.scenario_comparison} target={targetRows.get(row.code)?.symbol === row.symbol ? targetRows.get(row.code) : undefined} targetsLoaded={!!targets.snapshot} targetsError={targets.error} targetsDate={targetRows.get(row.code)?.fetched_at ?? targets.snapshot?.fetched_at} />
                   <div data-label="近3月日均波幅"><VolatilityCell value={row.volatility_3m} /></div>
                   <RsiCell key={`${row.code}/${adjustment}/${data.updated_at}`} rsi={row.rsi} stock={{ code: row.code, name: row.name, adjustment, updatedAt: data.updated_at }} />
-                  <div data-label={metricText[tab]}>
-                    <div className={getActiveMetricCellClass(tab, tab)}>
-                      {qualityMetrics.includes(tab) ? <QualityValueCell row={row} metric={tab} /> : <MetricLine className={getActiveMetricTextClass(tab, row[tab])}>{formatMetric(tab, row[tab])}{rangePrice(row, tab)}</MetricLine>}
+                  <div data-label="52周内进度">
+                    {qualityPage && <button className="field-sort" onClick={() => toggleSort('position_52w_pct')} aria-label="按52周内进度排序">52周内进度{sort.key === 'position_52w_pct' ? sort.direction === 'asc' ? ' ↑' : ' ↓' : ' ↕'}</button>}
+                    <div className="metric-bubble mx-auto w-full rounded-[1.1rem] border border-sky-100 bg-sky-50 px-3.5 py-3">
+                      <MetricLine className={typeof row.position_52w_pct === 'number' ? 'text-sky-700' : 'text-slate-400'}>{formatMetric('position_52w_pct', row.position_52w_pct)}</MetricLine>
                       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
-                        <div className={`h-full rounded-full ${tab === 'position_52w_pct' ? 'bg-sky-400' : (row[tab] ?? 0) >= 0 ? 'bg-emerald-400' : 'bg-rose-400'}`}
-                          style={{ width: `${getMetricBarWidth(tab, row[tab], maxMetric)}%` }} />
+                        <div className="h-full rounded-full bg-sky-400" style={{ width: `${Math.min(Math.max(row.position_52w_pct ?? 0, 0), 100)}%` }} />
                       </div>
                     </div>
                   </div>
@@ -399,7 +353,7 @@ function App() {
                     <GovernanceBadge row={governance.data?.rows.find(row => row.code === item.code)} reviewedAt={governance.data?.reviewed_at} />
                   </div>
                   <div data-label="业务/板块" className="business-cell"><span>{item.business || '—'}</span><SectorEtf code={item.sector_etf} symbol={item.symbol} assetType="stock" holding={item.sector_etf_holding} /></div><FinancingCell code={item.code} assetType="stock" row={financingFor(item.code, item.symbol)} error={financing.error} />{poolPage && <><FundamentalPhrases assessment={poolReview.data?.rows.find(row => row.code === item.code)} kind="highlights" /><FundamentalPhrases assessment={poolReview.data?.rows.find(row => row.code === item.code)} kind="risks" /></>}
-                  {['收盘价', '今日', '本月涨跌幅', ...contextMetrics.map(metric => metricText[metric]), ...(!poolPage ? ['since 11/20'] : []), '建议价', '近3月日均波幅', 'RSI(14) / 年内分位', metricText[tab]].map((label, column) => <div key={column} data-label={label}>—</div>)}
+                  {['收盘价', '今日', '本月涨跌幅', ...contextMetrics.map(metric => metricText[metric]), ...(!poolPage ? ['since 11/20'] : []), '建议价', '近3月日均波幅', 'RSI(14) / 年内分位', metricText.position_52w_pct].map((label, column) => <div key={column} data-label={label}>—</div>)}
                 </div>
               ))}
             </div>

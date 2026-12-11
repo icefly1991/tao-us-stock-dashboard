@@ -24,7 +24,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       for (const mode of ['复权价', '未复权价']) {
         await page.getByRole('button', { name: mode, exact: true }).click()
         for (const metric of ['距年线', '今年涨跌幅', '距52周高点', '距52周低点', '52周内进度']) {
-          await page.getByRole('button', { name: metric, exact: true }).click()
+          await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: metric })
           await expect(page.locator('.market-row').first()).toBeVisible()
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
           const scroll = page.getByTestId('table-scroll')

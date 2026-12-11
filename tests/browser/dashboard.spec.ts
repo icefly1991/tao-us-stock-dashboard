@@ -86,10 +86,10 @@ test('旧情景价退出主表，机构目标价不能填入建议价', async ({
 for (const route of ['watchlist', 'research', 'research/A', 'research/B', 'research/C']) {
   test(`默认进度与刷新 ${route}`, async ({ page }) => {
     await page.goto(`#/${route}`)
-    await expect(page.getByRole('button', { name: '52周内进度', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
     await expect(page.getByRole('button', { name: '复权价', exact: true })).toHaveAttribute('aria-pressed', 'true')
     await page.reload()
-    await expect(page.getByRole('button', { name: '52周内进度', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
     if (route === 'research/C') await expect(page.getByText('当前列表暂无可用行情。')).toBeVisible()
   })
 }
@@ -99,7 +99,7 @@ test('五指标两口径排序、缺失和停牌位置', async ({ page }) => {
   for (const [mode, order] of [['复权价', ['BBB', 'CCC', 'AAA', 'DDD', 'ZZZ']], ['未复权价', ['AAA', 'CCC', 'BBB', 'DDD', 'ZZZ']]] as const) {
     await page.getByRole('button', { name: mode, exact: true }).click()
     for (const metric of ['距年线', '今年涨跌幅', '距52周高点', '距52周低点', '52周内进度']) {
-      await page.getByRole('button', { name: metric, exact: true }).click()
+      await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: metric })
       await expect(page.locator('.market-row[data-code]')).toHaveCount(5)
       expect(await page.locator('.market-row[data-code]').evaluateAll(rows => rows.map(row => row.getAttribute('data-code')))).toEqual(order)
       await expect(page.locator('.market-row').last()).toHaveAttribute('data-trading-status', 'suspended')
@@ -187,9 +187,9 @@ for (const assetType of ['etf', 'index', 'crypto'] as const) test(`${assetType}�
 
 test('导航、分档和返回重置默认指标，不混入其它成员', async ({ page }) => {
   await page.goto('#/watchlist')
-  await page.getByRole('button', { name: '今年涨跌幅', exact: true }).click()
+  await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: '今年涨跌幅' })
   await page.getByRole('link', { name: '活跃股观察列表', exact: true }).click()
-  await expect(page.getByRole('button', { name: '52周内进度', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
   await expect(page.locator('.market-row')).toHaveCount(2)
   await page.getByRole('link', { name: /A 档/ }).click()
   await expect(page.locator('.market-row')).toHaveCount(1)
@@ -199,7 +199,7 @@ test('导航、分档和返回重置默认指标，不混入其它成员', async
   await page.getByRole('link', { name: '箱体观察', exact: true }).click()
   await expect(page.getByRole('heading', { name: '宽箱体形态识别' })).toBeVisible()
   await page.getByRole('link', { name: '持仓股', exact: true }).click()
-  await expect(page.getByRole('button', { name: '52周内进度', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
 })
 
 test('详细说明默认折叠，纽约生成时间不随浏览器时区变化', async ({ page }) => {

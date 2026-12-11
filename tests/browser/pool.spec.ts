@@ -67,7 +67,7 @@ test('旧摘要字段兼容，损坏来源不作有效研究', async ({ page }) 
 
 test('新池默认进度、基本面筛选与返回，不污染原列表', async ({ page }) => {
   await page.goto('#/pool')
-  await expect(page.getByRole('button', { name: '52周内进度', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
   await expect(page.locator('.market-row')).toHaveCount(3)
   await expect(page.locator('.list-review-notice')).toHaveCount(0)
   await page.getByLabel('基本面等级').selectOption('pressure')

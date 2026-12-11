@@ -23,7 +23,7 @@ test('高质量列表独立成员，报告仅在小标题，保留两口径五�
   for (const name of ['复权价', '未复权价']) {
     await page.getByRole('button', { name, exact: true }).click()
     for (const label of ['52周内进度', '距52周高点', '距52周低点', '距年线', '今年涨跌幅']) {
-      await page.getByRole('button', { name: label, exact: true }).click()
+      await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label })
       await expect(page.locator('[data-code]')).toHaveCount(2)
     }
   }

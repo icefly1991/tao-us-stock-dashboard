@@ -6,14 +6,14 @@ test('高低点价格随口径切换，背景列和主指标一致，仍按百�
   await page.goto('#/watchlist')
   for (const [mode, high, low] of [['复权价', '$62.75', '$40.13'], ['未复权价', '$125.5', '$80.25']]) {
     await page.getByRole('button', { name: mode, exact: true }).click()
-    await page.getByRole('button', { name: '52周内进度', exact: true }).click()
+    await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: '52周内进度' })
     for (const [label, price] of [['距52周高点', high], ['距52周低点', low]]) {
       const cell = page.locator(`[data-code="AAA"] [data-label="${label}"]`)
       await expect(cell.locator('.range-price')).toHaveText(`（${price}）`)
-      await page.getByRole('button', { name: label, exact: true }).click()
-      await expect(cell.locator('.metric-bubble .range-price')).toHaveText(`（${price}）`)
+      await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label })
+      await expect(cell.locator('.range-price')).toHaveText(`（${price}）`)
       await expect(page.locator('[data-code="DDD"] .range-price')).toHaveCount(0)
-      await page.getByRole('button', { name: '52周内进度', exact: true }).click()
+      await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: '52周内进度' })
     }
   }
 })
