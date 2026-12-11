@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/data/dashboard.json', route => route.fulfill({ json: data }))
 })
 
-test('价值三列同时显示、两口径一致、数字排序、金融不适用及评级', async ({ page }) => {
+test('价值两列同时显示、两口径一致、数字排序、金融不适用及评级', async ({ page }) => {
   await page.goto('#/quality')
   for (const mode of ['复权价', '未复权价']) {
     await page.getByRole('button', { name: mode, exact: true }).click()
@@ -38,11 +38,9 @@ test('价值三列同时显示、两口径一致、数字排序、金融不适�
     await expect(page.locator('[data-code="AAA"] [data-label="正常化FCF收益率"]')).toContainText('+4.0%')
     await expect(page.locator('[data-code="DDD"] [data-label="正常化FCF收益率"]')).toContainText('不适用')
     await expect(page.locator('[data-code]').first()).toHaveAttribute('data-code', 'AAA')
-    await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: '悲观合理价差' })
-    await page.getByRole('button', { name: '切换排序方向' }).click()
-    await expect(page.locator('[data-code]').first()).toHaveAttribute('data-code', 'DDD')
-    await expect(page.locator('[data-code="AAA"] [data-label="悲观合理价差"]')).toContainText('$60.00')
-    await expect(page.locator('[data-code="AAA"] [data-label="悲观合理价差"]')).toContainText('-40.0%')
+    await expect(page.locator('[data-label="悲观合理价差"]')).toHaveCount(0)
+    await expect(page.locator('option[value="pessimistic_gap_pct"]')).toHaveCount(0)
+    await expect(page.locator('[data-code="AAA"] .scenario-prices')).toBeVisible()
   }
   await page.getByRole('combobox', { name: '企业质量评级' }).selectOption('S')
   await expect(page.locator('[data-code]')).toHaveCount(1)
@@ -68,14 +66,15 @@ for (const width of [320, 390, 768, 1024, 1279, 1440, 1920]) {
   test(`价值指标边界 ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('#/quality')
-    for (const metric of ['PE相对5年中位数', '正常化FCF收益率', '悲观合理价差']) {
+    for (const metric of ['PE相对5年中位数', '正常化FCF收益率']) {
       await page.getByRole('combobox', { name: '排序字段' }).selectOption({ label: metric })
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
       const bounds = await page.locator('[data-code="AAA"]').evaluate(row => [...row.querySelectorAll('.metric-line-content')].map(cell => {
         const box = cell.getBoundingClientRect()
-        return { right: box.right, left: box.left, size: parseFloat(getComputedStyle(cell).fontSize), height: box.height }
+        const outer = cell.closest('.metric-line')!.getBoundingClientRect()
+        return { right: box.right, left: box.left, outerRight: outer.right, outerLeft: outer.left, size: parseFloat(getComputedStyle(cell).fontSize), height: box.height }
       }))
-      expect(bounds.every(b => b.left >= 0 && b.right <= width + 1 && b.size >= 10)).toBe(true)
+      expect(bounds.every(b => b.left >= b.outerLeft - 1 && b.right <= b.outerRight + 1 && b.size >= 10)).toBe(true)
     }
   })
 }
@@ -93,14 +92,17 @@ test('旧快照新指标不挪用其他值，坏数值不展示', async ({ page 
 })
 
 for (const width of [390, 1440]) {
-  test(`全部八项固定显示与逐项双向排序 ${width}`, async ({ page }) => {
+  test(`全部七项固定显示与逐项双向排序 ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto('#/quality')
     await expect(page.locator('[aria-label="指标选项"]')).toHaveCount(0)
     await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
-    const metrics = ['52周内进度', '距年线', '今年涨跌幅', '距52周高点', '距52周低点', 'PE相对5年中位数', '正常化FCF收益率', '悲观合理价差']
+    const metrics = ['52周内进度', '距年线', '今年涨跌幅', '距52周高点', '距52周低点', 'PE相对5年中位数', '正常化FCF收益率']
     const row = page.locator('[data-code="AAA"]')
     const labels = await row.locator(':scope > [data-label]').evaluateAll(cells => cells.map(cell => cell.getAttribute('data-label')))
+    expect(labels).toEqual(['业务/板块', '融资／稀释风险', '收盘价', '今日', '本月涨跌幅', '距年线', '今年涨跌幅', '距52周低点', '距52周高点', 'PE相对5年中位数', '正常化FCF收益率', 'since 11/20', '建议价 · 乐观 / 保守 / 极端保守 / 分析师低位', '近3月日均波幅', 'RSI(14) / 年内分位', '52周内进度'])
+    await expect(page.getByTestId('column-header').locator(':scope > div')).toHaveCount(18)
+
     for (const mode of ['复权价', '未复权价']) {
       await page.getByRole('button', { name: mode, exact: true }).click()
       for (const metric of metrics) {
@@ -116,12 +118,12 @@ for (const width of [390, 1440]) {
         }
       }
     }
-    await row.getByRole('button', { name: '按52周内进度排序', exact: true }).click()
+    await page.getByRole('button', { name: '按52周内进度排序', exact: true }).click()
     await expect(page.getByRole('combobox', { name: '排序字段' })).toHaveValue('position_52w_pct')
     await expect(page.getByRole('button', { name: '切换排序方向' })).toHaveText('升序 ↑')
-    await row.getByRole('button', { name: '按52周内进度排序', exact: true }).click()
+    await page.getByRole('button', { name: '按52周内进度排序', exact: true }).click()
     await expect(page.getByRole('button', { name: '切换排序方向' })).toHaveText('降序 ↓')
     await row.scrollIntoViewIfNeeded()
-    await page.screenshot({ path: `.cache/cr060-quality-${width}.png` })
+    await page.screenshot({ path: `.cache/cr061-quality-${width}.png` })
   })
 }

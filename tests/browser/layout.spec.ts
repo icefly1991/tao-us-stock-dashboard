@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { dashboard, boxes, seed, enablePoolForRegression } from './fixtures'
 
-for (const width of [320, 390, 768, 1024, 1440, 1920]) {
-  for (const route of ['watchlist', 'research', 'pool']) {
-    test(`所有字段无需横滑 ${route} ${width}`, async ({ page }) => {
+for (const width of [320, 390, 768, 1024, 1279, 1440, 1920]) {
+  for (const route of ['watchlist', 'research', 'quality', 'pool']) {
+    test(`每股紧凑单行与表头同步 ${route} ${width}`, async ({ page }) => {
       if (route === 'pool') await enablePoolForRegression(page)
       await page.setViewportSize({ width, height: 900 })
       await seed(page)
@@ -28,9 +28,29 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
           await expect(page.locator('.market-row').first()).toBeVisible()
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
           const scroll = page.getByTestId('table-scroll')
-          expect(await scroll.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
-          await scroll.evaluate(el => { el.scrollLeft = 500 })
-          expect(await scroll.evaluate(el => el.scrollLeft)).toBe(0)
+          if (route === 'pool') {
+            expect(await scroll.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+          } else {
+            if (width >= 1024) {
+              expect(await scroll.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+              await scroll.evaluate(el => { el.scrollLeft = 500 })
+              expect(await scroll.evaluate(el => el.scrollLeft)).toBe(0)
+            } else {
+              expect(await scroll.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true)
+              await scroll.evaluate(el => { el.scrollLeft = 500 })
+              await expect.poll(() => page.locator('.ranking-header-scroll').evaluate(el => el.scrollLeft)).toBe(500)
+              await page.locator('.ranking-header-scroll').evaluate(el => { el.scrollLeft = 300 })
+              await expect.poll(() => scroll.evaluate(el => el.scrollLeft)).toBe(300)
+              await scroll.evaluate(el => { el.scrollLeft = 0 })
+            }
+            expect(await page.locator('.market-row').evaluateAll(rows => rows.every(row => {
+              const rect = row.getBoundingClientRect()
+              return rect.height <= 170 && [...row.children].every(cell => {
+                const bounds = cell.getBoundingClientRect()
+                return bounds.top >= rect.top - 1 && bounds.bottom <= rect.bottom + 1
+              })
+            }))).toBe(true)
+          }
           // Check actual cells, including long labels and the final column; hiding overflow cannot pass.
           expect(await page.locator('.market-row').evaluateAll(rows => rows.flatMap(row => Array.from(row.children).flatMap(cell => {
             const box = cell.getBoundingClientRect(), parent = row.getBoundingClientRect()
@@ -40,9 +60,10 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
           expect(await page.locator('.market-row .metric-line').evaluateAll(values => values.every(el => {
             const inner = el.querySelector('.metric-line-content')!
             const bounds = el.getBoundingClientRect(), text = inner.getBoundingClientRect()
-            return text.height <= Number.parseFloat(getComputedStyle(el).lineHeight) + 1 && text.left >= bounds.left - 1 && text.right <= bounds.right + 1 && el.scrollWidth <= el.clientWidth + 1
+            const lines = innerWidth >= 1024 && innerWidth < 1400 && el.querySelector('.range-price') ? 2 : 1
+            return text.height <= Number.parseFloat(getComputedStyle(el).lineHeight) * lines + 1 && text.left >= bounds.left - 1 && text.right <= bounds.right + 1 && el.scrollWidth <= el.clientWidth + 1
           }))).toBe(true)
-          if (width < 1024 || route !== 'pool' && width < 1280) {
+          if (route === 'pool' && width < 1024) {
             await expect(page.getByTestId('column-header')).toBeHidden()
             await expect(page.locator('.market-row [data-label]').first()).toBeVisible()
           } else await expect(page.getByTestId('column-header')).toBeVisible()

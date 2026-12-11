@@ -457,22 +457,79 @@ th, td { overflow-wrap:anywhere; }
  .ranking-section[data-since="true"] .financing-line { grid-template-columns:5.8em minmax(0,1fr); justify-items:stretch; }
 }
 
-/* UI-054 / CR-060: all applicable metrics remain visible while sorting. */
-.field-sort { display:none; }
-.ranking-section[data-quality="true"] .ranking-header-scroll { display:none; }
-.ranking-section[data-quality="true"] .market-row { grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px 24px; padding:24px 16px; text-align:center; font-size:13px; }
-.ranking-section[data-quality="true"] .market-row > :first-child { grid-column:1 / -1; text-align:left; }
-.ranking-section[data-quality="true"] .market-row > .stock-identity,
-.ranking-section[data-quality="true"] .market-row > .business-cell { grid-column:span 2; }
-.ranking-section[data-quality="true"] .market-row > .financing-cell,
-.ranking-section[data-quality="true"] .market-row > .price-research-cell { grid-column:span 2; }
-.ranking-section[data-quality="true"] .market-row > [data-label]::before { content:attr(data-label); display:block; font-size:11px; color:#64748b; margin-bottom:8px; font-weight:500; }
-.ranking-section[data-quality="true"] .field-sort { display:block; width:100%; color:#64748b; font-size:11px; margin-bottom:8px; cursor:pointer; }
-.ranking-section[data-quality="true"] .market-row > [data-label]:has(> .field-sort)::before { display:none; }
-@media(max-width:767px) {
- .ranking-section[data-quality="true"] .market-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; padding:18px 10px; }
- .ranking-section[data-quality="true"] .market-row > .stock-identity,
- .ranking-section[data-quality="true"] .market-row > .business-cell,
- .ranking-section[data-quality="true"] .market-row > .financing-cell,
- .ranking-section[data-quality="true"] .market-row > .price-research-cell { grid-column:1 / -1; }
+/* UI-055 / CR-061: one compact row per stock at every viewport width. */
+.ranking-section[data-pool="false"] { --trend-columns:72px 82px 110px 110px; --quality-columns:; --row-width:1970px; }
+.ranking-section[data-quality="true"] { --quality-columns:110px 110px; --row-width:2200px; }
+.ranking-section[data-pool="false"] .ranking-header-scroll,
+.ranking-section[data-pool="false"] .ranking-body-scroll { display:block; overflow-x:auto; max-width:100%; overscroll-behavior-x:contain; scrollbar-width:auto; }
+.ranking-section[data-pool="false"] .ranking-header-scroll::-webkit-scrollbar { display:block; height:9px; }
+.ranking-section[data-pool="false"] .market-grid { width:max(100%,var(--row-width)); min-width:var(--row-width); grid-template-columns:24px 160px 140px 220px 70px 62px 72px var(--trend-columns) var(--quality-columns) 110px 260px 85px 112px minmax(94px,1fr); gap:5px; padding:6px 8px; text-align:center; font-size:12px; }
+.ranking-section[data-pool="false"] .market-header { display:grid; min-height:50px; font-size:11px; }
+.ranking-section[data-pool="false"] .market-row { min-height:88px; }
+.ranking-section[data-pool="false"] .market-row > * { grid-column:auto; }
+.ranking-section[data-pool="false"] .market-row > [data-label]::before { display:none; }
+.ranking-section[data-pool="false"] .market-row > :first-child { text-align:center; }
+.ranking-section[data-pool="false"] .market-grid > .stock-identity { position:sticky; left:0; z-index:2; background:inherit; text-align:left; padding-right:6px; box-shadow:8px 0 8px -9px #64748b; }
+.ranking-section[data-pool="false"] .market-grid > .business-cell { text-align:center; font-size:11px; }
+.ranking-section[data-pool="false"] .financing-block { padding:4px; font-size:10px; line-height:1.3; }
+.ranking-section[data-pool="false"] .financing-level { margin-bottom:2px; padding:1px 4px; }
+.ranking-section[data-pool="false"] .financing-line { grid-template-columns:5.8em minmax(0,1fr); gap:4px; margin:2px 0; text-align:left; justify-items:stretch; }
+.ranking-section[data-pool="false"] .financing-block small { margin-top:2px; line-height:1.2; }
+.ranking-section[data-pool="false"] .metric-bubble { min-height:0; padding:6px; border-radius:8px; }
+.ranking-section[data-pool="false"] .metric-bubble > .mt-2 { margin-top:4px; }
+.ranking-section[data-pool="false"] .metric-line { font-size:12px; }
+.ranking-section[data-pool="false"] .rsi-cell { padding:4px; }
+.ranking-section[data-pool="false"] .rsi-cell strong { font-size:14px; }
+.ranking-section[data-pool="false"] .rsi-state-label { display:inline; margin-left:4px; }
+.ranking-section[data-pool="false"] .scenario-prices { padding:5px 2px; }
+.ranking-section[data-pool="false"] .scenario-prices [data-scenario]::before { display:none; }
+.ranking-section[data-pool="false"] .scenario-prices .scenario-line strong { font-size:11px; }
+
+.ranking-section[data-pool="false"] .market-row > :is(:first-child,.stock-identity,.business-cell,.financing-cell,.price-research-cell) { grid-column:auto; }
+
+/* Desktop: every retained column fits on screen; never park columns offscreen. */
+@media(min-width:1024px) {
+ main:has(.ranking-section) { padding-inline:12px; }
+ .ranking-section[data-pool="false"] { padding-inline:12px; --quality-columns:; }
+ .ranking-section[data-quality="true"] { --quality-columns:minmax(50px,.85fr) minmax(50px,.85fr); }
+ .ranking-section[data-pool="false"] .market-grid { width:100%; min-width:0; grid-template-columns:16px minmax(90px,1fr) minmax(52px,.8fr) minmax(140px,1.5fr) minmax(55px,.65fr) minmax(34px,.55fr) minmax(42px,.65fr) minmax(34px,.55fr) minmax(42px,.65fr) repeat(2,minmax(100px,1.2fr)) var(--quality-columns) minmax(100px,1.2fr) minmax(216px,2.5fr) minmax(48px,.8fr) minmax(60px,.9fr) minmax(45px,.75fr); gap:2px; padding:6px 4px; font-size:11px; }
+ .ranking-section[data-pool="false"] .market-header { font-size:10px; }
+ .ranking-section[data-pool="false"] .market-grid > .stock-identity { position:static; padding-right:2px; box-shadow:none; }
+ .ranking-section[data-pool="false"] .stock-identity > span:first-child { white-space:normal; overflow:visible; text-overflow:clip; font-size:10px; line-height:1.2; }
+ .ranking-section[data-pool="false"] .financing-line { display:block; text-align:center; }
+ .ranking-section[data-pool="false"] .financing-line > span { margin-right:3px; }
+ .ranking-section[data-pool="false"] .metric-bubble { padding:4px 2px; }
+ .ranking-section[data-pool="false"] .rsi-cell strong { font-size:12px; }
+ .ranking-section[data-pool="false"] .rsi-cell small { font-size:10px; }
+ .ranking-section[data-pool="false"] .scenario-prices .scenario-line { padding:0 1px; }
+ .ranking-section[data-pool="false"] .scenario-prices .scenario-line strong { font-size:10px; }
+}
+
+/* Narrow laptops retain all columns in the same row. Price annotations use a
+   second line inside their own cells, without creating additional stock rows. */
+@media(min-width:1024px) and (max-width:1399px) {
+ .ranking-section[data-quality="true"] { --quality-columns:minmax(40px,.7fr) minmax(40px,.7fr); }
+ .ranking-section[data-pool="false"] .market-grid { grid-template-columns:18px minmax(90px,.9fr) minmax(40px,.7fr) minmax(140px,1.5fr) minmax(55px,.7fr) minmax(30px,.5fr) minmax(34px,.55fr) minmax(30px,.5fr) minmax(34px,.55fr) repeat(2,minmax(64px,1fr)) var(--quality-columns) minmax(64px,1fr) minmax(100px,1.4fr) minmax(40px,.65fr) minmax(54px,.85fr) minmax(40px,.65fr); }
+ .ranking-section[data-pool="false"] .metric-line:has(.range-price) .metric-line-content { display:flex; flex-direction:column; width:100%; align-items:center; }
+ .ranking-section[data-pool="false"] .scenario-prices,
+ .ranking-section[data-pool="false"] .target-column-heading { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 0; }
+ .ranking-section[data-pool="false"] .scenario-prices .scenario-line:nth-child(3) { border-left:0; }
+ .ranking-section[data-pool="false"] .metric-line { font-size:11px; }
+}
+
+@media(min-width:1024px) {
+ .ranking-section[data-pool="false"] .market-row > [data-label="收盘价"] { white-space:nowrap; font-size:10px; }
+ .ranking-section[data-pool="false"] .stock-identity button.group\/copy > span,
+ .ranking-section[data-pool="false"] .scenario-prices .scenario-line strong { white-space:nowrap; overflow-wrap:normal; }
+}
+@media(min-width:1024px) and (max-width:1099px) {
+ main:has(.ranking-section) { padding-inline:4px; }
+ .ranking-section[data-pool="false"] { padding-inline:4px; }
+ .ranking-section[data-pool="false"] .market-grid { gap:1px; }
+}
+
+@media(min-width:1024px) and (max-width:1099px) {
+ .ranking-section[data-quality="true"] { --quality-columns:minmax(43px,.7fr) minmax(40px,.7fr); }
+ .ranking-section[data-pool="false"] .market-grid { grid-template-columns:18px minmax(84px,.9fr) minmax(34px,.7fr) minmax(124px,1.5fr) minmax(55px,.7fr) minmax(30px,.5fr) minmax(34px,.55fr) minmax(30px,.5fr) minmax(34px,.55fr) repeat(2,minmax(75px,1fr)) var(--quality-columns) minmax(75px,1fr) minmax(100px,1.4fr) minmax(36px,.65fr) minmax(54px,.85fr) minmax(40px,.65fr); padding-inline:2px; }
+ .ranking-section[data-pool="false"] .metric-line .range-price { font-size:10px; }
 }

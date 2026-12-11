@@ -8,7 +8,7 @@ import { useAnalystTargets } from './AnalystTargets'
 import { useValuations } from './valuationData'
 import DataFreshness from './DataFreshness'
 import PageNavigation from './PageNavigation'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { CopyStockButton, StockCopyProvider } from './StockCopy'
 import { StockHistoryCode, StockHistoryProvider } from './StockHistoryPreview'
@@ -28,7 +28,7 @@ import MetricLine from './MetricLine'
 import QualityValueCell from './QualityValueCell'
 
 const trendMetrics: MetricKey[] = ['distance_ma250_pct', 'ytd_return_pct', 'distance_52w_low_pct', 'distance_52w_high_pct']
-const qualityMetrics: MetricKey[] = ['pe_vs_5y_median_pct', 'normalized_fcf_yield_pct', 'pessimistic_gap_pct']
+const qualityMetrics: MetricKey[] = ['pe_vs_5y_median_pct', 'normalized_fcf_yield_pct']
 
 const cards: { key: SummaryKey; label: string }[] = [
   { key: 'watchlist_total', label: '自选总数' },
@@ -89,6 +89,11 @@ const rangePrice = (row: Row, metric: MetricKey) =>
     : null
 
 function App() {
+  const headerScroll = useRef<HTMLDivElement>(null)
+  const bodyScroll = useRef<HTMLDivElement>(null)
+  const syncScroll = (left: number, target: HTMLDivElement | null) => {
+    if (target && target.scrollLeft !== left) target.scrollLeft = left
+  }
   const [data, setData] = useState<DashboardData | null>(null)
   const [adjustment, setAdjustment] = useState<AdjustmentKey>('adjusted')
   const [sort, setSort] = useState<SortOrder>({ key: 'position_52w_pct', direction: 'asc' })
@@ -200,7 +205,7 @@ function App() {
     <StockCopyProvider>
     <StockHistoryProvider key={`${collectionId}:${adjustment}`}>
     <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(186,230,253,0.2),transparent_30%),linear-gradient(180deg,#fcfbf8_0%,#f5f1ea_58%,#f1ece5_100%)] px-4 py-6 text-slate-900 sm:px-6 sm:py-8">
-      <div className="mx-auto max-w-[1440px] space-y-6">
+      <div className="mx-auto max-w-none space-y-6">
         <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-[linear-gradient(135deg,rgba(255,255,255,0.97),rgba(247,242,234,0.94))] p-5 shadow-[0_24px_60px_rgba(15,23,42,0.06)] sm:p-7">
           <div className="absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_top,rgba(191,219,254,0.32),transparent_72%)]" />
           <div className="absolute right-[-5rem] top-[-5rem] h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95),rgba(255,255,255,0))]" />
@@ -267,9 +272,9 @@ function App() {
           )}
           <details className="page-help mb-3">
             <summary>使用说明与选股标准</summary>
-            <p>点击代码复制；悬停代码或点图标看 K 线，点 RSI 看走势。窄屏按字段分组展示，无需左右滑动。</p>
+            <p>点击代码复制；悬停代码或点图标看 K 线，点 RSI 看走势。每只股票保持一行，电脑端完整显示全部保留列，无需横向滚动。</p>
             <p>业务下方仅显示发行商官方持仓中已核实含有该股的行业/主题ETF；点击代码查看官方来源，日期为持仓截至日。持仓会变化，超过30天提示待复核；未找到证据不推定归属，也不以宽基ETF替代。</p>
-            <p>全部指标同时显示，默认按52周内进度升序；点击表头或字段名可切换升降序，也可使用排序选项；缺失与停牌始终置后。本月涨跌以上月最后一个交易日收盘价为基准；52周内进度是价格在52周高低区间的位置。</p>
+            <p>全部指标同时显示，默认按52周内进度升序；点击表头可切换升降序，也可使用排序选项；缺失与停牌始终置后。本月涨跌以上月最后一个交易日收盘价为基准；52周内进度是价格在52周高低区间的位置。</p>
             {!qualityPage && <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/LIST_REVIEW.md" target="_blank" rel="noreferrer">选股标准</a>}
             <a href="https://github.com/icefly1991/tao-us-stock-dashboard/blob/main/docs/METRIC_DEFINITIONS.md" target="_blank" rel="noreferrer">指标定义</a>
           </details>
@@ -285,12 +290,12 @@ function App() {
             </div>
             <div className="market-sort-controls">
               <label>排序 <select aria-label="排序字段" value={sort.key} onChange={event => setSort({ key: event.target.value as SortKey, direction: 'asc' })}>
-                {Object.entries(sortLabels).filter(([key]) => (key !== 'since_20261120_pct' || !poolPage) && (qualityPage || !qualityMetrics.includes(key as MetricKey))).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                {Object.entries(sortLabels).filter(([key]) => key !== 'pessimistic_gap_pct' && (key !== 'since_20261120_pct' || !poolPage) && (qualityPage || !qualityMetrics.includes(key as MetricKey))).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
               </select></label>
               <button type="button" aria-label="切换排序方向" onClick={() => setSort(current => ({ ...current, direction: current.direction === 'asc' ? 'desc' : 'asc' }))}>{sort.direction === 'asc' ? '升序 ↑' : '降序 ↓'}</button>
             </div>
-            <button className="market-mobile-sort volatility-sort" aria-pressed={volatilitySort} onClick={toggleVolatilitySort}>近3月日均波幅{volatilitySort ? ' ↓' : ' ↕'}</button>
-            <div className="ranking-header-scroll">
+            {poolPage && <button className="market-mobile-sort volatility-sort" aria-pressed={volatilitySort} onClick={toggleVolatilitySort}>近3月日均波幅{volatilitySort ? ' ↓' : ' ↕'}</button>}
+            <div className="ranking-header-scroll" ref={headerScroll} onScroll={event => syncScroll(event.currentTarget.scrollLeft, bodyScroll.current)}>
               <div className="market-grid market-header" data-testid="column-header">
                 <div>#</div><div className="stock-identity text-left">标的</div><div className="business-cell">业务/板块</div><div className="financing-heading">融资／稀释风险</div>{poolPage && <><div className="fundamental-column-heading">基本面亮点</div><div className="fundamental-column-heading">基本面风险</div></>}<div>收盘价</div>{sortHeading('today_return_pct', '今日')}
                 {sortHeading('month_return_pct')}
@@ -303,7 +308,7 @@ function App() {
               </div>
             </div>
           </div>
-          <div className="ranking-body-scroll" data-testid="table-scroll">
+          <div className="ranking-body-scroll" data-testid="table-scroll" ref={bodyScroll} onScroll={event => syncScroll(event.currentTarget.scrollLeft, headerScroll.current)} role="region" aria-label="股票行情表" tabIndex={0}>
             <div className="market-body">
               {rows.map((row, index) => (
                 <div key={row.code} data-code={row.code} data-metric={row.position_52w_pct ?? 'missing'} data-sort-value={sortValue(row, sort.key) ?? 'missing'} className="market-grid market-row">
@@ -323,7 +328,6 @@ function App() {
                   <div data-label="今日" className={getMetricTextClass(row.today_return_pct)}>{formatPct(row.today_return_pct)}</div>
                   <div data-label="本月涨跌幅" className={getMetricTextClass(row.month_return_pct)}>{formatPct(row.month_return_pct)}</div>
                   {contextMetrics.map((metric) => <div key={metric} data-label={metricText[metric]} className={getMetricTextClass(row[metric])}>
-                    {qualityPage && <button className="field-sort" onClick={() => toggleSort(metric)} aria-label={`按${metricText[metric]}排序`}>{metricText[metric]}{sort.key === metric ? sort.direction === 'asc' ? ' ↑' : ' ↓' : ' ↕'}</button>}
                     {qualityMetrics.includes(metric) ? <QualityValueCell row={row} metric={metric} /> : metric === 'distance_52w_high_pct' || metric === 'distance_52w_low_pct' ? <MetricLine>{formatMetric(metric, row[metric])}{rangePrice(row, metric)}</MetricLine> : formatMetric(metric, row[metric])}
                   </div>)}
                   {!poolPage && <div data-label="since 11/20" title="基准：2026-11-20收盘价" className={getMetricTextClass(row.since_20261120_pct)}><MetricLine>{formatPct(row.since_20261120_pct)}{typeof row.since_20261120_pct === 'number' && <small className="range-price">（{formatPrice(row, row.close_20261120)}）</small>}</MetricLine></div>}
@@ -331,7 +335,6 @@ function App() {
                   <div data-label="近3月日均波幅"><VolatilityCell value={row.volatility_3m} /></div>
                   <RsiCell key={`${row.code}/${adjustment}/${data.updated_at}`} rsi={row.rsi} stock={{ code: row.code, name: row.name, adjustment, updatedAt: data.updated_at }} />
                   <div data-label="52周内进度">
-                    {qualityPage && <button className="field-sort" onClick={() => toggleSort('position_52w_pct')} aria-label="按52周内进度排序">52周内进度{sort.key === 'position_52w_pct' ? sort.direction === 'asc' ? ' ↑' : ' ↓' : ' ↕'}</button>}
                     <div className="metric-bubble mx-auto w-full rounded-[1.1rem] border border-sky-100 bg-sky-50 px-3.5 py-3">
                       <MetricLine className={typeof row.position_52w_pct === 'number' ? 'text-sky-700' : 'text-slate-400'}>{formatMetric('position_52w_pct', row.position_52w_pct)}</MetricLine>
                       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
